@@ -1,0 +1,109 @@
+name: Sampati CE CI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  backend:
+    name: Rust Core Engine & Subprocess Plugin E2E
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Sampati CE
+        uses: actions/checkout@v7
+        with:
+          path: sampati
+
+      - name: Checkout Companion Sampati SDK (MIT) for Frozen Schema Verification
+        uses: actions/checkout@v7
+        with:
+          repository: VayuX-Systems/sampati-plugin-sdk
+          path: sampati-sdk
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Install Rust Toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo Build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: sampati/backend
+
+      - name: Format Check & Clippy (-D warnings)
+        working-directory: sampati/backend
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Run Rust Unit & Integration Tests
+        working-directory: sampati/backend
+        run: cargo test --locked
+
+      - name: Run AI Redaction & Mapping Evaluation Gate
+        working-directory: sampati/backend
+        run: cargo run --locked --bin sampati-ce -- run-ai-evals --evals-dir evals
+
+      - name: Verify Frozen Schemas Match sampati-sdk
+        run: |
+          diff -u sampati-sdk/schemas/plugin-manifest.v1.schema.json sampati/backend/crates/sampati-core/schemas/plugin-manifest.v1.schema.json
+          diff -u sampati-sdk/schemas/evidence-record.v1.schema.json sampati/backend/crates/sampati-core/schemas/evidence-record.v1.schema.json
+          diff -u sampati-sdk/schemas/control-definition.v1.schema.json sampati/backend/crates/sampati-core/schemas/control-definition.v1.schema.json
+
+      - name: Check OpenAPI Drift
+        working-directory: sampati/backend
+        run: |
+          cargo run --locked --bin sampati-ce -- export-openapi --out /tmp/openapi.generated.json
+          diff -u ../docs/openapi.json /tmp/openapi.generated.json
+
+  frontend:
+    name: Next.js Dashboard Lint, Typecheck & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install, Lint, Typecheck & Build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm run build
+
+  compose-and-secrets:
+    name: Docker Compose Config & Secret Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Validate Docker Compose Manifest
+        env:
+          SAMPATI_ENCRYPTION_KEYS: v1:ci-placeholder-key
+          SAMPATI_JWT_SECRET: ci-placeholder-jwt-secret-minimum-32-chars
+        run: docker compose config -q
+
+      - name: Secret Scan (Gitleaks CLI)
+        run: |
+          curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o /tmp/gitleaks.tgz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tgz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
+          /tmp/gitleaks detect --source . --redact --verbose --no-banner

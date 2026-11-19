@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: AGPL-3.0
+name: DCO Check
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_ref:
+        description: "Base ref for DCO commit check"
+        required: false
+        default: "origin/main"
+
+permissions:
+  contents: read
+
+jobs:
+  dco:
+    name: DCO Sign-off Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check DCO sign-off
+        run: |
+          BASE_REF="${{ inputs.base_ref || 'origin/main' }}"
+          COMMITS=$(git log --format="%H" "$BASE_REF..HEAD" 2>/dev/null || true)
+          if [ -z "$COMMITS" ]; then
+            COMMITS=$(git log -n 1 --format="%H")
+          fi
+          for commit in $COMMITS; do
+            if ! git log -1 --format="%B" "$commit" | grep -q "Signed-off-by:"; then
+              echo "::error::Commit $commit is missing DCO sign-off"
+              exit 1
+            fi
+          done
+          echo "All commits have DCO sign-off"
