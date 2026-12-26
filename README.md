@@ -10,9 +10,9 @@ India-first, local-first open-core compliance automation platform (**GNU AGPL-3.
 
 | Repository | License | Purpose |
 |---|---|---|
-| **`sampati` / `sampati-ce`** *(this repo)* | **GNU AGPL-3.0** | Rust (`axum` + embedded SQLite + Tokio worker) core engine, `/v1` REST API, deterministic rule evaluator, Next.js 15 TypeScript dashboard, local RBAC auth (`admin`/`editor`/`viewer`), CSV/JSON exports with SHA-256 checksums, and assistive BYOK/Ollama AI layer. |
-| [`sampati-sdk`](https://github.com/VayuX-Systems/sampati-sdk) | **MIT** | Dual SDK (`@sampati/sdk` TypeScript/Node + `sampati-sdk` Rust crate), frozen v1 JSON schemas (`manifest`, `evidence`, `control`, `plugin-protocol`, `marketplace-listing`), secret redaction & resilience utilities, CLI scaffolding, and the curated commit/SHA-256 verified Plugin Marketplace. |
-| `sampati-enterprise` *(private repo)* | **PCL** | Multi-entity CA/CS console, scoped auditor portal, SAML/OIDC SSO, granular RBAC, signed evidence packs, and Helm charts extending CE via [`AppExtensionHooks`](backend/crates/sampati-core/src/core/extensions.rs). |
+| **`Sampati-CE` (`sampati-ce`)** *(this repo)* | **GNU AGPL-3.0** | Rust (`axum` + embedded SQLite + Tokio worker) core engine, `/v1` REST API, deterministic rule evaluator, Next.js 15 TypeScript dashboard, local RBAC auth (`admin`/`editor`/`viewer`), CSV/JSON exports with SHA-256 checksums, and assistive BYOK/Ollama AI layer. |
+| [`sampati-plugin-sdk`](https://github.com/VayuX-Systems/sampati-plugin-sdk) | **MIT** | Dual SDK (`@sampati/sdk` TypeScript/Node + `sampati-sdk` Rust crate), frozen v1 JSON schemas (`manifest`, `evidence`, `control`, `plugin-protocol`, `marketplace-listing`), secret redaction & resilience utilities, CLI scaffolding, and the curated commit/SHA-256 verified Plugin Marketplace. |
+| `Sampati-EE` *(private repo)* | **PCL** | Multi-entity CA/CS console, scoped auditor portal, SAML/OIDC SSO, granular RBAC, signed evidence packs, and Helm charts extending CE via [`AppExtensionHooks`](backend/crates/sampati-core/src/core/extensions.rs). |
 
 ---
 
@@ -32,7 +32,7 @@ flowchart LR
 ### What's Included in Community Edition
 
 - **Fast, lightweight Rust core engine ([`backend/`](backend/)):** `axum` REST server, `tokio` async background worker & 6-hourly UTC cron scheduler, `rusqlite` bundled SQLite (WAL mode, zero external database server or external DB network calls), `BEFORE UPDATE`/`BEFORE DELETE` immutability triggers on `evidence` and `audit_events`, and typed `TenantScope { org_id, entity_id }` isolation.
-- **Isolated JS/TS & Rust plugin host:** Platform and compliance plugins run in isolated child processes (`env_clear()`, 30s timeout, zero direct DB or key access) over the frozen v1 stdin/stdout JSON protocol defined in [`VayuX-Systems/sampati-sdk`](https://github.com/VayuX-Systems/sampati-sdk).
+- **Isolated JS/TS & Rust plugin host:** Platform and compliance plugins run in isolated child processes (`env_clear()`, 30s timeout, zero direct DB or key access) over the frozen v1 stdin/stdout JSON protocol defined in [`VayuX-Systems/sampati-plugin-sdk`](https://github.com/VayuX-Systems/sampati-plugin-sdk).
 - **Deterministic rule evaluator:** Declarative YAML clauses (`eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `in`, `not_in`, `contains`, `not_contains`, `exists`, `not_exists`, `regex`) + subprocess `check_function` hooks + manual-evidence policy uploads. Missing, stale, `partial`, or `error` evidence **always** evaluates to `unknown` (never `pass`).
 - **Credential security:** AES-256-GCM envelope encryption via `KeyRing` in `encrypted_secrets`, zero-downtime key rotation (`sampati-ce rotate-encryption-keys`), and automatic secret redaction across evidence and audit logs.
 - **Dashboard ([`frontend/`](frontend/)):** Next.js 15 App Router, React 19, TypeScript, Tailwind CSS with VayuX tokens (`#1A3A6B`, `#F2A33A`, `Carlito`), dynamic plugin config forms rendered from manifests, and externalized i18n strings.
@@ -46,8 +46,10 @@ flowchart LR
 
 Install interactively with automatic **AES-256-GCM & JWT secret generation**, terminal `.env` configuration, and choice of **Docker** (prebuilt GHCR images or local build, plus optional Caddy automatic HTTPS) or **Direct Native Build** (`sampati-ce` + Next.js + `sampati-ctl`):
 
+### Linux & macOS (Bash)
+
 ```bash
-curl -fsSL https://raw.githubusercontent.com/VayuX-Systems/sampati/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/VayuX-Systems/Sampati-CE/main/scripts/install.sh | bash
 ```
 
 Or from a cloned repository:
@@ -57,6 +59,25 @@ Or from a cloned repository:
 # Non-interactive flags are also supported, e.g.:
 # ./scripts/install.sh --mode docker --source pull --yes
 # ./scripts/install.sh --mode native --dir /opt/sampati --yes
+```
+
+### Windows (PowerShell 5.1 or 7+)
+
+Run in **PowerShell** (Docker Desktop recommended on Windows; direct native mode requires Rust + Visual Studio C++ Build Tools + Node.js 20+):
+
+```powershell
+irm https://raw.githubusercontent.com/VayuX-Systems/Sampati-CE/main/scripts/install.ps1 | iex
+```
+
+With non-interactive parameters (or from a cloned repository):
+
+```powershell
+# Remote one-liner with options:
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/VayuX-Systems/Sampati-CE/main/scripts/install.ps1))) -Mode docker -Source pull -Yes
+
+# From a local clone:
+# .\scripts\install.ps1 -Mode docker -Source pull -Yes
+# .\scripts\install.ps1 -Mode native -Dir "$env:LOCALAPPDATA\Sampati" -Yes
 ```
 
 <details>
@@ -75,7 +96,7 @@ docker compose up --build -d
 
 Open `http://localhost:3000` (or your configured HTTPS domain) to complete **First-Run Setup** (initialize your organization and admin account on a completely clean production database — zero preloaded demo plugins or fake data), then install platform or compliance plugins directly from the **Plugins** page via the Marketplace, `.tar.gz`/`.zip` package upload, or declarative YAML pack upload (persisted in `sampati_plugins:/app/plugins` or `<install_dir>/plugins`).
 
-> **Maintainer Release Note:** CI test workflows ([`ci.yml`](.github/workflows/ci.yml), [`dco.yml`](.github/workflows/dco.yml)) run manually via **workflow_dispatch**, while [`docker.yml`](.github/workflows/docker.yml) automatically builds and publishes multi-arch `ghcr.io` images only when pushing a release tag (`git tag v0.1.0 && git push origin v0.1.0`) or running manually. After the very first push, set both GHCR packages (`sampati-ce` and `sampati-web`) to **Public** in GitHub package settings so pilot hosts can `docker pull` without credentials.
+> **Branching & Maintainer Release Note:** Active development commits land on the **`Development`** branch until ready for release, keeping `main` clean for one-command installs. CI test workflows ([`ci.yml`](.github/workflows/ci.yml), [`dco.yml`](.github/workflows/dco.yml)) run manually via **workflow_dispatch**, while [`docker.yml`](.github/workflows/docker.yml) builds multi-arch `ghcr.io` images natively (`linux/amd64` + `linux/arm64`) on release tags (`git tag v0.1.0 && git push origin v0.1.0`) or manual runs. After the very first push, set both GHCR packages (`sampati-ce` and `sampati-web`) to **Public** in GitHub package settings so pilot hosts can `docker pull` without credentials.
 
 ---
 

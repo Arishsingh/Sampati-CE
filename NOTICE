@@ -8,6 +8,6 @@ Sampati Community Edition is licensed under the GNU Affero General Public
 License v3.0 (GNU AGPL-3.0). See `LICENSE` for the full license text.
 
 This product interoperates with plugins built using the companion Sampati
-Plugin SDK (`sampati-sdk`, https://github.com/VayuX-Systems/sampati-sdk), which
+Plugin SDK (`sampati-sdk`, https://github.com/VayuX-Systems/sampati-plugin-sdk), which
 is separately licensed under the MIT License. See `LICENSES.md`,
 `backend/Cargo.toml`, and `frontend/package.json` for dependency manifests.

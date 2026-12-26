@@ -18,7 +18,7 @@ Everything in this repository — the Rust core engine (`backend/`), SQLite sche
 
 ## 2. Companion Plugin SDK (`sampati-sdk`) — MIT License
 
-The companion plugin contract toolkit lives in a separate repository ([`VayuX-Systems/sampati-sdk`](https://github.com/VayuX-Systems/sampati-sdk)) under the **MIT License**, allowing third parties and organizations to build open-source or proprietary JS/TS or Rust plugins communicating over the frozen v1 stdin/stdout JSON subprocess protocol without AGPL-3.0 reaching into standalone plugins.
+The companion plugin contract toolkit lives in a separate repository ([`VayuX-Systems/sampati-plugin-sdk`](https://github.com/VayuX-Systems/sampati-plugin-sdk)) under the **MIT License**, allowing third parties and organizations to build open-source or proprietary JS/TS or Rust plugins communicating over the frozen v1 stdin/stdout JSON subprocess protocol without AGPL-3.0 reaching into standalone plugins.
 
 ---
 

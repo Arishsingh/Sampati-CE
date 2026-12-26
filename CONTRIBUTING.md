@@ -20,6 +20,8 @@ git commit --amend --signoff --no-edit
 
 Submitting a pull request with DCO-signed commits and confirming the PR checklist confirms your acceptance of [`CONTRIBUTOR_LICENSE_AGREEMENT.md`](CONTRIBUTOR_LICENSE_AGREEMENT.md).
 
+> **Branching Policy:** Target development commits and pull requests at **`Development`**. `main` is reserved for verified releases.
+
 ---
 
 ## 2. Architectural & Licensing Boundaries
@@ -28,10 +30,10 @@ Please read [`docs/handbook/01-architecture-and-repo-layout.md`](docs/handbook/0
 
 1. **Never hard-code platforms or laws in core or UI:**
    - Core engine (`backend/`) and dashboard (`frontend/`) must remain platform- and law-agnostic.
-   - Integrations and regulatory frameworks belong in standalone plugin packages built with [`VayuX-Systems/sampati-sdk`](https://github.com/VayuX-Systems/sampati-sdk).
+   - Integrations and regulatory frameworks belong in standalone plugin packages built with [`VayuX-Systems/sampati-plugin-sdk`](https://github.com/VayuX-Systems/sampati-plugin-sdk).
 2. **Keep core Rust + JS/TS only:**
    - Core engine changes belong in `backend/` (Rust). Dashboard changes belong in `frontend/` (TypeScript/React). Plugins run over the frozen v1 subprocess protocol.
-   - Contract schema changes belong in [`VayuX-Systems/sampati-sdk`](https://github.com/VayuX-Systems/sampati-sdk) (`MIT`) accompanied by an ADR.
+   - Contract schema changes belong in [`VayuX-Systems/sampati-plugin-sdk`](https://github.com/VayuX-Systems/sampati-plugin-sdk) (`MIT`) accompanied by an ADR.
 3. **Keep Enterprise (`PCL`) code out of `sampati-ce` (`AGPL-3.0`):**
    - Do not add Enterprise-only features (SSO/SAML/OIDC, SCIM, granular RBAC, multi-entity CA/CS console, external auditor portal, Postgres/S3 WORM HA, or SIEM streaming) to `sampati-ce` — see the full boundary in [`docs/adr/0006-community-vs-enterprise-scope.md`](docs/adr/0006-community-vs-enterprise-scope.md).
    - Use [`AppExtensionHooks`](backend/crates/sampati-core/src/core/extensions.rs) for clean extension hooks.

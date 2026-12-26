@@ -15,5 +15,5 @@
 ## Community Edition Roadmap
 
 - Detached maintainer cryptographic signatures (e.g. Sigstore/Cosign or Ed25519) layered on top of the existing Marketplace 40-char commit SHA + SHA-256 integrity verification.
-- Additional community-contributed JS/TS and Rust platform/compliance plugin packages submitted and audited through [`VayuX-Systems/sampati-sdk/marketplace`](https://github.com/VayuX-Systems/sampati-sdk/tree/main/marketplace).
+- Additional community-contributed JS/TS and Rust platform/compliance plugin packages submitted and audited through [`VayuX-Systems/sampati-plugin-sdk/marketplace`](https://github.com/VayuX-Systems/sampati-plugin-sdk/tree/main/marketplace).
 - Running the full live Playwright E2E and cold-restart persistence suite inside GitHub Actions CI.
