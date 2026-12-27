@@ -13,12 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Sampati CE
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           path: sampati
 
       - name: Checkout Companion Sampati SDK (MIT) for Frozen Schema Verification
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           repository: VayuX-Systems/sampati-plugin-sdk
           path: sampati-sdk
@@ -69,7 +69,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v7
@@ -91,7 +91,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
@@ -101,9 +101,7 @@ jobs:
           SAMPATI_JWT_SECRET: ci-placeholder-jwt-secret-minimum-32-chars
         run: docker compose config -q
 
-      - name: Secret Scan (Gitleaks CLI)
-        run: |
-          curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o /tmp/gitleaks.tgz
-          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tgz" | sha256sum -c -
-          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
-          /tmp/gitleaks detect --source . --redact --verbose --no-banner
+      - name: Secret Scan (Gitleaks)
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
