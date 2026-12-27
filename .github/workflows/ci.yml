@@ -103,8 +103,9 @@ jobs:
           SAMPATI_JWT_SECRET: ci-placeholder-jwt-secret-minimum-32-chars
         run: docker compose config -q
 
+      
       - name: Secret Scan (Gitleaks)
-          uses: gitleaks/gitleaks-action@v3
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-            GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
