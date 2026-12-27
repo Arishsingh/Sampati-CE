@@ -247,9 +247,11 @@ write_env_file() {
   local cors_origins
   cors_origins="$(prompt_val "Allowed CORS / CSRF Origin(s) (comma-separated)" "$access_url")"
 
-  local api_port="8000"
+  # Honour SAMPATI_API_PORT from the environment so a host that already uses
+  # port 8000 can still install non-interactively (e.g. SAMPATI_API_PORT=8001).
+  local api_port="${SAMPATI_API_PORT:-8000}"
   if [ "$MODE" = "native" ]; then
-    api_port="$(prompt_val "Internal Rust API bind port (localhost only)" "8000")"
+    api_port="$(prompt_val "Internal Rust API bind port (localhost only)" "$api_port")"
   fi
 
   local enc_keys=""
