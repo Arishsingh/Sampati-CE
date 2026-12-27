@@ -1,6 +1,6 @@
 # 06 — Plugin SDK & Subprocess Lifecycle
 
-Sampati plugins live outside the core repository and are authored with the MIT-licensed [`VayuX-Systems/sampati-sdk`](https://github.com/VayuX-Systems/sampati-sdk) using either:
+Sampati plugins live outside the core repository and are authored with the MIT-licensed [`VayuX-Systems/sampati-plugin-sdk`](https://github.com/VayuX-Systems/sampati-plugin-sdk) using either:
 
 - **JavaScript / TypeScript (`@sampati/sdk` on Node 22+)**,
 - **Rust (`sampati-sdk` compiled binary)**, or
@@ -18,7 +18,7 @@ Sampati plugins live outside the core repository and are authored with the MIT-l
 
 Plugins can be installed directly from the **Plugins** dashboard UI cleanly without touching Docker host mounts:
 
-1. **Community Plugin Marketplace (`GET /v1/marketplace`, `POST /v1/marketplace/install`):** Discovers plugins registered in [`sampati-sdk/marketplace/`](https://github.com/VayuX-Systems/sampati-sdk/tree/main/marketplace).
+1. **Community Plugin Marketplace (`GET /v1/marketplace`, `POST /v1/marketplace/install`):** Discovers plugins registered in [`sampati-plugin-sdk/marketplace/`](https://github.com/VayuX-Systems/sampati-plugin-sdk/tree/main/marketplace).
    - Every release (whether maintainer-verified or pending community submission) pins an exact SemVer `version`, immutable 40-char Git `commit_sha`, `artifact_sha256`, and `manifest_sha256`.
    - **Verified plugins** install cleanly after checksum verification; **unverified (`pending`) plugins** display prominent security warnings with upstream commit links and require explicit admin confirmation (`allow_unverified: true`); **revoked releases** are blocked and trigger alerts on existing installations.
 2. **Private Package Upload (`POST /v1/plugins/install`):** Accepts `.tar.gz`, `.tgz`, or `.zip` platform/compliance plugin archives with path-traversal, symlink, and unpacked size guards.

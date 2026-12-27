@@ -1,0 +1,24 @@
+name: Documentation
+description: Report an error, gap or unclear section in the Sampati documentation
+title: "[DOCS] "
+labels: ["documentation"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or file
+      description: Link or path to the documentation concerned.
+      placeholder: "docs/handbook/02-local-dev-and-docker.md"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested correction
+      description: If you know the fix, describe it — or open a pull request against the Development branch.

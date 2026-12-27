@@ -4,9 +4,10 @@
 
 set -euo pipefail
 
-REPO_URL="${SAMPATI_REPO_URL:-https://github.com/VayuX-Systems/sampati.git}"
-RAW_BASE_URL="${SAMPATI_RAW_BASE_URL:-https://raw.githubusercontent.com/VayuX-Systems/sampati/main}"
-DEFAULT_MKT_URL="https://raw.githubusercontent.com/VayuX-Systems/sampati-sdk/main/marketplace/registry.json"
+REPO_URL="${SAMPATI_REPO_URL:-https://github.com/VayuX-Systems/Sampati-CE.git}"
+GIT_BRANCH="${SAMPATI_GIT_BRANCH:-main}"
+RAW_BASE_URL="${SAMPATI_RAW_BASE_URL:-https://raw.githubusercontent.com/VayuX-Systems/Sampati-CE/${GIT_BRANCH}}"
+DEFAULT_MKT_URL="https://raw.githubusercontent.com/VayuX-Systems/sampati-plugin-sdk/main/marketplace/registry.json"
 
 MODE=""
 DOCKER_SOURCE=""
@@ -27,6 +28,7 @@ Options:
   --source <pull|build>      Docker image source: pull GHCR or build locally
   --dir <path>               Installation directory
   --version <tag>            Docker image tag or git branch/tag (default: latest)
+  --branch <name>            Git branch to clone/fetch raw files from (default: main)
   --no-start                 Generate config and build/pull without starting services
   --yes, -y                  Accept defaults non-interactively (auto-generates secrets)
   --help, -h                 Show this help message
@@ -49,6 +51,11 @@ while [ "$#" -gt 0 ]; do
       ;;
     --version)
       VERSION="${2:-}"
+      shift 2
+      ;;
+    --branch)
+      GIT_BRANCH="${2:-}"
+      RAW_BASE_URL="${SAMPATI_RAW_BASE_URL:-https://raw.githubusercontent.com/VayuX-Systems/Sampati-CE/${GIT_BRANCH}}"
       shift 2
       ;;
     --no-start)
@@ -144,12 +151,14 @@ gen_base64_secret() {
 }
 
 detect_local_repo() {
-  local candidate
+  local candidate=""
   if [ -f "./backend/Cargo.toml" ] && [ -f "./frontend/package.json" ]; then
     pwd
     return 0
   fi
-  candidate="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." 2>/dev/null && pwd || true)"
+  if [ -n "${BASH_SOURCE[0]:-}" ]; then
+    candidate="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." 2>/dev/null && pwd || true)"
+  fi
   if [ -n "$candidate" ] && [ -f "$candidate/backend/Cargo.toml" ] && [ -f "$candidate/frontend/package.json" ]; then
     printf "%s" "$candidate"
     return 0
@@ -467,7 +476,7 @@ install_docker() {
       src_dir="${INSTALL_DIR}/src"
       if [ ! -d "${src_dir}/.git" ]; then
         info "Cloning Sampati CE source into ${src_dir}..."
-        git clone --depth 1 "$REPO_URL" "$src_dir"
+        git clone --depth 1 --branch "$GIT_BRANCH" "$REPO_URL" "$src_dir"
       else
         info "Updating Sampati CE source in ${src_dir}..."
         git -C "$src_dir" pull --ff-only
@@ -727,6 +736,19 @@ install_native() {
   chmod +x "${INSTALL_DIR}/bin/sampati-ce"
   rm -rf "${INSTALL_DIR}/evals"
   cp -a "${src_dir}/backend/evals" "${INSTALL_DIR}/evals"
+
+  # Seed bundled CE compliance packs so a fresh install starts with them
+  # pre-installed. Existing user plugins are never overwritten.
+  if [ -d "${src_dir}/backend/plugins" ]; then
+    for pack_dir in "${src_dir}/backend/plugins"/*/; do
+      [ -f "${pack_dir}manifest.yaml" ] || continue
+      pack_name="$(basename "$pack_dir")"
+      if [ ! -e "${INSTALL_DIR}/plugins/${pack_name}" ]; then
+        cp -a "$pack_dir" "${INSTALL_DIR}/plugins/${pack_name}"
+      fi
+    done
+    ok "Pre-installed bundled compliance packs into ${INSTALL_DIR}/plugins"
+  fi
 
   rm -rf "${INSTALL_DIR}/web"
   mkdir -p "${INSTALL_DIR}/web/.next"

@@ -995,7 +995,7 @@ function PluginsPageInner() {
                   : "No community plugins published in this Marketplace index yet. Built a plugin with @sampati/sdk or sampati-sdk? Submit it in one command (`sampati-sdk marketplace submit`) with your pinned commit SHA and SHA-256 digest."}
               </p>
               <a
-                href="https://github.com/VayuX-Systems/sampati-sdk/tree/main/marketplace"
+                href="https://github.com/VayuX-Systems/sampati-plugin-sdk/tree/main/marketplace"
                 target="_blank"
                 rel="noreferrer"
                 className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-navy-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-700 hover:bg-navy-50"

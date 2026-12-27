@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/VayuX-Systems/Sampati-CE/blob/main/SECURITY.md
+    about: Do not report vulnerabilities in public issues. Follow the security policy instead.
+  - name: Support and documentation
+    url: https://github.com/VayuX-Systems/Sampati-CE/blob/main/SUPPORT.md
+    about: Check the support guide and docs before opening an issue.
+  - name: Contributing guide
+    url: https://github.com/VayuX-Systems/Sampati-CE/blob/main/CONTRIBUTING.md
+    about: How to contribute code, compliance packs and docs (Development branch, DCO, CLA).

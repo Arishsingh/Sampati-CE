@@ -4,8 +4,22 @@ FROM rust:1-bookworm AS builder
 WORKDIR /build
 
 COPY Cargo.toml Cargo.lock ./
+COPY crates/sampati-ce/Cargo.toml crates/sampati-ce/Cargo.toml
+COPY crates/sampati-core/Cargo.toml crates/sampati-core/Cargo.toml
+
+# Pre-compile third-party Cargo crates (including rusqlite) into a cacheable layer.
+RUN mkdir -p crates/sampati-ce/src crates/sampati-core/src \
+    && printf 'pub fn _stub() {}\n' > crates/sampati-core/src/lib.rs \
+    && printf 'fn main() {}\n' > crates/sampati-ce/src/main.rs \
+    && cargo build --release --locked --bin sampati-ce \
+    && rm -rf crates/sampati-ce/src crates/sampati-core/src \
+       target/release/sampati-ce* target/release/libsampati_* \
+       target/release/deps/sampati_* target/release/deps/libsampati_* \
+       target/release/.fingerprint/sampati-*
+
 COPY crates ./crates
-RUN cargo build --release --locked --bin sampati-ce
+RUN touch crates/sampati-core/src/lib.rs crates/sampati-ce/src/main.rs \
+    && cargo build --release --locked --bin sampati-ce
 
 FROM node:22-bookworm-slim AS runtime
 WORKDIR /app
@@ -23,6 +37,7 @@ RUN groupadd -r -g 1001 sampati \
 
 COPY --from=builder /build/target/release/sampati-ce /usr/local/bin/sampati-ce
 COPY --chown=sampati:sampati evals ./evals
+COPY --chown=sampati:sampati plugins ./plugins
 
 USER sampati
 EXPOSE 8000

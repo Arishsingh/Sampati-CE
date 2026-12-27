@@ -29,4 +29,4 @@ This handbook is the engineering guide for contributors working on the **Rust + 
 - **Architecture Decision Records:** [`../adr/`](../adr/)
 - **OpenAPI 3.1 Spec:** [`../openapi.json`](../openapi.json)
 - **Threat Model & Security Policy:** [`../threat-model.md`](../threat-model.md), [`../../SECURITY.md`](../../SECURITY.md)
-- **Companion SDK (`MIT`):** [`VayuX-Systems/sampati-sdk`](https://github.com/VayuX-Systems/sampati-sdk)
+- **Companion SDK (`MIT`):** [`VayuX-Systems/sampati-plugin-sdk`](https://github.com/VayuX-Systems/sampati-plugin-sdk)

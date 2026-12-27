@@ -16,7 +16,7 @@
 | `SAMPATI_STORAGE_DIR` | `./data/evidence_blobs` | Local blob directory for manual evidence uploads. |
 | `SAMPATI_PLUGINS_DIR` | `./plugins` | Persistent directory scanned for installed JS/TS, Rust, and YAML plugin directories. |
 | `SAMPATI_MARKETPLACE_ENABLED` | `true` | Enable or disable remote Marketplace discovery cleanly (e.g. `false` for air-gapped environments). |
-| `SAMPATI_MARKETPLACE_INDEX_URL` | `sampati-sdk/marketplace/registry.json` | HTTPS (or offline `file://` mirror) index of commit-SHA + SHA-256 pinned community plugins. |
+| `SAMPATI_MARKETPLACE_INDEX_URL` | `sampati-plugin-sdk/marketplace/registry.json` | HTTPS (or offline `file://` mirror) index of commit-SHA + SHA-256 pinned community plugins. |
 | `SAMPATI_ENCRYPTION_KEYS` | Ephemeral in dev | Comma-separated `version:key` entries for AES-256-GCM `KeyRing` (required in prod). |
 | `SAMPATI_JWT_SECRET` | Ephemeral in dev | HS256 signing key (`>=32` chars required in prod). |
 | `SAMPATI_CORS_ORIGINS` | `http://localhost:3000` | Allowlisted CORS and CSRF `Origin` values. |
@@ -35,11 +35,12 @@ cargo run --bin sampati-ce -- run-ai-evals --evals-dir evals
 cargo run --bin sampati-ce -- export-openapi --out ../docs/openapi.json
 ```
 
-## One-Command Installer, Docker & Native Mode
+## One-Command Installer (Linux, macOS & Windows), Docker & Native Mode
 
-[`scripts/install.sh`](../../scripts/install.sh) provides an interactive terminal wizard (and `--yes` scripted mode) supporting both:
-- **Docker mode:** Prebuilt multi-arch GHCR images via [`compose.prod.yml`](../../compose.prod.yml) (or local build via [`docker-compose.yml`](../../docker-compose.yml)) with optional Caddy automatic Let's Encrypt HTTPS (`--profile https`).
-- **Direct native mode:** Compiles `sampati-ce` + Next.js `.next/standalone`, generates `.env` (`chmod 600`) with fresh random AES-256-GCM and JWT keys, installs `sampati-ctl` (`start`, `stop`, `restart`, `status`, `logs`, `backup`, `rotate-keys`), and optionally registers `sampati.service` (`systemd`).
+- **Linux / macOS ([`scripts/install.sh`](../../scripts/install.sh)):** Interactive terminal wizard (and `--yes` scripted mode) generating `.env` (`chmod 600`) with fresh random AES-256-GCM & JWT secrets:
+  - **Docker mode:** Prebuilt multi-arch GHCR images via [`compose.prod.yml`](../../compose.prod.yml) (or local build via [`docker-compose.yml`](../../docker-compose.yml)) with optional Caddy automatic Let's Encrypt HTTPS (`--profile https`).
+  - **Direct native mode:** Compiles `sampati-ce` + Next.js `.next/standalone`, installs `sampati-ctl` (`start`, `stop`, `restart`, `status`, `logs`, `backup`, `rotate-keys`), and optionally registers `sampati.service` (`systemd`).
+- **Windows PowerShell ([`scripts/install.ps1`](../../scripts/install.ps1)):** `irm https://raw.githubusercontent.com/VayuX-Systems/Sampati-CE/main/scripts/install.ps1 | iex` supports both **Docker Desktop** (pull GHCR or build locally) and **Direct Native Windows** builds (requires Rust, Visual Studio C++ Build Tools, and Node.js 20+, installing `sampati-ce.exe` + `bin\sampati-ctl.cmd` / `sampati-ctl.ps1` with UTF-8 without BOM `.env`).
 
 Frontend API requests use same-origin `/v1/*` proxied at runtime ([`frontend/src/app/v1/[...path]/route.ts`](../../frontend/src/app/v1/%5B...path%5D/route.ts)) to `SAMPATI_INTERNAL_API_URL`, so prebuilt Docker images work on any IP, hostname, or HTTPS domain without rebuilding.
 

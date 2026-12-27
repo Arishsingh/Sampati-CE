@@ -1,0 +1,3627 @@
+controls:
+- schema_version: 1.0.0
+  control_id: NIST-GV.OC-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Mission informs cyber risk management
+  description: 'The organisational mission is understood and informs cybersecurity risk management. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-organizational-context
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - security_policy
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing the organisational mission is understood and informs cybersecurity
+      risk management (policy, register, report or screenshot as applicable), with owner and date visible.
+    accepted_types: &id001
+    - pdf
+    - docx
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.OC-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that the organisational mission is understood
+    and informs cybersecurity risk management; then refresh security_policy evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.OC-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Stakeholder needs understood
+  description: 'Internal and external stakeholders and their cybersecurity expectations are understood
+    and considered. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s
+    Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is
+    set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-organizational-context
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - security_policy
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing internal and external stakeholders and their cybersecurity
+      expectations are understood and considered (policy, register, report or screenshot as applicable),
+      with owner and date visible.
+    accepted_types: *id001
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.OC-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that internal and external stakeholders and their
+    cybersecurity expectations are understood and considered; then refresh security_policy evidence and
+    re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.OC-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Legal and contractual requirements managed
+  description: 'Legal, regulatory and contractual cybersecurity requirements, including privacy obligations,
+    are understood and managed. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by
+    the organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold: no
+    numeric threshold is set by the framework for this control unless expressly stated in this description;
+    evidence-age/review-interval values are Sampati defaults, not framework requirements. | Legal status
+    (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification requirement: binding only if
+    adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: govern-organizational-context
+  severity: medium
+  owner_role_hint: compliance_officer
+  requires:
+  - compliance_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: requirements_register_current
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.OC-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that legal, regulatory and contractual cybersecurity
+    requirements, including privacy obligations, are understood and managed; then refresh compliance_register
+    evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.OC-04
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Critical services stakeholders depend on
+  description: 'Critical objectives, capabilities and services external stakeholders depend on are understood
+    and communicated. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s
+    Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is
+    set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-organizational-context
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - risk_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing critical objectives, capabilities and services external
+      stakeholders depend on are understood and communicated (policy, register, report or screenshot as
+      applicable), with owner and date visible.
+    accepted_types: &id002
+    - pdf
+    - xlsx
+    - csv
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.OC-04
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that critical objectives, capabilities and services
+    external stakeholders depend on are understood and communicated; then refresh risk_register evidence
+    and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.OC-05
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Dependencies the organisation relies on
+  description: 'Outcomes, capabilities and services the organisation depends on are understood and communicated.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-organizational-context
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - risk_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing outcomes, capabilities and services the organisation depends
+      on are understood and communicated (policy, register, report or screenshot as applicable), with
+      owner and date visible.
+    accepted_types: *id002
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.OC-05
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that outcomes, capabilities and services the
+    organisation depends on are understood and communicated; then refresh risk_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.RM-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Risk management objectives agreed
+  description: 'Cybersecurity risk management objectives are established and agreed by stakeholders. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-risk-strategy
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - risk_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing cybersecurity risk management objectives are established
+      and agreed by stakeholders (policy, register, report or screenshot as applicable), with owner and
+      date visible.
+    accepted_types: *id002
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.RM-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that cybersecurity risk management objectives
+    are established and agreed by stakeholders; then refresh risk_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.RM-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Risk appetite and tolerance set
+  description: 'Risk appetite and tolerance statements are established, communicated and maintained. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-risk-strategy
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - risk_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: risk_appetite_defined
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.RM-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that risk appetite and tolerance statements are
+    established, communicated and maintained; then refresh risk_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.RM-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Cyber risk in enterprise risk management
+  description: 'Cybersecurity risk activities and outcomes are included in enterprise risk management
+    processes. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s
+    Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is
+    set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-risk-strategy
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - risk_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing cybersecurity risk activities and outcomes are included
+      in enterprise risk management processes (policy, register, report or screenshot as applicable),
+      with owner and date visible.
+    accepted_types: *id002
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.RM-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that cybersecurity risk activities and outcomes
+    are included in enterprise risk management processes; then refresh risk_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.RM-04
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Risk response direction set
+  description: 'Strategic direction describing appropriate risk response options is established and communicated.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-risk-strategy
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - risk_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing strategic direction describing appropriate risk response
+      options is established and communicated (policy, register, report or screenshot as applicable),
+      with owner and date visible.
+    accepted_types: *id002
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.RM-04
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that strategic direction describing appropriate
+    risk response options is established and communicated; then refresh risk_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.RM-05
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Risk communication lines established
+  description: 'Lines of communication for cybersecurity risks, including supplier risks, are established
+    across the organisation. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the
+    organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric
+    threshold is set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-risk-strategy
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - risk_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing lines of communication for cybersecurity risks, including
+      supplier risks, are established across the organisation (policy, register, report or screenshot
+      as applicable), with owner and date visible.
+    accepted_types: *id002
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.RM-05
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that lines of communication for cybersecurity
+    risks, including supplier risks, are established across the organisation; then refresh risk_register
+    evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.RM-06
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Standard risk method used
+  description: 'A standardised method for calculating, documenting, categorising and prioritising cybersecurity
+    risks is established and communicated. Applicability: voluntary CSF 2.0 outcome; applicability/priority
+    set by the organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold:
+    no numeric threshold is set by the framework for this control unless expressly stated in this description;
+    evidence-age/review-interval values are Sampati defaults, not framework requirements. | Legal status
+    (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification requirement: binding only if
+    adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: govern-risk-strategy
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - risk_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: risk_method_documented
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.RM-06
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that a standardised method for calculating, documenting,
+    categorising and prioritising cybersecurity risks is established and communicated; then refresh risk_register
+    evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.RM-07
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Positive risk considered
+  description: 'Strategic opportunities are characterised and included in cybersecurity risk discussions.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-risk-strategy
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - risk_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing strategic opportunities are characterised and included in
+      cybersecurity risk discussions (policy, register, report or screenshot as applicable), with owner
+      and date visible.
+    accepted_types: *id002
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.RM-07
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that strategic opportunities are characterised
+    and included in cybersecurity risk discussions; then refresh risk_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.RR-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Leadership accountable for cyber risk
+  description: 'Organisational leadership is responsible and accountable for cybersecurity risk and fosters
+    a risk-aware, ethical, improving culture. Applicability: voluntary CSF 2.0 outcome; applicability/priority
+    set by the organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold:
+    no numeric threshold is set by the framework for this control unless expressly stated in this description;
+    evidence-age/review-interval values are Sampati defaults, not framework requirements. | Legal status
+    (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification requirement: binding only if
+    adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: govern-roles
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - security_policy
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing organisational leadership is responsible and accountable
+      for cybersecurity risk and fosters a risk-aware, ethical, improving culture (policy, register, report
+      or screenshot as applicable), with owner and date visible.
+    accepted_types: *id001
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.RR-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that organisational leadership is responsible
+    and accountable for cybersecurity risk and fosters a risk-aware, ethical, improving culture; then
+    refresh security_policy evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.RR-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Cyber roles and authorities defined
+  description: 'Cybersecurity roles, responsibilities and authorities are established, communicated, understood
+    and enforced. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s
+    Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is
+    set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-roles
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - security_policy
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: roles_defined
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.RR-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that cybersecurity roles, responsibilities and
+    authorities are established, communicated, understood and enforced; then refresh security_policy evidence
+    and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.RR-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Adequate resources allocated
+  description: 'Adequate resources are allocated commensurate with the cybersecurity strategy, roles and
+    policies. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s
+    Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is
+    set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-roles
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - security_policy
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing adequate resources are allocated commensurate with the cybersecurity
+      strategy, roles and policies (policy, register, report or screenshot as applicable), with owner
+      and date visible.
+    accepted_types: *id001
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.RR-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that adequate resources are allocated commensurate
+    with the cybersecurity strategy, roles and policies; then refresh security_policy evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.RR-04
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Cybersecurity in HR practices
+  description: 'Cybersecurity is included in human resources practices. Applicability: voluntary CSF 2.0
+    outcome; applicability/priority set by the organisation''s Current/Target Profile and risk appetite;
+    NIST does not certify. Threshold: no numeric threshold is set by the framework for this control unless
+    expressly stated in this description; evidence-age/review-interval values are Sampati defaults, not
+    framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-roles
+  severity: medium
+  owner_role_hint: hr
+  requires:
+  - hr_record
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing cybersecurity is included in human resources practices (policy,
+      register, report or screenshot as applicable), with owner and date visible.
+    accepted_types:
+    - pdf
+    - xlsx
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.RR-04
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that cybersecurity is included in human resources
+    practices; then refresh hr_record evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.PO-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Cybersecurity policy established
+  description: 'Policy for managing cybersecurity risks is established from organisational context and
+    priorities, communicated and enforced. Applicability: voluntary CSF 2.0 outcome; applicability/priority
+    set by the organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold:
+    no numeric threshold is set by the framework for this control unless expressly stated in this description;
+    evidence-age/review-interval values are Sampati defaults, not framework requirements. | Legal status
+    (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification requirement: binding only if
+    adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: govern-policy
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - security_policy
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: policy_approved_and_current
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.PO-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that policy for managing cybersecurity risks
+    is established from organisational context and priorities, communicated and enforced; then refresh
+    security_policy evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.PO-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Policy reviewed and updated
+  description: 'Cybersecurity policy is reviewed, updated, communicated and enforced to reflect changes
+    in requirements, threats, technology and mission. Applicability: voluntary CSF 2.0 outcome; applicability/priority
+    set by the organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold:
+    no numeric threshold is set by the framework for this control unless expressly stated in this description;
+    evidence-age/review-interval values are Sampati defaults, not framework requirements. | Legal status
+    (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification requirement: binding only if
+    adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: govern-policy
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - security_policy
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: policy_review_current
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.PO-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that cybersecurity policy is reviewed, updated,
+    communicated and enforced to reflect changes in requirements, threats, technology and mission; then
+    refresh security_policy evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.OV-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Strategy outcomes reviewed
+  description: 'Cybersecurity risk strategy outcomes are reviewed to inform and adjust strategy and direction.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-oversight
+  severity: medium
+  owner_role_hint: compliance_officer
+  requires:
+  - audit_record
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing cybersecurity risk strategy outcomes are reviewed to inform
+      and adjust strategy and direction (policy, register, report or screenshot as applicable), with owner
+      and date visible.
+    accepted_types: &id003
+    - pdf
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.OV-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that cybersecurity risk strategy outcomes are
+    reviewed to inform and adjust strategy and direction; then refresh audit_record evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.OV-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Strategy coverage reviewed
+  description: 'The cybersecurity strategy is reviewed and adjusted to cover organisational requirements
+    and risks. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s
+    Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is
+    set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-oversight
+  severity: medium
+  owner_role_hint: compliance_officer
+  requires:
+  - audit_record
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing the cybersecurity strategy is reviewed and adjusted to cover
+      organisational requirements and risks (policy, register, report or screenshot as applicable), with
+      owner and date visible.
+    accepted_types: *id003
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.OV-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that the cybersecurity strategy is reviewed and
+    adjusted to cover organisational requirements and risks; then refresh audit_record evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.OV-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Risk performance evaluated
+  description: 'Organisational cybersecurity risk management performance is evaluated and reviewed for
+    needed adjustments. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s
+    Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is
+    set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-oversight
+  severity: medium
+  owner_role_hint: compliance_officer
+  requires:
+  - audit_record
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing organisational cybersecurity risk management performance
+      is evaluated and reviewed for needed adjustments (policy, register, report or screenshot as applicable),
+      with owner and date visible.
+    accepted_types: *id003
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.OV-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that organisational cybersecurity risk management
+    performance is evaluated and reviewed for needed adjustments; then refresh audit_record evidence and
+    re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.SC-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Supply chain risk programme established
+  description: 'A cybersecurity supply chain risk management programme, strategy, objectives, policies
+    and processes are established and agreed. Applicability: voluntary CSF 2.0 outcome; applicability/priority
+    set by the organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold:
+    no numeric threshold is set by the framework for this control unless expressly stated in this description;
+    evidence-age/review-interval values are Sampati defaults, not framework requirements. | Legal status
+    (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification requirement: binding only if
+    adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: govern-supply-chain
+  severity: medium
+  owner_role_hint: vendor_manager
+  requires:
+  - vendor_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: supplier_risk_process_active
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.SC-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that a cybersecurity supply chain risk management
+    programme, strategy, objectives, policies and processes are established and agreed; then refresh vendor_register
+    evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.SC-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Supplier security roles coordinated
+  description: 'Cybersecurity roles for suppliers, customers and partners are established, communicated
+    and coordinated internally and externally. Applicability: voluntary CSF 2.0 outcome; applicability/priority
+    set by the organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold:
+    no numeric threshold is set by the framework for this control unless expressly stated in this description;
+    evidence-age/review-interval values are Sampati defaults, not framework requirements. | Legal status
+    (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification requirement: binding only if
+    adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: govern-supply-chain
+  severity: medium
+  owner_role_hint: vendor_manager
+  requires:
+  - vendor_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing cybersecurity roles for suppliers, customers and partners
+      are established, communicated and coordinated internally and externally (policy, register, report
+      or screenshot as applicable), with owner and date visible.
+    accepted_types: &id004
+    - pdf
+    - xlsx
+    - csv
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.SC-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that cybersecurity roles for suppliers, customers
+    and partners are established, communicated and coordinated internally and externally; then refresh
+    vendor_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.SC-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Supply chain risk integrated
+  description: 'Supply chain risk management is integrated into cybersecurity and enterprise risk management,
+    assessment and improvement. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by
+    the organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold: no
+    numeric threshold is set by the framework for this control unless expressly stated in this description;
+    evidence-age/review-interval values are Sampati defaults, not framework requirements. | Legal status
+    (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification requirement: binding only if
+    adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: govern-supply-chain
+  severity: medium
+  owner_role_hint: vendor_manager
+  requires:
+  - vendor_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing supply chain risk management is integrated into cybersecurity
+      and enterprise risk management, assessment and improvement (policy, register, report or screenshot
+      as applicable), with owner and date visible.
+    accepted_types: *id004
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.SC-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that supply chain risk management is integrated
+    into cybersecurity and enterprise risk management, assessment and improvement; then refresh vendor_register
+    evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.SC-04
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Suppliers known and prioritised
+  description: 'Suppliers are known and prioritised by criticality. Applicability: voluntary CSF 2.0 outcome;
+    applicability/priority set by the organisation''s Current/Target Profile and risk appetite; NIST does
+    not certify. Threshold: no numeric threshold is set by the framework for this control unless expressly
+    stated in this description; evidence-age/review-interval values are Sampati defaults, not framework
+    requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-supply-chain
+  severity: medium
+  owner_role_hint: vendor_manager
+  requires:
+  - vendor_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: supplier_prioritisation_current
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.SC-04
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that suppliers are known and prioritised by criticality;
+    then refresh vendor_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.SC-05
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Supply chain requirements in contracts
+  description: 'Cybersecurity requirements for supply chains are established, prioritised and integrated
+    into supplier agreements. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by
+    the organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold: no
+    numeric threshold is set by the framework for this control unless expressly stated in this description;
+    evidence-age/review-interval values are Sampati defaults, not framework requirements. | Legal status
+    (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification requirement: binding only if
+    adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: govern-supply-chain
+  severity: medium
+  owner_role_hint: vendor_manager
+  requires:
+  - vendor_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing cybersecurity requirements for supply chains are established,
+      prioritised and integrated into supplier agreements (policy, register, report or screenshot as applicable),
+      with owner and date visible.
+    accepted_types: *id004
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.SC-05
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that cybersecurity requirements for supply chains
+    are established, prioritised and integrated into supplier agreements; then refresh vendor_register
+    evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.SC-06
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Due diligence before supplier engagement
+  description: 'Planning and due diligence reduce risks before entering formal supplier relationships.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-supply-chain
+  severity: medium
+  owner_role_hint: vendor_manager
+  requires:
+  - vendor_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing planning and due diligence reduce risks before entering
+      formal supplier relationships (policy, register, report or screenshot as applicable), with owner
+      and date visible.
+    accepted_types: *id004
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.SC-06
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that planning and due diligence reduce risks
+    before entering formal supplier relationships; then refresh vendor_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.SC-07
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Supplier risks monitored over relationship
+  description: 'Risks from suppliers and third parties are understood, recorded, prioritised, assessed,
+    responded to and monitored through the relationship. Applicability: voluntary CSF 2.0 outcome; applicability/priority
+    set by the organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold:
+    no numeric threshold is set by the framework for this control unless expressly stated in this description;
+    evidence-age/review-interval values are Sampati defaults, not framework requirements. | Legal status
+    (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification requirement: binding only if
+    adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: govern-supply-chain
+  severity: medium
+  owner_role_hint: vendor_manager
+  requires:
+  - vendor_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: supplier_reviews_current
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.SC-07
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that risks from suppliers and third parties are
+    understood, recorded, prioritised, assessed, responded to and monitored through the relationship;
+    then refresh vendor_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.SC-08
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Suppliers in incident activities
+  description: 'Relevant suppliers are included in incident planning, response and recovery activities.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-supply-chain
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing relevant suppliers are included in incident planning, response
+      and recovery activities (policy, register, report or screenshot as applicable), with owner and date
+      visible.
+    accepted_types: &id007
+    - pdf
+    - xlsx
+    - csv
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.SC-08
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that relevant suppliers are included in incident
+    planning, response and recovery activities; then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.SC-09
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Supply chain practices monitored
+  description: 'Supply chain security practices are integrated into risk programmes and monitored through
+    the product and service life cycle. Applicability: voluntary CSF 2.0 outcome; applicability/priority
+    set by the organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold:
+    no numeric threshold is set by the framework for this control unless expressly stated in this description;
+    evidence-age/review-interval values are Sampati defaults, not framework requirements. | Legal status
+    (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification requirement: binding only if
+    adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: govern-supply-chain
+  severity: medium
+  owner_role_hint: vendor_manager
+  requires:
+  - vendor_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing supply chain security practices are integrated into risk
+      programmes and monitored through the product and service life cycle (policy, register, report or
+      screenshot as applicable), with owner and date visible.
+    accepted_types: *id004
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.SC-09
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that supply chain security practices are integrated
+    into risk programmes and monitored through the product and service life cycle; then refresh vendor_register
+    evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-GV.SC-10
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Post-agreement supply chain provisions
+  description: 'Supply chain risk plans cover activities after a partnership or service agreement ends.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: govern-supply-chain
+  severity: medium
+  owner_role_hint: vendor_manager
+  requires:
+  - vendor_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing supply chain risk plans cover activities after a partnership
+      or service agreement ends (policy, register, report or screenshot as applicable), with owner and
+      date visible.
+    accepted_types: *id004
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: GV.SC-10
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that supply chain risk plans cover activities
+    after a partnership or service agreement ends; then refresh vendor_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.AM-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Hardware inventory maintained
+  description: 'Inventories of hardware managed by the organisation are maintained. Applicability: voluntary
+    CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile and risk
+    appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework for this
+    control unless expressly stated in this description; evidence-age/review-interval values are Sampati
+    defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-asset-management
+  severity: medium
+  owner_role_hint: it_admin
+  requires:
+  - asset_inventory
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: hardware_inventory_current
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.AM-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that inventories of hardware managed by the organisation
+    are maintained; then refresh asset_inventory evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.AM-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Software and services inventory maintained
+  description: 'Inventories of software, services and systems managed by the organisation are maintained.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-asset-management
+  severity: medium
+  owner_role_hint: it_admin
+  requires:
+  - asset_inventory
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: software_inventory_current
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.AM-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that inventories of software, services and systems
+    managed by the organisation are maintained; then refresh asset_inventory evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.AM-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Network communication flows represented
+  description: 'Representations of authorised network communication and internal and external data flows
+    are maintained. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s
+    Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is
+    set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-asset-management
+  severity: medium
+  owner_role_hint: network_admin
+  requires:
+  - network_config
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: data_flow_map_current
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.AM-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that representations of authorised network communication
+    and internal and external data flows are maintained; then refresh network_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.AM-04
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Supplier services inventory maintained
+  description: 'Inventories of services provided by suppliers are maintained. Applicability: voluntary
+    CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile and risk
+    appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework for this
+    control unless expressly stated in this description; evidence-age/review-interval values are Sampati
+    defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-asset-management
+  severity: medium
+  owner_role_hint: vendor_manager
+  requires:
+  - vendor_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: supplier_services_inventory_current
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.AM-04
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that inventories of services provided by suppliers
+    are maintained; then refresh vendor_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.AM-05
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Assets prioritised by criticality
+  description: 'Assets are prioritised based on classification, criticality, resources and mission impact.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-asset-management
+  severity: medium
+  owner_role_hint: it_admin
+  requires:
+  - asset_inventory
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing assets are prioritised based on classification, criticality,
+      resources and mission impact (policy, register, report or screenshot as applicable), with owner
+      and date visible.
+    accepted_types: &id005
+    - xlsx
+    - csv
+    - json
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.AM-05
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that assets are prioritised based on classification,
+    criticality, resources and mission impact; then refresh asset_inventory evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.AM-07
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Data inventory maintained
+  description: 'Inventories of data and corresponding metadata for designated data types are maintained.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-asset-management
+  severity: medium
+  owner_role_hint: data_owner
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: data_inventory_current
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.AM-07
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that inventories of data and corresponding metadata
+    for designated data types are maintained; then refresh data_inventory evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.AM-08
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Assets managed through life cycle
+  description: 'Systems, hardware, software, services and data are managed throughout their life cycles.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-asset-management
+  severity: medium
+  owner_role_hint: it_admin
+  requires:
+  - asset_inventory
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing systems, hardware, software, services and data are managed
+      throughout their life cycles (policy, register, report or screenshot as applicable), with owner
+      and date visible.
+    accepted_types: *id005
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.AM-08
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that systems, hardware, software, services and
+    data are managed throughout their life cycles; then refresh asset_inventory evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.RA-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Vulnerabilities identified and recorded
+  description: 'Vulnerabilities in assets are identified, validated and recorded. Applicability: voluntary
+    CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile and risk
+    appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework for this
+    control unless expressly stated in this description; evidence-age/review-interval values are Sampati
+    defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-risk-assessment
+  severity: high
+  owner_role_hint: security_engineer
+  requires:
+  - vulnerability_scan
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: vulnerability_management_current
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.RA-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that vulnerabilities in assets are identified,
+    validated and recorded; then refresh vulnerability_scan evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.RA-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Threat intelligence received
+  description: 'Cyber threat intelligence is received from information sharing forums and sources. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-risk-assessment
+  severity: medium
+  owner_role_hint: soc_lead
+  requires:
+  - threat_intelligence
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: threat_intelligence_process_active
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.RA-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that cyber threat intelligence is received from
+    information sharing forums and sources; then refresh threat_intelligence evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.RA-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Threats identified and recorded
+  description: 'Internal and external threats to the organisation are identified and recorded. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-risk-assessment
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - risk_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing internal and external threats to the organisation are identified
+      and recorded (policy, register, report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id002
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.RA-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that internal and external threats to the organisation
+    are identified and recorded; then refresh risk_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.RA-04
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Impact and likelihood recorded
+  description: 'Potential impacts and likelihoods of threats exploiting vulnerabilities are identified
+    and recorded. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s
+    Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is
+    set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-risk-assessment
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - risk_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing potential impacts and likelihoods of threats exploiting
+      vulnerabilities are identified and recorded (policy, register, report or screenshot as applicable),
+      with owner and date visible.
+    accepted_types: *id002
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.RA-04
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that potential impacts and likelihoods of threats
+    exploiting vulnerabilities are identified and recorded; then refresh risk_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.RA-05
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Risk prioritisation from threat data
+  description: 'Threats, vulnerabilities, likelihoods and impacts inform inherent risk understanding and
+    response prioritisation. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the
+    organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric
+    threshold is set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-risk-assessment
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - risk_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing threats, vulnerabilities, likelihoods and impacts inform
+      inherent risk understanding and response prioritisation (policy, register, report or screenshot
+      as applicable), with owner and date visible.
+    accepted_types: *id002
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.RA-05
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that threats, vulnerabilities, likelihoods and
+    impacts inform inherent risk understanding and response prioritisation; then refresh risk_register
+    evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.RA-06
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Risk responses tracked
+  description: 'Risk responses are chosen, prioritised, planned, tracked and communicated. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-risk-assessment
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - risk_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: risk_responses_tracked
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.RA-06
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that risk responses are chosen, prioritised,
+    planned, tracked and communicated; then refresh risk_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.RA-07
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Changes and exceptions risk-assessed
+  description: 'Changes and exceptions are managed, assessed for risk impact, recorded and tracked. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-risk-assessment
+  severity: medium
+  owner_role_hint: engineering_lead
+  requires:
+  - change_record
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: change_management_enforced
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.RA-07
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that changes and exceptions are managed, assessed
+    for risk impact, recorded and tracked; then refresh change_record evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.RA-08
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Vulnerability disclosure process
+  description: 'Processes for receiving, analysing and responding to vulnerability disclosures are established.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-risk-assessment
+  severity: high
+  owner_role_hint: security_engineer
+  requires:
+  - vulnerability_scan
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: disclosure_process_active
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.RA-08
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that processes for receiving, analysing and responding
+    to vulnerability disclosures are established; then refresh vulnerability_scan evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.RA-09
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Authenticity assessed before use
+  description: 'Authenticity and integrity of hardware and software are assessed before acquisition and
+    use. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-risk-assessment
+  severity: medium
+  owner_role_hint: it_admin
+  requires:
+  - asset_inventory
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing authenticity and integrity of hardware and software are
+      assessed before acquisition and use (policy, register, report or screenshot as applicable), with
+      owner and date visible.
+    accepted_types: *id005
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.RA-09
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that authenticity and integrity of hardware and
+    software are assessed before acquisition and use; then refresh asset_inventory evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.RA-10
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Critical suppliers assessed pre-acquisition
+  description: 'Critical suppliers are assessed before acquisition. Applicability: voluntary CSF 2.0 outcome;
+    applicability/priority set by the organisation''s Current/Target Profile and risk appetite; NIST does
+    not certify. Threshold: no numeric threshold is set by the framework for this control unless expressly
+    stated in this description; evidence-age/review-interval values are Sampati defaults, not framework
+    requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-risk-assessment
+  severity: medium
+  owner_role_hint: vendor_manager
+  requires:
+  - vendor_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing critical suppliers are assessed before acquisition (policy,
+      register, report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id004
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.RA-10
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that critical suppliers are assessed before acquisition;
+    then refresh vendor_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.IM-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Improvements from evaluations
+  description: 'Improvements are identified from evaluations. Applicability: voluntary CSF 2.0 outcome;
+    applicability/priority set by the organisation''s Current/Target Profile and risk appetite; NIST does
+    not certify. Threshold: no numeric threshold is set by the framework for this control unless expressly
+    stated in this description; evidence-age/review-interval values are Sampati defaults, not framework
+    requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-improvement
+  severity: medium
+  owner_role_hint: compliance_officer
+  requires:
+  - audit_record
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing improvements are identified from evaluations (policy, register,
+      report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id003
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.IM-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that improvements are identified from evaluations;
+    then refresh audit_record evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.IM-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Improvements from tests and exercises
+  description: 'Improvements are identified from security tests and exercises, including with suppliers.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-improvement
+  severity: medium
+  owner_role_hint: compliance_officer
+  requires:
+  - audit_record
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing improvements are identified from security tests and exercises,
+      including with suppliers (policy, register, report or screenshot as applicable), with owner and
+      date visible.
+    accepted_types: *id003
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.IM-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that improvements are identified from security
+    tests and exercises, including with suppliers; then refresh audit_record evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.IM-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Improvements from operations
+  description: 'Improvements are identified from execution of operational processes, procedures and activities.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: identify-improvement
+  severity: medium
+  owner_role_hint: compliance_officer
+  requires:
+  - audit_record
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing improvements are identified from execution of operational
+      processes, procedures and activities (policy, register, report or screenshot as applicable), with
+      owner and date visible.
+    accepted_types: *id003
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.IM-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that improvements are identified from execution
+    of operational processes, procedures and activities; then refresh audit_record evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-ID.IM-04
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Cyber plans maintained and improved
+  description: 'Incident response and other cybersecurity plans affecting operations are established,
+    communicated, maintained and improved. Applicability: voluntary CSF 2.0 outcome; applicability/priority
+    set by the organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold:
+    no numeric threshold is set by the framework for this control unless expressly stated in this description;
+    evidence-age/review-interval values are Sampati defaults, not framework requirements. | Legal status
+    (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification requirement: binding only if
+    adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: identify-improvement
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: incident_plan_current
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: ID.IM-04
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that incident response and other cybersecurity
+    plans affecting operations are established, communicated, maintained and improved; then refresh incident_register
+    evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.AA-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Identities and credentials managed
+  description: 'Identities and credentials for authorised users, services and hardware are managed. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-access-control
+  severity: high
+  owner_role_hint: it_admin
+  requires:
+  - identity_config
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: identity_lifecycle_managed
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.AA-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that identities and credentials for authorised
+    users, services and hardware are managed; then refresh identity_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.AA-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Identities proofed and bound
+  description: 'Identities are proofed and bound to credentials based on interaction context. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-access-control
+  severity: high
+  owner_role_hint: it_admin
+  requires:
+  - identity_config
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing identities are proofed and bound to credentials based on
+      interaction context (policy, register, report or screenshot as applicable), with owner and date
+      visible.
+    accepted_types: &id006
+    - png
+    - pdf
+    - json
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.AA-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that identities are proofed and bound to credentials
+    based on interaction context; then refresh identity_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.AA-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Users, services and hardware authenticated
+  description: 'Users, services and hardware are authenticated commensurate with the risk of the transaction;
+    MFA for administrators is one component, not the whole outcome. Applicability: voluntary CSF 2.0 outcome;
+    applicability/priority set by the organisation''s Current/Target Profile and risk appetite; NIST does
+    not certify. Threshold: no numeric threshold is set by the framework for this control unless expressly
+    stated in this description; evidence-age/review-interval values are Sampati defaults, not framework
+    requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-access-control
+  severity: critical
+  owner_role_hint: it_admin
+  requires:
+  - identity_config
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: authentication_policy_enforced
+      op: eq
+      value: true
+    - field: mfa_enabled_for_admins
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.AA-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that users, services and hardware are authenticated
+    commensurate with risk; then refresh identity_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.AA-04
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Identity assertions protected
+  description: 'Identity assertions are protected, conveyed and verified. Applicability: voluntary CSF
+    2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile and risk appetite;
+    NIST does not certify. Threshold: no numeric threshold is set by the framework for this control unless
+    expressly stated in this description; evidence-age/review-interval values are Sampati defaults, not
+    framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-access-control
+  severity: high
+  owner_role_hint: it_admin
+  requires:
+  - identity_config
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing identity assertions are protected, conveyed and verified
+      (policy, register, report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id006
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.AA-04
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that identity assertions are protected, conveyed
+    and verified; then refresh identity_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.AA-05
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Access permissions least-privilege
+  description: 'Access permissions and authorisations are defined, managed, enforced and reviewed using
+    least privilege and separation of duties. Applicability: voluntary CSF 2.0 outcome; applicability/priority
+    set by the organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold:
+    no numeric threshold is set by the framework for this control unless expressly stated in this description;
+    evidence-age/review-interval values are Sampati defaults, not framework requirements. | Legal status
+    (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification requirement: binding only if
+    adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: protect-access-control
+  severity: critical
+  owner_role_hint: it_admin
+  requires:
+  - access_control_config
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: least_privilege_enforced
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.AA-05
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that access permissions and authorisations are
+    defined, managed, enforced and reviewed using least privilege and separation of duties; then refresh
+    access_control_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.AA-06
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Physical access managed
+  description: 'Physical access to assets is managed, monitored and enforced commensurate with risk. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-access-control
+  severity: medium
+  owner_role_hint: facilities
+  requires:
+  - physical_security_record
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: entry_controls_active
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.AA-06
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that physical access to assets is managed, monitored
+    and enforced commensurate with risk; then refresh physical_security_record evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.AT-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: General awareness training
+  description: 'Personnel receive awareness and training to perform general tasks with cybersecurity risks
+    in mind. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s
+    Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is
+    set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-training
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - training_record
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: training_completion_current
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.AT-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that personnel receive awareness and training
+    to perform general tasks with cybersecurity risks in mind; then refresh training_record evidence and
+    re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.AT-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Specialised role training
+  description: 'Individuals in specialised roles receive training to perform relevant tasks with cybersecurity
+    risks in mind. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s
+    Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is
+    set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-training
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - training_record
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing individuals in specialised roles receive training to perform
+      relevant tasks with cybersecurity risks in mind (policy, register, report or screenshot as applicable),
+      with owner and date visible.
+    accepted_types:
+    - pdf
+    - xlsx
+    - csv
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.AT-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that individuals in specialised roles receive
+    training to perform relevant tasks with cybersecurity risks in mind; then refresh training_record
+    evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.DS-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Data at rest protected
+  description: 'Confidentiality, integrity and availability of data at rest are protected. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-data-security
+  severity: critical
+  owner_role_hint: security_engineer
+  requires:
+  - encryption_config
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: encryption_at_rest
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.DS-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that confidentiality, integrity and availability
+    of data at rest are protected; then refresh encryption_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.DS-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Data in transit protected
+  description: 'Confidentiality, integrity and availability of data in transit are protected. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-data-security
+  severity: critical
+  owner_role_hint: security_engineer
+  requires:
+  - encryption_config
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: encryption_in_transit
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.DS-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that confidentiality, integrity and availability
+    of data in transit are protected; then refresh encryption_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.DS-10
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Data in use protected
+  description: 'Confidentiality, integrity and availability of data in use are protected. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-data-security
+  severity: high
+  owner_role_hint: security_engineer
+  requires:
+  - encryption_config
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing confidentiality, integrity and availability of data in use
+      are protected (policy, register, report or screenshot as applicable), with owner and date visible.
+    accepted_types:
+    - png
+    - pdf
+    - json
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.DS-10
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that confidentiality, integrity and availability
+    of data in use are protected; then refresh encryption_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.DS-11
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Backups created and tested
+  description: 'Backups of data are created, protected, maintained and tested. Applicability: voluntary
+    CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile and risk
+    appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework for this
+    control unless expressly stated in this description; evidence-age/review-interval values are Sampati
+    defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-data-security
+  severity: critical
+  owner_role_hint: it_admin
+  requires:
+  - backup_config
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: backups_tested_current
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.DS-11
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that backups of data are created, protected,
+    maintained and tested; then refresh backup_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.PS-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Configuration management applied
+  description: 'Configuration management practices are established and applied. Applicability: voluntary
+    CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile and risk
+    appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework for this
+    control unless expressly stated in this description; evidence-age/review-interval values are Sampati
+    defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-platform-security
+  severity: medium
+  owner_role_hint: security_engineer
+  requires:
+  - security_config
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: secure_baselines_applied
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.PS-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that configuration management practices are established
+    and applied; then refresh security_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.PS-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Software maintained and removed
+  description: 'Software is maintained, replaced and removed commensurate with risk. Applicability: voluntary
+    CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile and risk
+    appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework for this
+    control unless expressly stated in this description; evidence-age/review-interval values are Sampati
+    defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-platform-security
+  severity: high
+  owner_role_hint: it_admin
+  requires:
+  - endpoint_config
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: unsupported_software_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.PS-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that software is maintained, replaced and removed
+    commensurate with risk; then refresh endpoint_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.PS-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Hardware maintained and removed
+  description: 'Hardware is maintained, replaced and removed commensurate with risk. Applicability: voluntary
+    CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile and risk
+    appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework for this
+    control unless expressly stated in this description; evidence-age/review-interval values are Sampati
+    defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-platform-security
+  severity: medium
+  owner_role_hint: it_admin
+  requires:
+  - asset_inventory
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing hardware is maintained, replaced and removed commensurate
+      with risk (policy, register, report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id005
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.PS-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that hardware is maintained, replaced and removed
+    commensurate with risk; then refresh asset_inventory evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.PS-04
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Log records available for monitoring
+  description: 'Log records are generated and made available for continuous monitoring. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-platform-security
+  severity: medium
+  owner_role_hint: soc_lead
+  requires:
+  - logging_config
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: central_logging_active
+      op: eq
+      value: true
+    - field: logs_available_for_monitoring
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.PS-04
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that log records are generated and made available
+    for continuous monitoring; then refresh logging_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.PS-05
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Unauthorised software prevented
+  description: 'Installation and execution of unauthorised software are prevented. Applicability: voluntary
+    CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile and risk
+    appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework for this
+    control unless expressly stated in this description; evidence-age/review-interval values are Sampati
+    defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-platform-security
+  severity: high
+  owner_role_hint: it_admin
+  requires:
+  - endpoint_config
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: software_installation_controlled
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.PS-05
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that installation and execution of unauthorised
+    software are prevented; then refresh endpoint_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.PS-06
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Secure development integrated
+  description: 'Secure software development practices are integrated and monitored through the development
+    life cycle. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s
+    Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is
+    set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-platform-security
+  severity: medium
+  owner_role_hint: engineering_lead
+  requires:
+  - change_record
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: secure_sdlc_applied
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.PS-06
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that secure software development practices are
+    integrated and monitored through the development life cycle; then refresh change_record evidence and
+    re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.IR-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Networks protected from unauthorised access
+  description: 'Networks and environments are protected from unauthorised logical access and usage. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-resilience
+  severity: medium
+  owner_role_hint: network_admin
+  requires:
+  - network_config
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: network_access_controls_enforced
+      op: eq
+      value: true
+    - field: network_segmentation_enforced
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.IR-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that networks and environments are protected
+    from unauthorised logical access and usage; then refresh network_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.IR-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Assets protected from environmental threats
+  description: 'Technology assets are protected from environmental threats. Applicability: voluntary CSF
+    2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile and risk appetite;
+    NIST does not certify. Threshold: no numeric threshold is set by the framework for this control unless
+    expressly stated in this description; evidence-age/review-interval values are Sampati defaults, not
+    framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-resilience
+  severity: medium
+  owner_role_hint: facilities
+  requires:
+  - physical_security_record
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing technology assets are protected from environmental threats
+      (policy, register, report or screenshot as applicable), with owner and date visible.
+    accepted_types:
+    - pdf
+    - png
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.IR-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that technology assets are protected from environmental
+    threats; then refresh physical_security_record evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.IR-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Resilience mechanisms implemented
+  description: 'Mechanisms achieve resilience requirements in normal and adverse situations. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-resilience
+  severity: high
+  owner_role_hint: it_admin
+  requires:
+  - backup_config
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: redundancy_in_place
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.IR-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that mechanisms achieve resilience requirements
+    in normal and adverse situations; then refresh backup_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-PR.IR-04
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Adequate capacity maintained
+  description: 'Adequate resource capacity to ensure availability is maintained. Applicability: voluntary
+    CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile and risk
+    appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework for this
+    control unless expressly stated in this description; evidence-age/review-interval values are Sampati
+    defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: protect-resilience
+  severity: medium
+  owner_role_hint: security_engineer
+  requires:
+  - security_config
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: capacity_monitoring_active
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: PR.IR-04
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that adequate resource capacity to ensure availability
+    is maintained; then refresh security_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-DE.CM-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Networks monitored for adverse events
+  description: 'Networks and network services are monitored to find potentially adverse events. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: detect-monitoring
+  severity: critical
+  owner_role_hint: soc_lead
+  requires:
+  - logging_config
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: network_monitoring_active
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: DE.CM-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that networks and network services are monitored
+    to find potentially adverse events; then refresh logging_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-DE.CM-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Physical environment monitored
+  description: 'The physical environment is monitored to find potentially adverse events. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: detect-monitoring
+  severity: medium
+  owner_role_hint: facilities
+  requires:
+  - physical_security_record
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: physical_monitoring_active
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: DE.CM-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that the physical environment is monitored to
+    find potentially adverse events; then refresh physical_security_record evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-DE.CM-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Personnel and technology use monitored
+  description: 'Personnel activity and technology usage are monitored to find potentially adverse events.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: detect-monitoring
+  severity: medium
+  owner_role_hint: soc_lead
+  requires:
+  - logging_config
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing personnel activity and technology usage are monitored to
+      find potentially adverse events (policy, register, report or screenshot as applicable), with owner
+      and date visible.
+    accepted_types:
+    - png
+    - pdf
+    - json
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: DE.CM-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that personnel activity and technology usage
+    are monitored to find potentially adverse events; then refresh logging_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-DE.CM-06
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: External providers monitored
+  description: 'External service provider activities and services are monitored to find potentially adverse
+    events. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s
+    Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is
+    set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: detect-monitoring
+  severity: medium
+  owner_role_hint: vendor_manager
+  requires:
+  - vendor_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing external service provider activities and services are monitored
+      to find potentially adverse events (policy, register, report or screenshot as applicable), with
+      owner and date visible.
+    accepted_types: *id004
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: DE.CM-06
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that external service provider activities and
+    services are monitored to find potentially adverse events; then refresh vendor_register evidence and
+    re-test.
+- schema_version: 1.0.0
+  control_id: NIST-DE.CM-09
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Computing environments monitored
+  description: 'Computing hardware, software, runtime environments and their data are monitored to find
+    potentially adverse events. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by
+    the organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold: no
+    numeric threshold is set by the framework for this control unless expressly stated in this description;
+    evidence-age/review-interval values are Sampati defaults, not framework requirements. | Legal status
+    (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification requirement: binding only if
+    adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: detect-monitoring
+  severity: medium
+  owner_role_hint: soc_lead
+  requires:
+  - logging_config
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: endpoint_monitoring_active
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: DE.CM-09
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that computing hardware, software, runtime environments
+    and their data are monitored to find potentially adverse events; then refresh logging_config evidence
+    and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-DE.AE-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Adverse events analysed
+  description: 'Potentially adverse events are analysed to better understand associated activities. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: detect-event-analysis
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing potentially adverse events are analysed to better understand
+      associated activities (policy, register, report or screenshot as applicable), with owner and date
+      visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: DE.AE-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that potentially adverse events are analysed
+    to better understand associated activities; then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-DE.AE-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Information correlated across sources
+  description: 'Information is correlated from multiple sources. Applicability: voluntary CSF 2.0 outcome;
+    applicability/priority set by the organisation''s Current/Target Profile and risk appetite; NIST does
+    not certify. Threshold: no numeric threshold is set by the framework for this control unless expressly
+    stated in this description; evidence-age/review-interval values are Sampati defaults, not framework
+    requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: detect-event-analysis
+  severity: medium
+  owner_role_hint: soc_lead
+  requires:
+  - logging_config
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: log_correlation_active
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: DE.AE-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that information is correlated from multiple
+    sources; then refresh logging_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-DE.AE-04
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Event impact and scope understood
+  description: 'Estimated impact and scope of adverse events are understood. Applicability: voluntary
+    CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile and risk
+    appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework for this
+    control unless expressly stated in this description; evidence-age/review-interval values are Sampati
+    defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: detect-event-analysis
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing estimated impact and scope of adverse events are understood
+      (policy, register, report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: DE.AE-04
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that estimated impact and scope of adverse events
+    are understood; then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-DE.AE-06
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Event information shared with authorised parties
+  description: 'Information on adverse events is provided to authorised staff and tools. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: detect-event-analysis
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing information on adverse events is provided to authorised
+      staff and tools (policy, register, report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: DE.AE-06
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that information on adverse events is provided
+    to authorised staff and tools; then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-DE.AE-07
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Threat intelligence integrated into analysis
+  description: 'Cyber threat intelligence and contextual information are integrated into event analysis.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: detect-event-analysis
+  severity: medium
+  owner_role_hint: soc_lead
+  requires:
+  - threat_intelligence
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing cyber threat intelligence and contextual information are
+      integrated into event analysis (policy, register, report or screenshot as applicable), with owner
+      and date visible.
+    accepted_types:
+    - pdf
+    - csv
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: DE.AE-07
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that cyber threat intelligence and contextual
+    information are integrated into event analysis; then refresh threat_intelligence evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-DE.AE-08
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Incidents declared against criteria
+  description: 'Incidents are declared when adverse events meet defined incident criteria. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: detect-event-analysis
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: incident_criteria_defined
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: DE.AE-08
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that incidents are declared when adverse events
+    meet defined incident criteria; then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RS.MA-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Incident response plan executed
+  description: 'The incident response plan is executed with relevant third parties once an incident is
+    declared. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s
+    Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is
+    set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: respond-management
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing the incident response plan is executed with relevant third
+      parties once an incident is declared (policy, register, report or screenshot as applicable), with
+      owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RS.MA-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that the incident response plan is executed with
+    relevant third parties once an incident is declared; then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RS.MA-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Incident reports triaged
+  description: 'Incident reports are triaged and validated. Applicability: voluntary CSF 2.0 outcome;
+    applicability/priority set by the organisation''s Current/Target Profile and risk appetite; NIST does
+    not certify. Threshold: no numeric threshold is set by the framework for this control unless expressly
+    stated in this description; evidence-age/review-interval values are Sampati defaults, not framework
+    requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: respond-management
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing incident reports are triaged and validated (policy, register,
+      report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RS.MA-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that incident reports are triaged and validated;
+    then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RS.MA-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Incidents categorised and prioritised
+  description: 'Incidents are categorised and prioritised. Applicability: voluntary CSF 2.0 outcome; applicability/priority
+    set by the organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold:
+    no numeric threshold is set by the framework for this control unless expressly stated in this description;
+    evidence-age/review-interval values are Sampati defaults, not framework requirements. | Legal status
+    (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification requirement: binding only if
+    adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: respond-management
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing incidents are categorised and prioritised (policy, register,
+      report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RS.MA-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that incidents are categorised and prioritised;
+    then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RS.MA-04
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Incidents escalated as needed
+  description: 'Incidents are escalated or elevated as needed. Applicability: voluntary CSF 2.0 outcome;
+    applicability/priority set by the organisation''s Current/Target Profile and risk appetite; NIST does
+    not certify. Threshold: no numeric threshold is set by the framework for this control unless expressly
+    stated in this description; evidence-age/review-interval values are Sampati defaults, not framework
+    requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: respond-management
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing incidents are escalated or elevated as needed (policy, register,
+      report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RS.MA-04
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that incidents are escalated or elevated as needed;
+    then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RS.MA-05
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Recovery initiation criteria applied
+  description: 'Criteria for initiating incident recovery are applied. Applicability: voluntary CSF 2.0
+    outcome; applicability/priority set by the organisation''s Current/Target Profile and risk appetite;
+    NIST does not certify. Threshold: no numeric threshold is set by the framework for this control unless
+    expressly stated in this description; evidence-age/review-interval values are Sampati defaults, not
+    framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: respond-management
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing criteria for initiating incident recovery are applied (policy,
+      register, report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RS.MA-05
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that criteria for initiating incident recovery
+    are applied; then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RS.AN-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Root cause analysis performed
+  description: 'Analysis establishes what took place during an incident and its root cause. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: respond-analysis
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing analysis establishes what took place during an incident
+      and its root cause (policy, register, report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RS.AN-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that analysis establishes what took place during
+    an incident and its root cause; then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RS.AN-06
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Investigation actions recorded
+  description: 'Actions during an investigation are recorded and record integrity and provenance preserved.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: respond-analysis
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing actions during an investigation are recorded and record
+      integrity and provenance preserved (policy, register, report or screenshot as applicable), with
+      owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RS.AN-06
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that actions during an investigation are recorded
+    and record integrity and provenance preserved; then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RS.AN-07
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Incident data integrity preserved
+  description: 'Incident data and metadata are collected and their integrity and provenance preserved.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: respond-analysis
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing incident data and metadata are collected and their integrity
+      and provenance preserved (policy, register, report or screenshot as applicable), with owner and
+      date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RS.AN-07
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that incident data and metadata are collected
+    and their integrity and provenance preserved; then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RS.AN-08
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Incident magnitude estimated
+  description: 'An incident''s magnitude is estimated and validated. Applicability: voluntary CSF 2.0
+    outcome; applicability/priority set by the organisation''s Current/Target Profile and risk appetite;
+    NIST does not certify. Threshold: no numeric threshold is set by the framework for this control unless
+    expressly stated in this description; evidence-age/review-interval values are Sampati defaults, not
+    framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: respond-analysis
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing an incident's magnitude is estimated and validated (policy,
+      register, report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RS.AN-08
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that an incident's magnitude is estimated and
+    validated; then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RS.CO-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Stakeholders notified of incidents
+  description: 'Internal and external stakeholders are notified of incidents. Applicability: voluntary
+    CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile and risk
+    appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework for this
+    control unless expressly stated in this description; evidence-age/review-interval values are Sampati
+    defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: respond-communication
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing internal and external stakeholders are notified of incidents
+      (policy, register, report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RS.CO-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that internal and external stakeholders are notified
+    of incidents; then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RS.CO-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Incident information shared
+  description: 'Information is shared with designated internal and external stakeholders. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: respond-communication
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing information is shared with designated internal and external
+      stakeholders (policy, register, report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RS.CO-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that information is shared with designated internal
+    and external stakeholders; then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RS.MI-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Incidents contained
+  description: 'Incidents are contained to prevent expansion. Applicability: voluntary CSF 2.0 outcome;
+    applicability/priority set by the organisation''s Current/Target Profile and risk appetite; NIST does
+    not certify. Threshold: no numeric threshold is set by the framework for this control unless expressly
+    stated in this description; evidence-age/review-interval values are Sampati defaults, not framework
+    requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: respond-mitigation
+  severity: critical
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing incidents are contained to prevent expansion (policy, register,
+      report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RS.MI-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that incidents are contained to prevent expansion;
+    then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RS.MI-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Incidents eradicated
+  description: 'Incidents are eradicated. Applicability: voluntary CSF 2.0 outcome; applicability/priority
+    set by the organisation''s Current/Target Profile and risk appetite; NIST does not certify. Threshold:
+    no numeric threshold is set by the framework for this control unless expressly stated in this description;
+    evidence-age/review-interval values are Sampati defaults, not framework requirements. | Legal status
+    (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification requirement: binding only if
+    adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: respond-mitigation
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing incidents are eradicated (policy, register, report or screenshot
+      as applicable), with owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RS.MI-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that incidents are eradicated; then refresh incident_register
+    evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RC.RP-01
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Recovery plan executed
+  description: 'The recovery portion of the incident response plan is executed once initiated. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: recover-execution
+  severity: high
+  owner_role_hint: it_admin
+  requires:
+  - backup_config
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing the recovery portion of the incident response plan is executed
+      once initiated (policy, register, report or screenshot as applicable), with owner and date visible.
+    accepted_types: &id008
+    - png
+    - pdf
+    - json
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RC.RP-01
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that the recovery portion of the incident response
+    plan is executed once initiated; then refresh backup_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RC.RP-02
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Recovery actions prioritised
+  description: 'Recovery actions are selected, scoped, prioritised and performed. Applicability: voluntary
+    CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile and risk
+    appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework for this
+    control unless expressly stated in this description; evidence-age/review-interval values are Sampati
+    defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted. Voluntary/contractual/certification
+    requirement: binding only if adopted, contracted or required by a customer/regulator. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: recover-execution
+  severity: high
+  owner_role_hint: it_admin
+  requires:
+  - backup_config
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing recovery actions are selected, scoped, prioritised and performed
+      (policy, register, report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id008
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RC.RP-02
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that recovery actions are selected, scoped, prioritised
+    and performed; then refresh backup_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RC.RP-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Backup integrity verified before restore
+  description: 'Integrity of backups and restoration assets is verified before use in restoration. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: recover-execution
+  severity: high
+  owner_role_hint: it_admin
+  requires:
+  - backup_config
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: backup_integrity_verified
+      op: eq
+      value: true
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RC.RP-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that integrity of backups and restoration assets
+    is verified before use in restoration; then refresh backup_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RC.RP-04
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Post-incident norms established
+  description: 'Critical mission functions and risk management are considered to establish post-incident
+    operational norms. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s
+    Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is
+    set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: recover-execution
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing critical mission functions and risk management are considered
+      to establish post-incident operational norms (policy, register, report or screenshot as applicable),
+      with owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RC.RP-04
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that critical mission functions and risk management
+    are considered to establish post-incident operational norms; then refresh incident_register evidence
+    and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RC.RP-05
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Restored assets verified
+  description: 'Integrity of restored assets is verified, systems restored and normal operating status
+    confirmed. Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s
+    Current/Target Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is
+    set by the framework for this control unless expressly stated in this description; evidence-age/review-interval
+    values are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: recover-execution
+  severity: high
+  owner_role_hint: it_admin
+  requires:
+  - backup_config
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing integrity of restored assets is verified, systems restored
+      and normal operating status confirmed (policy, register, report or screenshot as applicable), with
+      owner and date visible.
+    accepted_types: *id008
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RC.RP-05
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that integrity of restored assets is verified,
+    systems restored and normal operating status confirmed; then refresh backup_config evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RC.RP-06
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Recovery completion declared
+  description: 'The end of incident recovery is declared against criteria and incident documentation completed.
+    Applicability: voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target
+    Profile and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: recover-execution
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing the end of incident recovery is declared against criteria
+      and incident documentation completed (policy, register, report or screenshot as applicable), with
+      owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RC.RP-06
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that the end of incident recovery is declared
+    against criteria and incident documentation completed; then refresh incident_register evidence and
+    re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RC.CO-03
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Recovery progress communicated
+  description: 'Recovery activities and progress are communicated to designated stakeholders. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: recover-communication
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing recovery activities and progress are communicated to designated
+      stakeholders (policy, register, report or screenshot as applicable), with owner and date visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RC.CO-03
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that recovery activities and progress are communicated
+    to designated stakeholders; then refresh incident_register evidence and re-test.
+- schema_version: 1.0.0
+  control_id: NIST-RC.CO-04
+  framework: NIST CSF
+  framework_version: '2.0'
+  title: Public recovery updates shared
+  description: 'Public updates on incident recovery are shared using approved methods and messaging. Applicability:
+    voluntary CSF 2.0 outcome; applicability/priority set by the organisation''s Current/Target Profile
+    and risk appetite; NIST does not certify. Threshold: no numeric threshold is set by the framework
+    for this control unless expressly stated in this description; evidence-age/review-interval values
+    are Sampati defaults, not framework requirements. | Legal status (27 Dec 2026): binding_if_adopted.
+    Voluntary/contractual/certification requirement: binding only if adopted, contracted or required by
+    a customer/regulator. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: recover-communication
+  severity: high
+  owner_role_hint: soc_lead
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current evidence showing public updates on incident recovery are shared using approved
+      methods and messaging (policy, register, report or screenshot as applicable), with owner and date
+      visible.
+    accepted_types: *id007
+    review_interval_days: 180
+  citations:
+  - source: NIST CSF 2.0 (CSWP 29)
+    clause: RC.CO-04
+  - source: Cross-reference (paraphrased theme only)
+    clause: CSF 2.0 Informative References / Implementation Examples and Tiers not enumerated
+  remediation: Assign an owner and implement measures so that public updates on incident recovery are
+    shared using approved methods and messaging; then refresh incident_register evidence and re-test.

@@ -164,7 +164,7 @@ impl Settings {
             marketplace_enabled: env_bool("SAMPATI_MARKETPLACE_ENABLED", true),
             marketplace_index_url: env_or(
                 "SAMPATI_MARKETPLACE_INDEX_URL",
-                "https://raw.githubusercontent.com/VayuX-Systems/sampati-sdk/main/marketplace/registry.json",
+                "https://raw.githubusercontent.com/VayuX-Systems/sampati-plugin-sdk/main/marketplace/registry.json",
             ),
         })
     }
