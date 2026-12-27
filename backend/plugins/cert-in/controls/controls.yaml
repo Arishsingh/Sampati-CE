@@ -1,0 +1,1615 @@
+controls:
+- schema_version: 1.0.0
+  control_id: CERTIN-01
+  framework: CERT-In
+  framework_version: '2022'
+  title: ICT clocks synchronised to NIC or NPL NTP
+  description: 'All ICT systems synchronise clocks using NIC or NPL NTP servers, or servers traceable
+    to them. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability,
+    exemptions and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: time-sync
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - security_config
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: ntp_sync_enabled
+      op: eq
+      value: true
+    - field: ntp_source_traceable_to_nic_npl
+      op: eq
+      value: true
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (i)
+  remediation: Point NTP to NIC/NPL or a traceable source on all ICT systems.
+- schema_version: 1.0.0
+  control_id: CERTIN-02
+  framework: CERT-In
+  framework_version: '2022'
+  title: Clock drift monitored across ICT estate (no Directions drift limit)
+  description: 'NTP synchronisation coverage and drift are monitored and alerted. Directions require synchronisation
+    to NIC/NPL-traceable sources but state no numeric drift limit; any drift threshold is a Sampati default
+    and is not encoded as law. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities
+    (subject to applicability, exemptions and any phased dates in the pack README). Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: time-sync
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - security_config
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: ntp_coverage_percent
+      op: gte
+      value: 100
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+    - field: clock_drift_monitoring_enabled
+      op: eq
+      value: true
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (i)
+  remediation: Monitor NTP coverage and alert on drift or unsynchronised hosts.
+- schema_version: 1.0.0
+  control_id: CERTIN-03
+  framework: CERT-In
+  framework_version: '2022'
+  title: Six-hour incident reporting procedure defined
+  description: 'A documented procedure ensures Annexure I incidents are reported to CERT-In within six
+    hours of noticing or being brought to notice. | Legal status (27 Dec 2026): binding_now. In force
+    for in-scope entities (subject to applicability, exemptions and any phased dates in the pack README).
+    Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise. Attested/manual
+    evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: certin_report_sla_hours
+      op: lte
+      value: 6
+      description: Regulatory value from the cited provision; verify current text/applicability.
+    - field: incident_escalation_defined
+      op: eq
+      value: true
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (ii)
+  remediation: Define detection-to-report escalation that completes within six hours.
+- schema_version: 1.0.0
+  control_id: CERTIN-04
+  framework: CERT-In
+  framework_version: '2022'
+  title: CERT-In reporting channels documented and tested
+  description: 'Current CERT-In reporting channels published by CERT-In are recorded in the incident plan
+    and reachable out of hours. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities
+    (subject to applicability, exemptions and any phased dates in the pack README). Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload the incident plan page listing CERT-In reporting channels and test evidence.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (ii)
+  remediation: Record and test CERT-In email and phone reporting routes.
+- schema_version: 1.0.0
+  control_id: CERTIN-05
+  framework: CERT-In
+  framework_version: '2022'
+  title: Incident awareness time is recorded
+  description: 'The time an incident was noticed or brought to notice is captured to start and evidence
+    the six-hour clock. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject
+    to applicability, exemptions and any phased dates in the pack README). Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: incident_awareness_time_recorded
+      op: eq
+      value: true
+    - field: incidents_reported_late_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (ii)
+  remediation: Timestamp awareness in the incident register for every reportable incident.
+- schema_version: 1.0.0
+  control_id: CERTIN-06
+  framework: CERT-In
+  framework_version: '2022'
+  title: Scanning, compromise and unauthorised access are reportable
+  description: 'Annexure I (i)-(iii): targeted scanning/probing of critical networks/systems, compromise
+    of critical systems/information, unauthorised access of IT systems/data are triaged as six-hour reportable.
+    | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability,
+    exemptions and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload triage guidance mapping scanning, compromise and unauthorised access to Annexure
+      I.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (ii); Annexure I
+  remediation: Add these incident types to detection and triage rules.
+- schema_version: 1.0.0
+  control_id: CERTIN-07
+  framework: CERT-In
+  framework_version: '2022'
+  title: Web defacement, intrusion and malicious code are reportable
+  description: 'Annexure I (iv)-(v): website defacement/intrusion/unauthorised changes and malicious code
+    (virus/worm/Trojan/bots/spyware/ransomware/cryptominers) are six-hour reportable. | Legal status (27
+    Dec 2026): binding_now. In force for in-scope entities (subject to applicability, exemptions and any
+    phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults, not framework
+    values, unless stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload triage guidance for defacement, intrusion and malicious code including ransomware.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (ii); Annexure I
+  remediation: Treat defacement and malicious code as six-hour reportable incidents.
+- schema_version: 1.0.0
+  control_id: CERTIN-08
+  framework: CERT-In
+  framework_version: '2022'
+  title: Server, network and identity attacks are reportable
+  description: 'Annexure I (vi)-(vii): attacks on database/mail/DNS servers and network devices, and identity
+    theft/spoofing/phishing, are six-hour reportable. | Legal status (27 Dec 2026): binding_now. In force
+    for in-scope entities (subject to applicability, exemptions and any phased dates in the pack README).
+    Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise. Attested/manual
+    evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload triage guidance for server, network-device and identity or phishing attacks.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (ii); Annexure I
+  remediation: Include server, network and identity attacks in Annexure I triage.
+- schema_version: 1.0.0
+  control_id: CERTIN-09
+  framework: CERT-In
+  framework_version: '2022'
+  title: Denial-of-service and critical-system attacks are reportable
+  description: 'Annexure I (viii)-(ix): DoS/DDoS and attacks on critical infrastructure, SCADA/operational
+    technology and wireless networks are six-hour reportable. | Legal status (27 Dec 2026): binding_now.
+    In force for in-scope entities (subject to applicability, exemptions and any phased dates in the pack
+    README). Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise.
+    Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload triage guidance for DoS, DDoS and critical-system attacks.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (ii); Annexure I
+  remediation: Add DoS/DDoS and critical-system attacks to reporting triage.
+- schema_version: 1.0.0
+  control_id: CERTIN-10
+  framework: CERT-In
+  framework_version: '2022'
+  title: Data breach and data leak are reportable
+  description: 'Annexure I (x)-(xii): attacks on applications, data breach and data leak are six-hour
+    reportable (item (x) wording verified against official PDF). | Legal status (27 Dec 2026): binding_now.
+    In force for in-scope entities (subject to applicability, exemptions and any phased dates in the pack
+    README). Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise.
+    Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: data_breach_triage_defined
+      op: eq
+      value: true
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (ii); Annexure I
+  remediation: Report data breaches and leaks to CERT-In within six hours.
+- schema_version: 1.0.0
+  control_id: CERTIN-11
+  framework: CERT-In
+  framework_version: '2022'
+  title: Application, payment, cloud and IoT attacks are reportable
+  description: 'Annexure I (xiii)-(xiv),(xviii): IoT attacks, digital-payment-system attacks and cloud-system
+    attacks/incidents are six-hour reportable. | Legal status (27 Dec 2026): binding_now. In force for
+    in-scope entities (subject to applicability, exemptions and any phased dates in the pack README).
+    Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise. Attested/manual
+    evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload triage guidance for application, payment, cloud and IoT attacks.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (ii); Annexure I
+  remediation: Extend triage to application, payment, cloud and IoT incidents.
+- schema_version: 1.0.0
+  control_id: CERTIN-12
+  framework: CERT-In
+  framework_version: '2022'
+  title: Emerging-technology attacks are reportable
+  description: 'Annexure I (xix)-(xx): attacks affecting big data, blockchain/virtual assets/exchanges/custodian
+    wallets, robotics, 3D/4D printing/additive manufacturing, drones, and AI/ML systems are six-hour reportable.
+    | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability,
+    exemptions and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload triage guidance for emerging-technology incidents or a declaration none is operated.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (ii); Annexure I
+  remediation: Include listed emerging-technology systems in incident triage.
+- schema_version: 1.0.0
+  control_id: CERTIN-13
+  framework: CERT-In
+  framework_version: '2022'
+  title: Malicious/fake mobile apps and social-media compromise are reportable
+  description: 'Annexure I (xv)-(xvii): attacks through malicious mobile apps, fake mobile apps, and unauthorised
+    access to social-media accounts are six-hour reportable. Fake-app monitoring is explicitly in triage.
+    | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability,
+    exemptions and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload triage guidance for social media account compromise.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (ii); Annexure I
+  remediation: Add social account compromise to incident triage.
+- schema_version: 1.0.0
+  control_id: CERTIN-14
+  framework: CERT-In
+  framework_version: '2022'
+  title: Point of Contact designated to CERT-In
+  description: 'A Point of Contact is designated to interface with CERT-In and details are sent in the
+    Annexure II format. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject
+    to applicability, exemptions and any phased dates in the pack README). Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: governance
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - contact_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload Annexure II Point of Contact submission evidence.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (iii)
+  - source: CERT-In Directions 2022
+    clause: Annexure II
+  remediation: Designate a Point of Contact and file details with CERT-In.
+- schema_version: 1.0.0
+  control_id: CERTIN-15
+  framework: CERT-In
+  framework_version: '2022'
+  title: Point of Contact details kept current
+  description: 'Point of Contact details are updated with CERT-In whenever they change and are reachable
+    for urgent orders. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject
+    to applicability, exemptions and any phased dates in the pack README). Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: governance
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - contact_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: poc_details_reviewed_days_ago
+      op: lte
+      value: 90
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+    - field: poc_reachable_24x7
+      op: eq
+      value: true
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (iii)
+  remediation: Review Point of Contact details quarterly and update CERT-In on change.
+- schema_version: 1.0.0
+  control_id: CERTIN-16
+  framework: CERT-In
+  framework_version: '2022'
+  title: CERT-In orders actioned within directed timeframe
+  description: 'Orders or directions from CERT-In for information, assistance or action are complied with
+    within the timeframe specified. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities
+    (subject to applicability, exemptions and any phased dates in the pack README). Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: governance
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload the procedure for receiving, assigning and evidencing CERT-In orders.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (iii)
+  remediation: Assign owners and deadlines for every CERT-In order.
+- schema_version: 1.0.0
+  control_id: CERTIN-17
+  framework: CERT-In
+  framework_version: '2022'
+  title: Logs enabled on all ICT systems
+  description: 'Logging is enabled across all ICT systems, including security-relevant systems and applications.
+    | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability,
+    exemptions and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: logging
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - log_config
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: log_coverage_percent
+      op: gte
+      value: 100
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (iv)
+  remediation: Enable logs on every ICT system and close coverage gaps.
+- schema_version: 1.0.0
+  control_id: CERTIN-18
+  framework: CERT-In
+  framework_version: '2022'
+  title: Logs retained securely for rolling 180 days
+  description: 'ICT logs are maintained securely for a rolling period of 180 days. | Legal status (27
+    Dec 2026): binding_now. In force for in-scope entities (subject to applicability, exemptions and any
+    phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults, not framework
+    values, unless stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: logging
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - log_config
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: log_retention_days
+      op: gte
+      value: 180
+      description: Regulatory value from the cited provision; verify current text/applicability.
+    - field: log_storage_secure
+      op: eq
+      value: true
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (iv)
+  remediation: Set rolling log retention to at least 180 days with secure storage.
+- schema_version: 1.0.0
+  control_id: CERTIN-19
+  framework: CERT-In
+  framework_version: '2022'
+  title: Logs maintained within Indian jurisdiction
+  description: 'Logs are maintained within Indian jurisdiction; where CERT-In FAQ flexibility is relied
+    on, logs remain producible to CERT-In on incident/order and the arrangement is documented and legally
+    reviewed. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability,
+    exemptions and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: logging
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - log_config
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload log-location architecture: logs maintained within Indian jurisdiction, or FAQ-compliant
+      arrangement where logs are producible to CERT-In as guidance permits, with legal review sign-off.
+      Boolean India-only rule removed to avoid false-fail.'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (iv)
+  remediation: Store logs in India and verify cloud log regions.
+- schema_version: 1.0.0
+  control_id: CERTIN-20
+  framework: CERT-In
+  framework_version: '2022'
+  title: Logs producible to CERT-In on incident or order
+  description: 'Logs can be provided to CERT-In with an incident report or when ordered or directed. |
+    Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability,
+    exemptions and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: logging
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - log_config
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload a log-retrieval test showing export of 180-day logs within incident timelines.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (iv)
+  remediation: Test retrieval and export of historical logs.
+- schema_version: 1.0.0
+  control_id: CERTIN-21
+  framework: CERT-In
+  framework_version: '2022'
+  title: Log integrity and access protection
+  description: 'Logs are protected from tampering and unauthorised access or deletion. | Legal status
+    (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability, exemptions and
+    any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults, not framework
+    values, unless stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: logging
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - log_config
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: log_tamper_protection_enabled
+      op: eq
+      value: true
+    - field: log_admin_access_reviewed_days_ago
+      op: lte
+      value: 90
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (iv)
+  remediation: Apply immutable or access-controlled log storage.
+- schema_version: 1.0.0
+  control_id: CERTIN-22
+  framework: CERT-In
+  framework_version: '2022'
+  title: Subscriber identity validated where Direction (v) applies
+  description: 'Data centre, VPS, cloud and VPN providers record validated subscriber names and addresses.
+    | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability,
+    exemptions and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: subscriber-records
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - subscriber_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload subscriber validation procedure or a declaration that Direction (v) does not apply.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (v)
+  remediation: Validate subscriber name and address before provisioning covered services.
+- schema_version: 1.0.0
+  control_id: CERTIN-23
+  framework: CERT-In
+  framework_version: '2022'
+  title: Subscriber hire period and IPs recorded
+  description: 'Covered providers record period of hire and IP addresses allotted to subscribers. | Legal
+    status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability, exemptions
+    and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults, not framework
+    values, unless stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: subscriber-records
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - subscriber_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: subscriber_hire_period_recorded
+      op: eq
+      value: true
+    - field: subscriber_ip_allocation_recorded
+      op: eq
+      value: true
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (v)
+  remediation: Record hire period and allotted IPs for each subscriber.
+- schema_version: 1.0.0
+  control_id: CERTIN-24
+  framework: CERT-In
+  framework_version: '2022'
+  title: Subscriber registration metadata recorded
+  description: 'Covered providers record registration email, IP address and timestamp, purpose of hiring,
+    contact numbers and ownership pattern. | Legal status (27 Dec 2026): binding_now. In force for in-scope
+    entities (subject to applicability, exemptions and any phased dates in the pack README). Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: subscriber-records
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - subscriber_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload the subscriber record schema showing each Direction (v) field.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (v)
+  remediation: Capture all Direction (v) registration fields at onboarding.
+- schema_version: 1.0.0
+  control_id: CERTIN-25
+  framework: CERT-In
+  framework_version: '2022'
+  title: Subscriber records kept five years after service ends
+  description: 'Covered providers maintain subscriber records for five years or longer as law mandates
+    after cancellation or withdrawal of registration. | Legal status (27 Dec 2026): binding_now. In force
+    for in-scope entities (subject to applicability, exemptions and any phased dates in the pack README).
+    Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise. Attested/manual
+    evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: subscriber-records
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - subscriber_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: subscriber_record_retention_years
+      op: gte
+      value: 5
+      description: Regulatory value from the cited provision; verify current text/applicability.
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (v)
+  remediation: Retain subscriber records at least five years after service ends.
+- schema_version: 1.0.0
+  control_id: CERTIN-26
+  framework: CERT-In
+  framework_version: '2022'
+  title: Virtual asset KYC records kept five years
+  description: 'Virtual asset service providers, exchanges and custodian wallet providers maintain KYC
+    information for five years. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities
+    (subject to applicability, exemptions and any phased dates in the pack README). Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: virtual-assets
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - kyc_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload KYC retention procedure or a declaration that virtual asset services are not offered.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (vi)
+  remediation: Retain virtual asset KYC records for five years.
+- schema_version: 1.0.0
+  control_id: CERTIN-27
+  framework: CERT-In
+  framework_version: '2022'
+  title: Virtual asset transaction records reconstructable for five years
+  description: 'Covered virtual asset providers maintain financial transaction records for five years,
+    detailed enough to reconstruct each transaction. | Legal status (27 Dec 2026): binding_now. In force
+    for in-scope entities (subject to applicability, exemptions and any phased dates in the pack README).
+    Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise. Attested/manual
+    evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: virtual-assets
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - kyc_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: transaction_record_retention_years
+      op: gte
+      value: 5
+      description: Regulatory value from the cited provision; verify current text/applicability.
+    - field: transaction_reconstruction_tested
+      op: eq
+      value: true
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (vi)
+  remediation: Keep reconstructable transaction records for five years and test retrieval.
+- schema_version: 1.0.0
+  control_id: CERTIN-28
+  framework: CERT-In
+  framework_version: '2022'
+  title: KYC document requirements followed where applicable
+  description: 'KYC information is collected and maintained consistently with the documents and standards
+    referenced in the Directions. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities
+    (subject to applicability, exemptions and any phased dates in the pack README). Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: virtual-assets
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - kyc_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload KYC document checklist mapped to the Directions, or non-applicability declaration.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (vi)
+  - source: CERT-In Directions 2022
+    clause: Annexure III
+  remediation: Align KYC collection with the referenced document standards.
+- schema_version: 1.0.0
+  control_id: CERTIN-29
+  framework: CERT-In
+  framework_version: '2022'
+  title: Six-hour reporting rehearsed out of hours
+  description: 'Incident reporting is rehearsed, including nights and weekends, so the six-hour duty can
+    be met. Drill cadence (180 days) is a Sampati default, not a Directions period. | Legal status (27
+    Dec 2026): binding_now. In force for in-scope entities (subject to applicability, exemptions and any
+    phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults, not framework
+    values, unless stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: incident_drill_days_ago
+      op: lte
+      value: 180
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+    - field: on_call_roster_defined
+      op: eq
+      value: true
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (ii)
+  remediation: Run out-of-hours reporting drills at least twice a year.
+- schema_version: 1.0.0
+  control_id: CERTIN-30
+  framework: CERT-In
+  framework_version: '2022'
+  title: Initial report followed by complete information
+  description: 'Available information is reported within six hours and remaining information is furnished
+    promptly as it becomes available. | Legal status (27 Dec 2026): binding_now. In force for in-scope
+    entities (subject to applicability, exemptions and any phased dates in the pack README). Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload the two-stage reporting procedure: initial six-hour report and follow-up updates.'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (ii)
+  remediation: Do not delay the first report for completeness; follow up promptly.
+- schema_version: 1.0.0
+  control_id: CERTIN-31
+  framework: CERT-In
+  framework_version: '2022'
+  title: Applicability by entity type determined
+  description: 'Entity is classified as service provider, intermediary, data centre, body corporate and/or
+    Government organisation; Directions (v) (data centre/VPS/cloud/VPN providers) and (vi) (virtual-asset
+    providers) applicability is separately determined with non-applicability declarations where claimed.
+    | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability,
+    exemptions and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: scope
+  severity: critical
+  owner_role_hint: compliance_officer
+  requires:
+  - contact_register
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload current evidence demonstrating: Applicability by entity type determined. Include
+      applicability/category, owner, dates and reviewer sign-off.'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Directions (ii),(v),(vi) applicability
+  remediation: Maintain applicability register; review on business-model change.
+- schema_version: 1.0.0
+  control_id: CERTIN-32
+  framework: CERT-In
+  framework_version: '2022'
+  title: Reporting format and channels used correctly
+  description: 'Initial six-hour report uses CERT-In published format/channels (email incident@cert-in.org.in,
+    phone 1800-11-4949, fax 1800-11-6969 per Directions) with available information, followed by complete
+    details; sectoral regulator reporting is parallel, not a substitute. | Legal status (27 Dec 2026):
+    binding_now. In force for in-scope entities (subject to applicability, exemptions and any phased dates
+    in the pack README). Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: critical
+  owner_role_hint: ciso
+  requires:
+  - incident_register
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload current evidence demonstrating: Reporting format and channels used correctly. Include
+      applicability/category, owner, dates and reviewer sign-off.'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (ii); CERT-In reporting format
+  remediation: Keep channel/format checklist in incident plan and test contact paths.
+- schema_version: 1.0.0
+  control_id: CERTIN-33
+  framework: CERT-In
+  framework_version: '2022'
+  title: Point of Contact details in Annexure II format and updated on change
+  description: 'Designated PoC details are furnished in Annexure II format, kept current on personnel/contact
+    change and PoC is empowered to coordinate CERT-In orders/information. | Legal status (27 Dec 2026):
+    binding_now. In force for in-scope entities (subject to applicability, exemptions and any phased dates
+    in the pack README). Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: governance
+  severity: high
+  owner_role_hint: compliance_officer
+  requires:
+  - contact_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: poc_details_current
+      op: eq
+      value: true
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (iii); Annexure II
+  remediation: Update CERT-In on PoC change and test reachability.
+- schema_version: 1.0.0
+  control_id: CERTIN-34
+  framework: CERT-In
+  framework_version: '2022'
+  title: Subscriber records contain Direction (v) fields
+  description: 'Applicability: Direction (v) providers validate subscriber identity and record name, hire
+    period, IPs allotted, email/IP, purpose, address/contact and ownership pattern fields as prescribed,
+    retained five years after cancellation/closure. | Legal status (27 Dec 2026): binding_now. In force
+    for in-scope entities (subject to applicability, exemptions and any phased dates in the pack README).
+    Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise. Attested/manual
+    evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: subscriber-records
+  severity: high
+  owner_role_hint: compliance_officer
+  requires:
+  - subscriber_register
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload current evidence demonstrating: Subscriber records contain Direction (v) fields.
+      Include applicability/category, owner, dates and reviewer sign-off.'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (v)
+  remediation: Field-level checklist for subscriber records; sample completeness.
+- schema_version: 1.0.0
+  control_id: CERTIN-35
+  framework: CERT-In
+  framework_version: '2022'
+  title: Virtual-asset KYC/transaction records reconstructable
+  description: 'Applicability: virtual-asset service providers/exchanges/custodian wallet providers maintain
+    KYC and transaction records per PMLA/CERT-In requirements so transactions can be reconstructed for
+    five years. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to
+    applicability, exemptions and any phased dates in the pack README). Severity/owner/evidence-age are
+    Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not verified
+    assurance (see ../ASSURANCE_LABELING.md).'
+  category: virtual-assets
+  severity: high
+  owner_role_hint: compliance_officer
+  requires:
+  - kyc_register
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload current evidence demonstrating: Virtual-asset KYC/transaction records reconstructable.
+      Include applicability/category, owner, dates and reviewer sign-off.'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (vi); Annexure III
+  remediation: Test transaction reconstruction and KYC record retrieval.
+- schema_version: 1.0.0
+  control_id: CERTIN-36
+  framework: CERT-In
+  framework_version: '2022'
+  title: NTP traceability via NIC/NPL or traceable servers evidenced
+  description: 'All ICT clocks sync to NIC/NPL NTP or servers traceable to them, including cloud, virtual
+    and OT-adjacent systems in scope. Applicability: service providers, intermediaries, data centres,
+    body corporates and government organisations; Directions (v)-(vi) only for listed entity types. Thresholds:
+    law-mandated only where a period/limit is stated above; any other numeric target is a Sampati default.
+    Cross-refs: DPDP breach notification; RBI/SEBI/IRDAI/NCIIPC/TRAI-DoT incident reporting. | Legal status
+    (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability, exemptions and
+    any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults, not framework
+    values, unless stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: time-sync
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - log_config
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: ntp_traceability_evidenced
+      op: eq
+      value: true
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (i)
+  remediation: Inventory time sources and prove traceability chain.
+- schema_version: 1.0.0
+  control_id: CERTIN-37
+  framework: CERT-In
+  framework_version: '2022'
+  title: Annexure I incident taxonomy mapped to detection rules
+  description: 'Each Annexure I incident type is mapped to detection, triage and six-hour reporting triggers;
+    unmapped types are explicitly risk-accepted by CISO. Applicability: service providers, intermediaries,
+    data centres, body corporates and government organisations; Directions (v)-(vi) only for listed entity
+    types. Thresholds: law-mandated only where a period/limit is stated above; any other numeric target
+    is a Sampati default. Cross-refs: DPDP breach notification; RBI/SEBI/IRDAI/NCIIPC/TRAI-DoT incident
+    reporting. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability,
+    exemptions and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Annexure I incident taxonomy mapped to detection rules. Include applicability/non-applicability
+      declaration where conditional, dated owner attestation and source pinpoint (CERT-In Directions 2022,
+      Direction (ii); Annexure I).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 90
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (ii); Annexure I
+  remediation: Maintain taxonomy-to-detection matrix and test with tabletop injects.
+- schema_version: 1.0.0
+  control_id: CERTIN-38
+  framework: CERT-In
+  framework_version: '2022'
+  title: Incident report contains Annexure/format particulars
+  description: 'Reports include organisation, PoC, incident timing, affected systems, impact, indicators
+    and logs available, with updates as facts emerge. Applicability: service providers, intermediaries,
+    data centres, body corporates and government organisations; Directions (v)-(vi) only for listed entity
+    types. Thresholds: law-mandated only where a period/limit is stated above; any other numeric target
+    is a Sampati default. Cross-refs: DPDP breach notification; RBI/SEBI/IRDAI/NCIIPC/TRAI-DoT incident
+    reporting. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability,
+    exemptions and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: incident_report_format_complete
+      op: eq
+      value: true
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (ii); reporting format
+  remediation: Use CERT-In format template; incomplete first report is supplemented promptly.
+- schema_version: 1.0.0
+  control_id: CERTIN-39
+  framework: CERT-In
+  framework_version: '2022'
+  title: No exemption assumed by size or sector
+  description: 'Applicability assessment does not assume MSME/startup/sector exemption from Directions;
+    any claimed non-applicability is legally pinpointed. Applicability: service providers, intermediaries,
+    data centres, body corporates and government organisations; Directions (v)-(vi) only for listed entity
+    types. Thresholds: law-mandated only where a period/limit is stated above; any other numeric target
+    is a Sampati default. Cross-refs: DPDP breach notification; RBI/SEBI/IRDAI/NCIIPC/TRAI-DoT incident
+    reporting. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability,
+    exemptions and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: scope
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - contact_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: No exemption assumed by size or sector. Include applicability/non-applicability
+      declaration where conditional, dated owner attestation and source pinpoint (CERT-In Directions 2022,
+      Directions (i)-(vi); FAQ).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 90
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Directions (i)-(vi); FAQ
+  remediation: Record entity-type analysis against each Direction.
+- schema_version: 1.0.0
+  control_id: CERTIN-40
+  framework: CERT-In
+  framework_version: '2022'
+  title: Log fields sufficient for forensic reconstruction
+  description: 'Logs capture identity, source, timestamp, action, outcome and affected asset for authentication,
+    admin, network and application events. Applicability: service providers, intermediaries, data centres,
+    body corporates and government organisations; Directions (v)-(vi) only for listed entity types. Thresholds:
+    law-mandated only where a period/limit is stated above; any other numeric target is a Sampati default.
+    Cross-refs: DPDP breach notification; RBI/SEBI/IRDAI/NCIIPC/TRAI-DoT incident reporting. | Legal status
+    (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability, exemptions and
+    any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults, not framework
+    values, unless stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: logging
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - log_config
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: log_field_completeness_ok
+      op: eq
+      value: true
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (iv)
+  remediation: Sample logs per system class against a field checklist.
+- schema_version: 1.0.0
+  control_id: CERTIN-41
+  framework: CERT-In
+  framework_version: '2022'
+  title: SaaS and cloud log responsibility contractually secured
+  description: 'Contracts require providers to enable, retain in India where required, and produce ICT
+    logs within timelines that let the entity meet CERT-In duties. Applicability: service providers, intermediaries,
+    data centres, body corporates and government organisations; Directions (v)-(vi) only for listed entity
+    types. Thresholds: law-mandated only where a period/limit is stated above; any other numeric target
+    is a Sampati default. Cross-refs: DPDP breach notification; RBI/SEBI/IRDAI/NCIIPC/TRAI-DoT incident
+    reporting. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability,
+    exemptions and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: logging
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - log_config
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: cloud_log_clauses_present
+      op: eq
+      value: true
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (iv)
+  remediation: Add log retention/location/production clauses and test retrieval.
+- schema_version: 1.0.0
+  control_id: CERTIN-42
+  framework: CERT-In
+  framework_version: '2022'
+  title: Subscriber validation method is documented and auditable
+  description: 'Direction (v) entities validate subscriber/customer identity by a documented method and
+    retain validation evidence, not merely self-declared data. Applicability: service providers, intermediaries,
+    data centres, body corporates and government organisations; Directions (v)-(vi) only for listed entity
+    types. Thresholds: law-mandated only where a period/limit is stated above; any other numeric target
+    is a Sampati default. Cross-refs: DPDP breach notification; RBI/SEBI/IRDAI/NCIIPC/TRAI-DoT incident
+    reporting. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability,
+    exemptions and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: subscriber-records
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - subscriber_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Subscriber validation method is documented and auditable. Include
+      applicability/non-applicability declaration where conditional, dated owner attestation and source
+      pinpoint (CERT-In Directions 2022, Direction (v)).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 90
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (v)
+  remediation: Document validation method per channel and sample-test records.
+- schema_version: 1.0.0
+  control_id: CERTIN-43
+  framework: CERT-In
+  framework_version: '2022'
+  title: Annexure III KYC documents collected per entity type
+  description: 'Data centre/VPS/cloud/VPN and virtual-asset entities collect KYC documents prescribed
+    for their category and reject incomplete onboarding. Applicability: service providers, intermediaries,
+    data centres, body corporates and government organisations; Directions (v)-(vi) only for listed entity
+    types. Thresholds: law-mandated only where a period/limit is stated above; any other numeric target
+    is a Sampati default. Cross-refs: DPDP breach notification; RBI/SEBI/IRDAI/NCIIPC/TRAI-DoT incident
+    reporting. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability,
+    exemptions and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: subscriber-records
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - kyc_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: kyc_incomplete_active_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (v)-(vi); Annexure III
+  remediation: Checklist onboarding files against Annexure III; zero incomplete active subscribers.
+- schema_version: 1.0.0
+  control_id: CERTIN-44
+  framework: CERT-In
+  framework_version: '2022'
+  title: Virtual-asset records include identifiers and transaction reconstruction data
+  description: 'Virtual-asset KYC/transaction records retain prescribed identifiers, contact/IP/device
+    data where required, and value/date/counterparty data to reconstruct transactions for five years.
+    Applicability: service providers, intermediaries, data centres, body corporates and government organisations;
+    Directions (v)-(vi) only for listed entity types. Thresholds: law-mandated only where a period/limit
+    is stated above; any other numeric target is a Sampati default. Cross-refs: DPDP breach notification;
+    RBI/SEBI/IRDAI/NCIIPC/TRAI-DoT incident reporting. | Legal status (27 Dec 2026): binding_now. In force
+    for in-scope entities (subject to applicability, exemptions and any phased dates in the pack README).
+    Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise. Attested/manual
+    evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: virtual-assets
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - kyc_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Virtual-asset records include identifiers and transaction reconstruction
+      data. Include applicability/non-applicability declaration where conditional, dated owner attestation
+      and source pinpoint (CERT-In Directions 2022, Direction (vi)).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 90
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (vi)
+  remediation: Test reconstruction of sampled transactions end-to-end.
+- schema_version: 1.0.0
+  control_id: CERTIN-45
+  framework: CERT-In
+  framework_version: '2022'
+  title: Five-year subscriber/virtual-asset records securely disposed after retention
+  description: 'Records kept five years after cancellation/withdrawal or transaction are access-controlled
+    during retention and securely disposed thereafter unless law requires longer. Applicability: service
+    providers, intermediaries, data centres, body corporates and government organisations; Directions
+    (v)-(vi) only for listed entity types. Thresholds: law-mandated only where a period/limit is stated
+    above; any other numeric target is a Sampati default. Cross-refs: DPDP breach notification; RBI/SEBI/IRDAI/NCIIPC/TRAI-DoT
+    incident reporting. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject
+    to applicability, exemptions and any phased dates in the pack README). Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: subscriber-records
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - subscriber_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: retention_disposal_overdue_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Directions (v)-(vi)
+  remediation: Apply retention clock and certified disposal workflow.
+- schema_version: 1.0.0
+  control_id: CERTIN-46
+  framework: CERT-In
+  framework_version: '2022'
+  title: CERT-In directions and information calls actioned with legal review
+  description: 'Orders/directions/calls for information under section 70B are logged, legally reviewed,
+    answered completely and tracked to closure; non-compliance penalty risk is escalated. Applicability:
+    service providers, intermediaries, data centres, body corporates and government organisations; Directions
+    (v)-(vi) only for listed entity types. Thresholds: law-mandated only where a period/limit is stated
+    above; any other numeric target is a Sampati default. Cross-refs: DPDP breach notification; RBI/SEBI/IRDAI/NCIIPC/TRAI-DoT
+    incident reporting. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject
+    to applicability, exemptions and any phased dates in the pack README). Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: governance
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - incident_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: regulator_orders_overdue_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: IT Act 2000
+    clause: Section 70B(6)-(7)
+  remediation: Maintain regulator-order register with owner and due dates.
+- schema_version: 1.0.0
+  control_id: CERTIN-47
+  framework: CERT-In
+  framework_version: '2022'
+  title: PoC is senior, reachable and authorised out of hours
+  description: 'Designated PoC (and alternate) can be reached by CERT-In, has authority to mobilise response,
+    and contact details are tested periodically. Applicability: service providers, intermediaries, data
+    centres, body corporates and government organisations; Directions (v)-(vi) only for listed entity
+    types. Thresholds: law-mandated only where a period/limit is stated above; any other numeric target
+    is a Sampati default. Cross-refs: DPDP breach notification; RBI/SEBI/IRDAI/NCIIPC/TRAI-DoT incident
+    reporting. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject to applicability,
+    exemptions and any phased dates in the pack README). Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: governance
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - contact_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: poc_reachability_test_passed
+      op: eq
+      value: true
+  citations:
+  - source: CERT-In Directions 2022
+    clause: Direction (iii); Annexure II
+  remediation: Test PoC reachability quarterly including out-of-hours.
+- schema_version: 1.0.0
+  control_id: CERTIN-48
+  framework: CERT-In
+  framework_version: '2022'
+  title: CERT-In advisories distinguished from Directions
+  description: 'CERT-In advisories/guidelines are tracked and actioned as guidance; only Directions under
+    s.70B(6) and specific orders are treated as mandatory duties, and advisory timelines are not mislabelled
+    as Direction deadlines. Applicability: service providers, intermediaries, data centres, body corporates,
+    government organisations; Directions (v)-(vi) only listed entities. Thresholds: law-mandated only
+    where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs: sector
+    regulators, DPDP. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject
+    to applicability, exemptions and any phased dates in the pack README). Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: governance
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: CERT-In advisories distinguished from Directions. Include applicability/non-applicability
+      declaration where conditional, dated owner attestation and source pinpoint (CERT-In Directions 28
+      Apr 2022; CERT-In Advisories (e.g. CIAD-2026-0062), Directions (i)-(vi) vs advisory reporting requirements).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Directions 28 Apr 2022; CERT-In Advisories (e.g. CIAD-2026-0062)
+    clause: Directions (i)-(vi) vs advisory reporting requirements
+  remediation: Tag each CERT-In item direction/order/advisory in register.
+- schema_version: 1.0.0
+  control_id: CERTIN-49
+  framework: CERT-In
+  framework_version: '2022'
+  title: SBOM/QBOM/CBOM/AIBOM/HBOM technical guidelines considered
+  description: 'Software/quantum/crypto/AI/hardware bills of materials are prepared using CERT-In Technical
+    Guidelines on SBOM, QBOM & CBOM, AIBOM and HBOM v2.0 where proportionate, labelled guidance unless
+    a sector direction mandates them. Applicability: service providers, intermediaries, data centres,
+    body corporates, government organisations; Directions (v)-(vi) only listed entities. Thresholds: law-mandated
+    only where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs:
+    sector regulators, DPDP. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities
+    (subject to applicability, exemptions and any phased dates in the pack README). Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: governance
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - security_config
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: SBOM/QBOM/CBOM/AIBOM/HBOM technical guidelines considered. Include
+      applicability/non-applicability declaration where conditional, dated owner attestation and source
+      pinpoint (CERT-In Technical Guidelines on SBOM, QBOM & CBOM, AIBOM and HBOM Version 2.0, Technical
+      guidelines (guidance)).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: CERT-In Technical Guidelines on SBOM, QBOM & CBOM, AIBOM and HBOM Version 2.0
+    clause: Technical guidelines (guidance)
+  remediation: Adopt BOM formats for critical software/crypto assets.
+- schema_version: 1.0.0
+  control_id: CERTIN-50
+  framework: CERT-In
+  framework_version: '2022'
+  title: Voluntary vulnerability reporting channel
+  description: 'Vulnerability reporting to CERT-In under IT (CERT-In) Rules 2013 Rule 12(1)(a) is treated
+    as voluntary per CERT-In FAQ, with a defined internal decision process; mandatory incident reporting
+    is not confused with it. Applicability: service providers, intermediaries, data centres, body corporates,
+    government organisations; Directions (v)-(vi) only listed entities. Thresholds: law-mandated only
+    where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs: sector
+    regulators, DPDP. | Legal status (27 Dec 2026): binding_now. In force for in-scope entities (subject
+    to applicability, exemptions and any phased dates in the pack README). Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - incident_register
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Voluntary vulnerability reporting channel. Include applicability/non-applicability
+      declaration where conditional, dated owner attestation and source pinpoint (CERT-In FAQs on Cyber
+      Security Directions (May 2022), FAQ Q15 (Rule 12(1)(a) vulnerability reporting)).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: CERT-In FAQs on Cyber Security Directions (May 2022)
+    clause: FAQ Q15 (Rule 12(1)(a) vulnerability reporting)
+  remediation: Document voluntary-reporting decision path.
+- schema_version: 1.0.0
+  control_id: CERTIN-51
+  framework: CERT-In
+  framework_version: '2022'
+  title: Unauthorised financial transactions also reported for fraud response
+  description: 'Cases of unauthorised financial transactions are also reported promptly via National Cyber
+    Crime Reporting Portal/1930 and to law enforcement/regulators/payment authorities as applicable, in
+    addition to CERT-In 6-hour incident report (advisory-recommended). Applicability: service providers,
+    intermediaries, data centres, body corporates, government organisations; Directions (v)-(vi) only
+    listed entities. Thresholds: law-mandated only where a period/limit is stated above; any other numeric
+    target is a Sampati default. Cross-refs: sector regulators, DPDP. | Legal status (27 Dec 2026): binding_now.
+    In force for in-scope entities (subject to applicability, exemptions and any phased dates in the pack
+    README). Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise.
+    Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: incident-reporting
+  severity: high
+  owner_role_hint: ciso
+  requires:
+  - incident_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Unauthorised financial transactions also reported for fraud response.
+      Include applicability/non-applicability declaration where conditional, dated owner attestation and
+      source pinpoint (CERT-In Advisory CIAD-2026-0062 (20 Nov 2026), Reporting Requirements paras 1-3
+      (advisory)).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: CERT-In Advisory CIAD-2026-0062 (20 Nov 2026)
+    clause: Reporting Requirements paras 1-3 (advisory)
+  remediation: Add cybercrime-portal/1930 step to fraud playbook.

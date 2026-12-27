@@ -1,0 +1,2652 @@
+controls:
+- schema_version: 1.0.0
+  control_id: DPDP-01
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Applicability and scope assessment documented
+  description: 'Processing in scope of the Act, including digital personal data and any extraterritorial
+    offering of goods or services in India, is assessed and recorded. | Legal status (27 Dec 2026): not_yet_in_force
+    from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d),
+    28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)).
+    Prepare now; do not report as a current legal breach/pass. SDF duties additionally need s.10 notification.
+    Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise. Attested/manual
+    evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: scope
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload the applicability assessment covering data, territory, exclusions relied on, and
+      review date.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 3
+  remediation: Record why the Act applies or does not apply to each processing activity and review on
+    change.
+- schema_version: 1.0.0
+  control_id: DPDP-02
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Every processing activity has a lawful ground
+  description: 'Each purpose is mapped to consent or a specified legitimate use; no processing lacks a
+    recorded ground. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE:
+    core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3,
+    5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as
+    a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: lawful-ground
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: processing_activities_mapped_count
+      op: gte
+      value: 1
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+    - field: processing_without_ground_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 4
+  remediation: Map every purpose to consent or a legitimate use and stop unmapped processing.
+- schema_version: 1.0.0
+  control_id: DPDP-03
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Notice given before or with consent request
+  description: 'A notice is presented before or at the time consent is sought for collection of personal
+    data. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP
+    duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22,
+    23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current
+    legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age are
+    Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not verified
+    assurance (see ../ASSURANCE_LABELING.md).'
+  category: notice-and-consent
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - privacy_notice
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: notice_published
+      op: eq
+      value: true
+    - field: notice_before_consent
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 5(1)
+  remediation: Show the notice before or with every consent request.
+- schema_version: 1.0.0
+  control_id: DPDP-04
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Notice is standalone, clear and itemised
+  description: 'The notice can be understood on its own and itemises personal data, specified purpose
+    and the goods, services or uses enabled. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13.
+    NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36,
+    37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now;
+    do not report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: notice-and-consent
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - privacy_notice
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload the current notice with a checklist mapping each item of data to its purpose.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 3
+  remediation: Rewrite the notice in clear plain language with itemised data and purposes.
+- schema_version: 1.0.0
+  control_id: DPDP-05
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Notice explains withdrawal, rights and Board complaint
+  description: 'The notice gives a communication link and explains how to withdraw consent, exercise rights
+    and complain to the Board. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET
+    IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2);
+    Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not
+    report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: notice-and-consent
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - privacy_notice
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: notice_withdrawal_instructions
+      op: eq
+      value: true
+    - field: notice_rights_instructions
+      op: eq
+      value: true
+    - field: notice_board_complaint_instructions
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 5
+  - source: DPDP Rules 2025
+    clause: Rule 3
+  remediation: Add withdrawal, rights and Board complaint instructions with a working link.
+- schema_version: 1.0.0
+  control_id: DPDP-06
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Notice available in English or an Eighth Schedule language at principal's option
+  description: 'Data Principal can access notice and consent request in English or any Eighth Schedule
+    language (s.5(3) option); English-only is not failed for lacking a second language, and chosen language
+    option must actually work. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET
+    IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2);
+    Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not
+    report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: notice-and-consent
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - privacy_notice
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: notice_language_option_available
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 5(3)
+  remediation: Offer the notice in English and at least one Eighth Schedule language, expanding by audience.
+- schema_version: 1.0.0
+  control_id: DPDP-07
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Notice sent for consent obtained before commencement
+  description: 'Where consent was obtained before the relevant provisions commenced, notice is given as
+    soon as reasonably practicable. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT
+    YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37,
+    44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now;
+    do not report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: notice-and-consent
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - privacy_notice
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload evidence of the legacy-consent notice campaign or a declaration that no legacy consent
+      is relied on.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 5(2)
+  remediation: Identify legacy consents and send the statutory notice promptly.
+- schema_version: 1.0.0
+  control_id: DPDP-08
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Consent is free, specific, informed and unambiguous
+  description: 'Consent is given by clear affirmative action for a specified purpose, without coercion
+    or bundling that defeats choice. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT
+    YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37,
+    44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now;
+    do not report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: notice-and-consent
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - consent_record
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: consent_affirmative_action
+      op: eq
+      value: true
+    - field: consent_purpose_specified
+      op: eq
+      value: true
+    - field: pre_ticked_consent_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 6(1)
+  remediation: Replace pre-ticked or bundled consent with explicit opt-in per purpose.
+- schema_version: 1.0.0
+  control_id: DPDP-09
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Consent limited to necessary personal data
+  description: 'Collection under consent is limited to personal data necessary for the specified purpose.
+    | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties
+    (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence
+    13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass.
+    SDF duties additionally need s.10 notification. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: notice-and-consent
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: data_minimisation_reviewed_days_ago
+      op: lte
+      value: 180
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+    - field: unnecessary_fields_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 6(1)
+  remediation: Remove fields not necessary for the specified purpose.
+- schema_version: 1.0.0
+  control_id: DPDP-10
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Consent request in clear plain language
+  description: 'The consent request is understandable, identifies the fiduciary contact, and offers language
+    choice where required. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN
+    FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2);
+    Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not
+    report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: notice-and-consent
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - consent_record
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload consent screens or forms showing plain-language wording and contact details.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 6
+  remediation: Simplify consent wording and show who is asking and how to contact them.
+- schema_version: 1.0.0
+  control_id: DPDP-11
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Consent records are retained and auditable
+  description: 'Records show who consented, when, to what notice version and purpose, and through which
+    mechanism. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core
+    DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16,
+    22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current
+    legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age are
+    Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not verified
+    assurance (see ../ASSURANCE_LABELING.md).'
+  category: notice-and-consent
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - consent_record
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: consent_records_complete
+      op: eq
+      value: true
+    - field: consent_record_gaps_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 6
+  remediation: Store timestamped consent receipts linked to notice version and purpose.
+- schema_version: 1.0.0
+  control_id: DPDP-12
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Consent withdrawal is as easy as giving consent
+  description: 'Withdrawal is available through a mechanism comparable in ease to the mechanism used to
+    give consent. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core
+    DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16,
+    22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current
+    legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age are
+    Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not verified
+    assurance (see ../ASSURANCE_LABELING.md).'
+  category: notice-and-consent
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - consent_record
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload a walkthrough of giving and withdrawing consent showing comparable effort.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 6(4)
+  remediation: Add an equally simple withdrawal route in the same channel used for consent.
+- schema_version: 1.0.0
+  control_id: DPDP-13
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Processing stops after consent withdrawal
+  description: 'On withdrawal, processing for that purpose ceases and processors are instructed to cease,
+    subject to legal retention. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET
+    IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2);
+    Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not
+    report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: notice-and-consent
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - consent_record
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: withdrawal_processing_stop_enabled
+      op: eq
+      value: true
+    - field: withdrawn_but_processing_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 6
+  remediation: Automate cessation and processor instruction on withdrawal.
+- schema_version: 1.0.0
+  control_id: DPDP-14
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Consent Manager requests are honoured where used
+  description: 'If consent is managed through a registered Consent Manager, requests and withdrawals received
+    through it are acted on. Commencement distinction: Consent Manager Rule 4 commences one year after
+    Gazette publication (13 Nov 2026), before the 18-month core duties (13 May 2027); corrigendum G.S.R.
+    892(E) to be checked. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE:
+    core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3,
+    5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as
+    a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: notice-and-consent
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - consent_record
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload the Consent Manager integration procedure or a declaration that none is used.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 6
+  - source: DPDP Rules 2025
+    clause: Rule 4
+  remediation: Integrate registered Consent Manager signals into consent records.
+- schema_version: 1.0.0
+  control_id: DPDP-15
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Voluntary-provision legitimate use is documented
+  description: 'Reliance on data voluntarily provided for a specified purpose is recorded, including absence
+    of objection where relevant. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET
+    IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2);
+    Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not
+    report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: legitimate-use
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload the legitimate-use register entry for voluntary provision with purpose and safeguards.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 7(a)
+  remediation: Record the specified purpose and objection handling for voluntary provision.
+- schema_version: 1.0.0
+  control_id: DPDP-16
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: State benefit processing follows prescribed standards
+  description: 'State or instrumentality processing for subsidies, benefits, services, certificates, licences
+    or permits follows prescribed standards. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13.
+    NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36,
+    37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now;
+    do not report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: legitimate-use
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload evidence of conformity with the prescribed standards or a declaration that this use
+      does not apply.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 7(b)
+  - source: DPDP Rules 2025
+    clause: Rule 5
+  remediation: Apply the Second Schedule standards where State benefit processing occurs.
+- schema_version: 1.0.0
+  control_id: DPDP-17
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Other legitimate uses are individually justified
+  description: 'Each non-consent use relied on, such as legal duty, medical emergency, disaster or employment,
+    is separately justified and bounded. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13.
+    NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36,
+    37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now;
+    do not report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: legitimate-use
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload a register justifying each legitimate use, its scope, and why consent is not the
+      ground.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 7
+  remediation: Justify each legitimate use narrowly; do not use it as a general consent bypass.
+- schema_version: 1.0.0
+  control_id: DPDP-18
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Fiduciary remains responsible for processor processing
+  description: 'The fiduciary accepts and operationalises responsibility for processing done on its behalf
+    by processors. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core
+    DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16,
+    22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current
+    legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age are
+    Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not verified
+    assurance (see ../ASSURANCE_LABELING.md).'
+  category: data-governance
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - processor_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: processor_register_complete
+      op: eq
+      value: true
+    - field: processors_without_owner_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 8(1)
+  remediation: Assign an owner and oversight for every processor.
+- schema_version: 1.0.0
+  control_id: DPDP-19
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Processor engagement only under valid contract
+  description: 'Personal data is shared with processors only under a valid contract limiting processing
+    to instructed purposes. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN
+    FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2);
+    Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not
+    report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: vendor
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - processor_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload signed data processing agreements for every processor handling personal data.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 8(2)
+  remediation: Sign DPAs before sharing personal data with any processor.
+- schema_version: 1.0.0
+  control_id: DPDP-20
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Personal data inventory maintained and reviewed
+  description: 'An inventory records categories of personal data, purposes, systems, locations, processors
+    and retention periods. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN
+    FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2);
+    Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not
+    report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: data-governance
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: inventory_categories_count
+      op: gte
+      value: 1
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+    - field: inventory_reviewed_days_ago
+      op: lte
+      value: 90
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 8
+  remediation: Maintain and quarterly review a personal data inventory.
+- schema_version: 1.0.0
+  control_id: DPDP-21
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Accuracy and completeness for consequential decisions
+  description: 'Where personal data is used for decisions affecting the principal or disclosed to others,
+    reasonable efforts ensure it is complete, accurate and consistent. | Legal status (27 Dec 2026): not_yet_in_force
+    from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d),
+    28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)).
+    Prepare now; do not report as a current legal breach/pass. SDF duties additionally need s.10 notification.
+    Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise. Attested/manual
+    evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: data-quality
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: accuracy_checks_enabled
+      op: eq
+      value: true
+    - field: stale_records_overdue_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 8(3)
+  remediation: Add accuracy checks before consequential use or disclosure.
+- schema_version: 1.0.0
+  control_id: DPDP-22
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Encryption, masking or tokenisation of personal data
+  description: 'Personal data is protected by encryption, obfuscation, masking or virtual tokens as appropriate
+    to the risk. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core
+    DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16,
+    22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current
+    legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age are
+    Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not verified
+    assurance (see ../ASSURANCE_LABELING.md).'
+  category: security
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - security_config
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: encryption_in_transit
+      op: eq
+      value: true
+    - field: encryption_at_rest
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 8(5)
+  - source: DPDP Rules 2025
+    clause: Rule 6
+  remediation: Enable encryption in transit and at rest, and mask or tokenise where suitable.
+- schema_version: 1.0.0
+  control_id: DPDP-23
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Access control over personal data systems
+  description: 'Access to computer resources holding personal data is controlled, least-privilege and
+    reviewed. Sampati defaults (not Rule 6 text): MFA for admins and 90-day access review are encoded
+    as defaults; Rule 6 requires access control without naming MFA/cadence. | Legal status (27 Dec 2026):
+    not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17,
+    27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E);
+    Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: security
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - security_config
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: mfa_enabled_for_admins
+      op: eq
+      value: true
+    - field: access_review_days_ago
+      op: lte
+      value: 90
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+    - field: dormant_privileged_accounts_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 8(5)
+  - source: DPDP Rules 2025
+    clause: Rule 6
+  remediation: Enforce least privilege, MFA for admins and periodic access reviews.
+- schema_version: 1.0.0
+  control_id: DPDP-24
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Logging and monitoring for unauthorised access
+  description: 'Logs and monitoring enable detection, investigation and remediation of unauthorised access
+    to personal data. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE:
+    core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3,
+    5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as
+    a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: security
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - security_config
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: security_logging_enabled
+      op: eq
+      value: true
+    - field: log_monitoring_enabled
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 6
+  remediation: Enable central logging, alerting and investigation procedures.
+- schema_version: 1.0.0
+  control_id: DPDP-25
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Backup and continuity for personal data
+  description: 'Backups and recovery measures support continued processing if personal data is lost or
+    systems fail. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core
+    DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16,
+    22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current
+    legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age are
+    Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not verified
+    assurance (see ../ASSURANCE_LABELING.md).'
+  category: security
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - security_config
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: backups_enabled
+      op: eq
+      value: true
+    - field: restore_test_days_ago
+      op: lte
+      value: 180
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 6
+  remediation: Maintain tested backups and recovery procedures.
+- schema_version: 1.0.0
+  control_id: DPDP-26
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Security safeguards flow into processor contracts
+  description: 'Processor contracts require appropriate security safeguards for personal data they process.
+    | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties
+    (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence
+    13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass.
+    SDF duties additionally need s.10 notification. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: vendor
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - processor_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload contract clauses showing security safeguard obligations for processors.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 6
+  remediation: Add security, breach-notice and audit clauses to processor contracts.
+- schema_version: 1.0.0
+  control_id: DPDP-27
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Personal data, traffic data and processing logs retained at least one year
+  description: 'Rule 8(3): personal data, traffic data and logs of processing are retained for at least
+    one year for specified purposes, then erased unless another law requires retention. Reconcile with
+    s.8(7) erasure (DPDP-32): retention floor does not justify keeping data beyond purpose where Rule
+    8(3)/other law does not apply. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT
+    YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37,
+    44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now;
+    do not report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: retention
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - security_config
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: processing_log_retention_days
+      op: gte
+      value: 365
+      description: Regulatory value from the cited provision; verify current text/applicability.
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 8(3)
+  remediation: Set log and related data retention to at least one year for prescribed purposes.
+- schema_version: 1.0.0
+  control_id: DPDP-28
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Affected principals intimated of breach without delay
+  description: 'Each affected data principal is informed without delay, in clear terms, about the breach,
+    likely consequences, measures taken and protective steps. | Legal status (27 Dec 2026): not_yet_in_force
+    from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d),
+    28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)).
+    Prepare now; do not report as a current legal breach/pass. SDF duties additionally need s.10 notification.
+    Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise. Attested/manual
+    evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: breach-response
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - breach_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload the breach intimation template for data principals and the sending procedure.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 8(6)
+  - source: DPDP Rules 2025
+    clause: Rule 7
+  remediation: Prepare principal-facing breach templates and a without-delay sending process.
+- schema_version: 1.0.0
+  control_id: DPDP-29
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Board intimated of breach without delay
+  description: 'Board is intimated of a personal data breach without delay in prescribed form/manner.
+    No 24-hour period is stated in Act/Rules; any internal escalation target is a Sampati default, not
+    law. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties
+    (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence
+    13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass.
+    SDF duties additionally need s.10 notification. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: breach-response
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - breach_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: breach_board_intimation_procedure_defined
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 8(6)
+  - source: DPDP Rules 2025
+    clause: Rule 7
+  remediation: Define who intimates the Board immediately on awareness of a breach.
+- schema_version: 1.0.0
+  control_id: DPDP-30
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Detailed breach report to Board within 72 hours
+  description: 'A detailed breach report is sent to the Board within 72 hours of becoming aware, or a
+    longer period the Board allows. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT
+    YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37,
+    44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now;
+    do not report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: breach-response
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - breach_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: breach_detailed_report_sla_hours
+      op: lte
+      value: 72
+      description: Regulatory value from the cited provision; verify current text/applicability.
+    - field: breach_register_complete
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 7
+  remediation: Build a 72-hour detailed reporting workflow with facts, impact and mitigation.
+- schema_version: 1.0.0
+  control_id: DPDP-31
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Breach register and lessons learned maintained
+  description: 'Breaches, awareness time, notifications, impact and remediation are recorded and reviewed.
+    | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties
+    (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence
+    13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass.
+    SDF duties additionally need s.10 notification. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: breach-response
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - breach_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: breach_register_complete
+      op: eq
+      value: true
+    - field: breach_review_days_ago
+      op: lte
+      value: 180
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 8(6)
+  remediation: Maintain a breach register and review corrective actions.
+- schema_version: 1.0.0
+  control_id: DPDP-32
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Erasure when purpose served or consent withdrawn
+  description: 'Personal data is erased when the specified purpose is no longer served or consent is withdrawn,
+    unless retention is legally required. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13.
+    NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36,
+    37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now;
+    do not report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: retention
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - retention_schedule
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: retention_policy_defined
+      op: eq
+      value: true
+    - field: auto_erasure_enabled
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 8(7)
+  - source: DPDP Rules 2025
+    clause: Rule 8
+  remediation: Define retention per purpose and automate erasure.
+- schema_version: 1.0.0
+  control_id: DPDP-33
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Erasure instruction passed to processors
+  description: 'Processors are caused to erase personal data when the fiduciary''s erasure duty is triggered.
+    | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties
+    (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence
+    13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass.
+    SDF duties additionally need s.10 notification. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: retention
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - processor_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload processor erasure clauses and evidence of erasure instructions or certificates.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 8(7)
+  - source: DPDP Rules 2025
+    clause: Rule 8
+  remediation: Contractually require and verify processor erasure.
+- schema_version: 1.0.0
+  control_id: DPDP-34
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Large-platform inactivity erasure and 48-hour notice
+  description: 'Where the prescribed large e-commerce, gaming or social media thresholds apply, inactive-user
+    data is erased after the prescribed period with at least 48 hours prior intimation. | Legal status
+    (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10),
+    7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R.
+    843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: retention
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - retention_schedule
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload threshold assessment and, if applicable, inactivity erasure and 48-hour notice evidence.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 8
+  remediation: Assess Third Schedule thresholds; implement inactivity erasure with prior notice if in
+    scope.
+- schema_version: 1.0.0
+  control_id: DPDP-35
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Privacy contact prominently published
+  description: 'Business contact details of the DPO, if applicable, or a person able to answer processing
+    questions are prominently published and included in rights responses. | Legal status (27 Dec 2026):
+    not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17,
+    27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E);
+    Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: accountability
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - privacy_notice
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: grievance_contact_published
+      op: eq
+      value: true
+    - field: privacy_contact_in_responses
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 8(9); Rule 9
+  - source: DPDP Rules 2025
+    clause: Rule 9
+  remediation: Publish a named privacy contact on website or app and in responses.
+- schema_version: 1.0.0
+  control_id: DPDP-36
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Effective grievance redressal system
+  description: 'An effective system exists for data principals to raise grievances about processing or
+    rights exercise. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE:
+    core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3,
+    5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as
+    a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: rights
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - grievance_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: grievance_system_published
+      op: eq
+      value: true
+    - field: grievance_open_overdue_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 8(10)
+  - source: DPDP Act 2023
+    clause: Section 13
+  remediation: Provide and staff a grievance channel with tracking.
+- schema_version: 1.0.0
+  control_id: DPDP-37
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Verifiable parental consent for children
+  description: 'A child''s personal data is processed only after verifiable consent of a parent, with
+    due diligence that the parent is an identifiable adult. | Legal status (27 Dec 2026): not_yet_in_force
+    from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d),
+    28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)).
+    Prepare now; do not report as a current legal breach/pass. SDF duties additionally need s.10 notification.
+    Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise. Attested/manual
+    evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: children
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - consent_record
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload age-assurance and verifiable parental consent flow, or a declaration children are
+      not served.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 9(1)
+  - source: DPDP Rules 2025
+    clause: Rule 10
+  remediation: Implement verifiable parental consent before processing children's data.
+- schema_version: 1.0.0
+  control_id: DPDP-38
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: No detrimental processing of children's data
+  description: 'Processing of a child''s personal data is not likely to cause a detrimental effect on
+    the child''s well-being. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN
+    FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2);
+    Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not
+    report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: children
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload a child-impact assessment for features processing children's data.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 9(2)
+  remediation: Assess and remove features detrimental to children.
+- schema_version: 1.0.0
+  control_id: DPDP-39
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: No tracking, behavioural monitoring or targeted ads to children
+  description: 'Children are not tracked or behaviourally monitored, and advertising is not targeted at
+    them, subject to prescribed exemptions. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13.
+    NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36,
+    37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now;
+    do not report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: children
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - security_config
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: child_tracking_enabled
+      op: eq
+      value: false
+    - field: child_targeted_ads_enabled
+      op: eq
+      value: false
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 9(3)
+  remediation: Disable tracking, behavioural monitoring and targeted ads for child accounts.
+- schema_version: 1.0.0
+  control_id: DPDP-40
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Lawful guardian consent for persons with disability
+  description: 'Where a person with disability has a lawful guardian, verifiable guardian consent is obtained
+    with due diligence on guardianship. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13.
+    NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36,
+    37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now;
+    do not report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: children
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - consent_record
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload lawful-guardian verification procedure or a declaration it does not arise.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 9; Rule 11
+  - source: DPDP Rules 2025
+    clause: Rule 11
+  remediation: Verify court or authority-appointed guardianship before relying on guardian consent.
+- schema_version: 1.0.0
+  control_id: DPDP-41
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Child-processing exemptions narrowly documented
+  description: 'Any reliance on prescribed exemptions from child obligations is limited to the exempt
+    class or purpose and documented. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT
+    YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37,
+    44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now;
+    do not report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: children
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload the exemption analysis identifying the prescribed class or purpose relied on.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 12
+  remediation: Document exemption scope; do not extend it beyond the prescribed case.
+- schema_version: 1.0.0
+  control_id: DPDP-42
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Significant Data Fiduciary DPO appointed in India
+  description: 'If notified as a Significant Data Fiduciary, a Data Protection Officer based in India
+    is appointed and contactable. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT
+    YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37,
+    44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now;
+    do not report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: significant-fiduciary
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - audit_report
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload SDF notification assessment and, if notified, DPO appointment and contact details.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 10
+  remediation: On SDF notification, appoint an India-based DPO.
+- schema_version: 1.0.0
+  control_id: DPDP-43
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Significant Data Fiduciary independent data auditor
+  description: 'If notified as a Significant Data Fiduciary, an independent data auditor is appointed.
+    | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties
+    (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence
+    13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass.
+    SDF duties additionally need s.10 notification. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: significant-fiduciary
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - audit_report
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload auditor appointment or a declaration that SDF status does not apply.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 10
+  remediation: Appoint an independent data auditor on SDF notification.
+- schema_version: 1.0.0
+  control_id: DPDP-44
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: SDF DPIA and audit every 12 months
+  description: 'A Significant Data Fiduciary carries out a data protection impact assessment and audit
+    once every 12 months and reports significant observations to the Board. Applicability: SDF only; manual
+    evidence (incl. non-applicability declaration) until schema supports applies_when. | Legal status
+    (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10),
+    7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R.
+    843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: significant-fiduciary
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - audit_report
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Applicability: Significant Data Fiduciaries only. Upload DPIA and independent data-audit
+      reports dated within 12 months, or a documented non-SDF applicability declaration reviewed annually.
+      Non-SDFs must not be auto-failed.'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 10
+  - source: DPDP Rules 2025
+    clause: Rule 13
+  remediation: Schedule annual DPIA and audit with Board reporting of significant observations.
+- schema_version: 1.0.0
+  control_id: DPDP-45
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: SDF algorithm and localisation duties assessed
+  description: 'A Significant Data Fiduciary assesses algorithmic risk to rights and any prescribed restriction
+    on transferring specified data outside India. | Legal status (27 Dec 2026): not_yet_in_force from
+    2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d),
+    28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)).
+    Prepare now; do not report as a current legal breach/pass. SDF duties additionally need s.10 notification.
+    Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise. Attested/manual
+    evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: significant-fiduciary
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - audit_report
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload algorithmic-risk assessment and data-localisation analysis, or SDF non-applicability
+      declaration.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 13
+  remediation: Assess algorithms and keep prescribed data in India where required.
+- schema_version: 1.0.0
+  control_id: DPDP-46
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Right of access honoured
+  description: 'Data principals can obtain a summary of their personal data and processing, and identities
+    of fiduciaries or processors with whom it was shared, subject to statutory limits. | Legal status
+    (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10),
+    7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R.
+    843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: rights
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - dsar_register
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: dsar_open_overdue_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+    - field: access_request_procedure_published
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 11
+  - source: DPDP Rules 2025
+    clause: Rule 14
+  remediation: Provide an access-request channel and track fulfilment.
+- schema_version: 1.0.0
+  control_id: DPDP-47
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Correction, completion, updating and erasure honoured
+  description: 'Requests to correct, complete, update or erase personal data are actioned subject to statutory
+    limits. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP
+    duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22,
+    23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current
+    legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age are
+    Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not verified
+    assurance (see ../ASSURANCE_LABELING.md).'
+  category: rights
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - dsar_register
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: correction_requests_overdue_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+    - field: erasure_requests_overdue_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 12
+  - source: DPDP Rules 2025
+    clause: Rule 14
+  remediation: Track correction and erasure requests to verified closure.
+- schema_version: 1.0.0
+  control_id: DPDP-48
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Grievances answered within prescribed period
+  description: 'Grievances are responded to within a period not exceeding 90 days or any shorter period
+    the fiduciary publishes. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN
+    FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2);
+    Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not
+    report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: rights
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - grievance_register
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: grievance_response_sla_days
+      op: lte
+      value: 90
+      description: Regulatory value from the cited provision; verify current text/applicability.
+    - field: grievance_open_overdue_count
+      op: eq
+      value: 0
+      description: Regulatory value from the cited provision; verify current text/applicability.
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 13
+  - source: DPDP Rules 2025
+    clause: Rule 14
+  remediation: Set and meet a grievance SLA no longer than 90 days.
+- schema_version: 1.0.0
+  control_id: DPDP-49
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Nomination right supported
+  description: 'Data principals can nominate another individual to exercise rights in the event of death
+    or incapacity. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core
+    DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16,
+    22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current
+    legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age are
+    Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not verified
+    assurance (see ../ASSURANCE_LABELING.md).'
+  category: rights
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - dsar_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: nomination_feature_available
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 14
+  remediation: Add nomination capture and verification to account settings.
+- schema_version: 1.0.0
+  control_id: DPDP-50
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Means to exercise rights published
+  description: 'The means by which data principals can exercise rights, and any identifiers required,
+    are published. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core
+    DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16,
+    22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current
+    legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age are
+    Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not verified
+    assurance (see ../ASSURANCE_LABELING.md).'
+  category: rights
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - privacy_notice
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: rights_means_published
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 14
+  remediation: Publish rights channels and identification requirements.
+- schema_version: 1.0.0
+  control_id: DPDP-51
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Cross-border transfers respect notified restrictions
+  description: 'Transfers of personal data outside India comply with Act restrictions and any government-notified
+    country or condition limits. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET
+    IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2);
+    Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not
+    report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: transfers
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - transfer_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: transfer_register_complete
+      op: eq
+      value: true
+    - field: restricted_country_transfers_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 16
+  - source: DPDP Rules 2025
+    clause: Rule 15
+  remediation: Maintain a transfer register and block restricted destinations.
+- schema_version: 1.0.0
+  control_id: DPDP-52
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Exemptions relied on only where applicable
+  description: 'Any exemption from Act obligations is identified, justified and limited to its statutory
+    scope. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP
+    duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22,
+    23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current
+    legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age are
+    Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not verified
+    assurance (see ../ASSURANCE_LABELING.md).'
+  category: scope
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload exemption analysis with legal sign-off for each exemption relied on.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 17
+  remediation: Do not claim exemptions beyond their statutory scope.
+- schema_version: 1.0.0
+  control_id: DPDP-53
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Central Government information calls and non-disclosure directions complied with
+  description: 'Where Central Government calls for information from a Data Fiduciary/intermediary under
+    Rule 23/Seventh Schedule through an authorised person, information is furnished for the specified
+    purpose and any direction not to disclose the call/information is obeyed. This is not a general Board
+    information duty. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE:
+    core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3,
+    5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as
+    a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: accountability
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - audit_report
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload the regulatory-request procedure with owners and response timelines.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 23
+  remediation: Maintain authorised-person verification, disclosure log and non-disclosure handling for
+    Rule 23 calls.
+- schema_version: 1.0.0
+  control_id: DPDP-54
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Research, archiving and statistical exemption standards met
+  description: 'Applicability: processing claimed exempt under Rule 16/Second Schedule for research, archiving
+    or statistics meets prescribed standards (lawful basis, no decisions specific to a Data Principal,
+    security/retention safeguards); exemption is not used for ordinary product analytics. | Legal status
+    (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10),
+    7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R.
+    843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: scope
+  severity: high
+  owner_role_hint: dpo
+  requires:
+  - audit_report
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload current evidence demonstrating: Research, archiving and statistical exemption standards
+      met. Include applicability/category, owner, dates and reviewer sign-off.'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: DPDP Act 2023
+    clause: Rule 16; Second Schedule
+  remediation: Document exemption analysis and Second Schedule safeguards; review on purpose change.
+- schema_version: 1.0.0
+  control_id: DPDP-55
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Breach intimation to affected principals contains prescribed details
+  description: 'Intimation to each affected Data Principal describes breach nature/extent/timing, consequences,
+    mitigation, safety measures and contact point as Rule 7 prescribes, in clear language without delay.
+    | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties
+    (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence
+    13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass.
+    SDF duties additionally need s.10 notification. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: breach-response
+  severity: critical
+  owner_role_hint: dpo
+  requires:
+  - breach_register
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload current evidence demonstrating: Breach intimation to affected principals contains
+      prescribed details. Include applicability/category, owner, dates and reviewer sign-off.'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 8(6); Rule 7
+  remediation: Template Rule 7 principal intimation and rehearse sending at scale.
+- schema_version: 1.0.0
+  control_id: DPDP-56
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Rights requests identity-verified and answered within prescribed period
+  description: 'Access/correction/erasure/grievance/nomination means published under Rule 14 include identity
+    verification proportionate to risk and response within prescribed period (grievance max 90 days);
+    refusals record reasons. | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN
+    FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2);
+    Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not
+    report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: rights
+  severity: high
+  owner_role_hint: dpo
+  requires:
+  - dsar_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: rights_requests_overdue_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: DPDP Act 2023
+    clause: Sections 11-14; Rule 14
+  remediation: Track rights SLA, verification and refusal reasons in DSAR register.
+- schema_version: 1.0.0
+  control_id: DPDP-57
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Cross-border transfer conditions under Rule 15 monitored
+  description: 'Transfers outside India meet s.16 and any Central Government conditions/restrictions notified
+    under Rule 15, plus stricter sectoral localisation (RBI/SEBI/IRDAI) where applicable. | Legal status
+    (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10),
+    7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R.
+    843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: transfers
+  severity: high
+  owner_role_hint: dpo
+  requires:
+  - transfer_register
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload current evidence demonstrating: Cross-border transfer conditions under Rule 15 monitored.
+      Include applicability/category, owner, dates and reviewer sign-off.'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 16; Rule 15
+  remediation: Monitor transfer notifications and sectoral localisation before enabling regions.
+- schema_version: 1.0.0
+  control_id: DPDP-58
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Consent Manager registration and First Schedule conditions met
+  description: 'Where the entity acts as a Consent Manager, it is registered with the Board and continuously
+    meets the prescribed eligibility, financial, governance and platform conditions; non-applicability
+    is declared where it does not. Applicability: Data Fiduciaries/Processors/Consent Managers/SDFs as
+    stated; conditional duties accept non-applicability declaration. Thresholds: law-mandated only where
+    a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs: CERT-In
+    breach/log duties; SPDI transition; sector packs (RBI/SEBI/IRDAI/UIDAI). | Legal status (27 Dec 2026):
+    binding_now from 2026-11-13. Consent Manager registration: DPDP Act s.6(9)/s.27(1)(d) + Rules Rule
+    4/First Schedule in force 13 Nov 2026 (G.S.R. 843(E)/846(E)); role-specific to Consent Managers and
+    fiduciaries engaging them. Severity/owner/evidence-age are Sampati defaults, not framework values,
+    unless stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: consent-manager
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - consent_record
+  max_evidence_age_hours: 2160
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Consent Manager registration and First Schedule conditions met. Include
+      applicability/non-applicability declaration where conditional, dated owner attestation and source
+      pinpoint (DPDP Rules 2025, Rule 4; First Schedule).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 90
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 4; First Schedule
+  remediation: Evidence registration and each First Schedule condition, or declare non-applicability.
+- schema_version: 1.0.0
+  control_id: DPDP-59
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Consent Manager platform is interoperable and accessible
+  description: 'Consent Manager platform lets principals give, manage, review and withdraw consent through
+    an accessible, interoperable interface without dark patterns. Applicability: Data Fiduciaries/Processors/Consent
+    Managers/SDFs as stated; conditional duties accept non-applicability declaration. Thresholds: law-mandated
+    only where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs:
+    CERT-In breach/log duties; SPDI transition; sector packs (RBI/SEBI/IRDAI/UIDAI). | Legal status (27
+    Dec 2026): binding_now from 2026-11-13. Consent Manager registration: DPDP Act s.6(9)/s.27(1)(d) +
+    Rules Rule 4/First Schedule in force 13 Nov 2026 (G.S.R. 843(E)/846(E)); role-specific to Consent
+    Managers and fiduciaries engaging them. Severity/owner/evidence-age are Sampati defaults, not framework
+    values, unless stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: consent-manager
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - consent_record
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: consent_manager_platform_compliant
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 6(9); Rule 4
+  remediation: Test consent journeys end-to-end and remediate accessibility/interoperability gaps.
+- schema_version: 1.0.0
+  control_id: DPDP-60
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Consent Manager conflict-of-interest controls
+  description: 'Consent Manager avoids conflicts with fiduciaries, discloses fees and engagements, and
+    does not use consent data for its own purposes. Applicability: Data Fiduciaries/Processors/Consent
+    Managers/SDFs as stated; conditional duties accept non-applicability declaration. Thresholds: law-mandated
+    only where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs:
+    CERT-In breach/log duties; SPDI transition; sector packs (RBI/SEBI/IRDAI/UIDAI). | Legal status (27
+    Dec 2026): binding_now from 2026-11-13. Consent Manager registration: DPDP Act s.6(9)/s.27(1)(d) +
+    Rules Rule 4/First Schedule in force 13 Nov 2026 (G.S.R. 843(E)/846(E)); role-specific to Consent
+    Managers and fiduciaries engaging them. Severity/owner/evidence-age are Sampati defaults, not framework
+    values, unless stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: consent-manager
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - consent_record
+  max_evidence_age_hours: 2160
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Consent Manager conflict-of-interest controls. Include applicability/non-applicability
+      declaration where conditional, dated owner attestation and source pinpoint (DPDP Rules 2025, Rule
+      4; First Schedule).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 90
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 4; First Schedule
+  remediation: Maintain conflict register, fee disclosure and purpose-limitation attestation.
+- schema_version: 1.0.0
+  control_id: DPDP-61
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Consent artefacts and audit logs retained by Consent Manager
+  description: 'Consent Manager keeps auditable records of consent given, denied and withdrawn and makes
+    them available to the principal and fiduciary as prescribed. Applicability: Data Fiduciaries/Processors/Consent
+    Managers/SDFs as stated; conditional duties accept non-applicability declaration. Thresholds: law-mandated
+    only where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs:
+    CERT-In breach/log duties; SPDI transition; sector packs (RBI/SEBI/IRDAI/UIDAI). | Legal status (27
+    Dec 2026): binding_now from 2026-11-13. Consent Manager registration: DPDP Act s.6(9)/s.27(1)(d) +
+    Rules Rule 4/First Schedule in force 13 Nov 2026 (G.S.R. 843(E)/846(E)); role-specific to Consent
+    Managers and fiduciaries engaging them. Severity/owner/evidence-age are Sampati defaults, not framework
+    values, unless stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: consent-manager
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - consent_record
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: consent_artefact_log_complete
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 4
+  remediation: Retain consent artefacts with tamper-evident logs and retrieval SLA.
+- schema_version: 1.0.0
+  control_id: DPDP-62
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Phased commencement readiness tracked
+  description: 'Each Act/Rule duty is mapped to its commencement date (including Consent Manager and core
+    fiduciary duties) with readiness evidence before the duty bites. Applicability: Data Fiduciaries/Processors/Consent
+    Managers/SDFs as stated; conditional duties accept non-applicability declaration. Thresholds: law-mandated
+    only where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs:
+    CERT-In breach/log duties; SPDI transition; sector packs (RBI/SEBI/IRDAI/UIDAI). | Legal status (27
+    Dec 2026): binding_now from 2025-11-13. Commencement scaffolding only: Rules 1, 2, 17-21 and Act ss.1(2),
+    2, 18-26, 35, 38-43, 44(1)/(3) in force 13 Nov 2025. This tracking control is not itself a substantive
+    fiduciary duty. Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated
+    otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: scope
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: commencement_calendar_current
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 1; commencement notifications
+  remediation: Maintain commencement calendar; do not mark future duties as currently breached.
+- schema_version: 1.0.0
+  control_id: DPDP-63
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Data Principal duties reflected in user terms
+  description: 'Terms and flows address principal duties: no impersonation, no false particulars or suppression
+    of material information, and no frivolous or false grievances/complaints. Applicability: Data Fiduciaries/Processors/Consent
+    Managers/SDFs as stated; conditional duties accept non-applicability declaration. Thresholds: law-mandated
+    only where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs:
+    CERT-In breach/log duties; SPDI transition; sector packs (RBI/SEBI/IRDAI/UIDAI). | Legal status (27
+    Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10),
+    7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R.
+    843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: rights
+  severity: low
+  owner_role_hint: admin
+  requires:
+  - privacy_notice
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: principal_duties_published
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 15
+  remediation: Add principal-duty language and proportionate verification without blocking lawful rights.
+- schema_version: 1.0.0
+  control_id: DPDP-64
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Board inquiry, directions and mitigation cooperation
+  description: 'On Board inquiry the fiduciary produces records, implements interim/final directions,
+    mitigates breach harm and tracks penalty exposure under the Schedule. Applicability: Data Fiduciaries/Processors/Consent
+    Managers/SDFs as stated; conditional duties accept non-applicability declaration. Thresholds: law-mandated
+    only where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs:
+    CERT-In breach/log duties; SPDI transition; sector packs (RBI/SEBI/IRDAI/UIDAI). | Legal status (27
+    Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10),
+    7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R.
+    843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: accountability
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - breach_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Board inquiry, directions and mitigation cooperation. Include applicability/non-applicability
+      declaration where conditional, dated owner attestation and source pinpoint (DPDP Act 2023, Sections
+      27-28; Schedule).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 90
+  citations:
+  - source: DPDP Act 2023
+    clause: Sections 27-28; Schedule
+  remediation: Run Board-response playbook with owner, deadlines and evidence pack.
+- schema_version: 1.0.0
+  control_id: DPDP-65
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Voluntary undertaking and appeal readiness
+  description: 'Where appropriate, voluntary undertaking options and appeal routes/timelines to the Appellate
+    Tribunal are assessed by legal counsel without delaying remediation. Applicability: Data Fiduciaries/Processors/Consent
+    Managers/SDFs as stated; conditional duties accept non-applicability declaration. Thresholds: law-mandated
+    only where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs:
+    CERT-In breach/log duties; SPDI transition; sector packs (RBI/SEBI/IRDAI/UIDAI). | Legal status (27
+    Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10),
+    7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R.
+    843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: accountability
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - grievance_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Voluntary undertaking and appeal readiness. Include applicability/non-applicability
+      declaration where conditional, dated owner attestation and source pinpoint (DPDP Act 2023, Sections
+      29, 32).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 90
+  citations:
+  - source: DPDP Act 2023
+    clause: Sections 29, 32
+  remediation: Record legal assessment and limitation dates for any order received.
+- schema_version: 1.0.0
+  control_id: DPDP-66
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: State legitimate-use prescribed standards evidenced
+  description: 'State fiduciaries relying on benefit/subsidy legitimate use meet the prescribed governance,
+    transparency, security and retention standards. Applicability: Data Fiduciaries/Processors/Consent
+    Managers/SDFs as stated; conditional duties accept non-applicability declaration. Thresholds: law-mandated
+    only where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs:
+    CERT-In breach/log duties; SPDI transition; sector packs (RBI/SEBI/IRDAI/UIDAI). | Legal status (27
+    Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10),
+    7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R.
+    843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: legitimate-use
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 2160
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: State legitimate-use prescribed standards evidenced. Include applicability/non-applicability
+      declaration where conditional, dated owner attestation and source pinpoint (DPDP Rules 2025, Rule
+      5 Schedule).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 90
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 5
+  remediation: Map each scheme to the prescribed standards or stop relying on the ground.
+- schema_version: 1.0.0
+  control_id: DPDP-67
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Inactivity erasure classes in Third Schedule applied correctly
+  description: 'Third Schedule classes (e.g. large e-commerce, online gaming and social-media intermediaries
+    above prescribed thresholds) apply the specified inactivity periods and 48-hour pre-erasure notice
+    only where the class applies. Applicability: Data Fiduciaries/Processors/Consent Managers/SDFs as
+    stated; conditional duties accept non-applicability declaration. Thresholds: law-mandated only where
+    a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs: CERT-In
+    breach/log duties; SPDI transition; sector packs (RBI/SEBI/IRDAI/UIDAI). | Legal status (27 Dec 2026):
+    not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17,
+    27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E);
+    Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: retention
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - retention_schedule
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: third_schedule_class_assessed
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 8; Third Schedule
+  remediation: Confirm class/threshold applicability annually and evidence notices.
+- schema_version: 1.0.0
+  control_id: DPDP-68
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Child age and guardian identity verification is reliable
+  description: 'Before child processing, age and parent/lawful-guardian identity are verified by reliable
+    details/methods proportionate to risk; disability guardian authority is verified likewise. Applicability:
+    Data Fiduciaries/Processors/Consent Managers/SDFs as stated; conditional duties accept non-applicability
+    declaration. Thresholds: law-mandated only where a period/limit is stated above; any other numeric
+    target is a Sampati default. Cross-refs: CERT-In breach/log duties; SPDI transition; sector packs
+    (RBI/SEBI/IRDAI/UIDAI). | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN
+    FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2);
+    Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not
+    report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: children
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - consent_record
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: child_guardian_verification_enabled
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 10
+  remediation: Implement verifiable age/guardian checks and retain minimal proof.
+- schema_version: 1.0.0
+  control_id: DPDP-69
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Fourth Schedule child exemptions narrowly applied
+  description: 'Any exemption from child consent/tracking limits is limited to the Fourth Schedule purpose,
+    entity and conditions, with no wider detrimental processing. Applicability: Data Fiduciaries/Processors/Consent
+    Managers/SDFs as stated; conditional duties accept non-applicability declaration. Thresholds: law-mandated
+    only where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs:
+    CERT-In breach/log duties; SPDI transition; sector packs (RBI/SEBI/IRDAI/UIDAI). | Legal status (27
+    Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10),
+    7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R.
+    843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: children
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 2160
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Fourth Schedule child exemptions narrowly applied. Include applicability/non-applicability
+      declaration where conditional, dated owner attestation and source pinpoint (DPDP Rules 2025, Rule
+      12; Fourth Schedule).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 90
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 12; Fourth Schedule
+  remediation: Document exemption pinpoint per use case; default to full child protections.
+- schema_version: 1.0.0
+  control_id: DPDP-70
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: SDF DPIA and audit significant observations reported to Board
+  description: 'Significant Data Fiduciary reports significant observations from DPIA/audit to the Board
+    as prescribed and tracks remediation. Applicability: Data Fiduciaries/Processors/Consent Managers/SDFs
+    as stated; conditional duties accept non-applicability declaration. Thresholds: law-mandated only
+    where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs: CERT-In
+    breach/log duties; SPDI transition; sector packs (RBI/SEBI/IRDAI/UIDAI). | Legal status (27 Dec 2026):
+    not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17,
+    27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E);
+    Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: significant-fiduciary
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - audit_report
+  max_evidence_age_hours: 2160
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: SDF DPIA and audit significant observations reported to Board. Include
+      applicability/non-applicability declaration where conditional, dated owner attestation and source
+      pinpoint (DPDP Rules 2025, Rule 13).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 90
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 13
+  remediation: Submit DPIA/audit observations on time; declare non-SDF status where applicable.
+- schema_version: 1.0.0
+  control_id: DPDP-71
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: SDF algorithmic due diligence evidenced
+  description: 'SDF exercises due diligence that algorithmic software used for decisions does not risk
+    principal rights, including bias/error testing proportionate to impact. Applicability: Data Fiduciaries/Processors/Consent
+    Managers/SDFs as stated; conditional duties accept non-applicability declaration. Thresholds: law-mandated
+    only where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs:
+    CERT-In breach/log duties; SPDI transition; sector packs (RBI/SEBI/IRDAI/UIDAI). | Legal status (27
+    Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10),
+    7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R.
+    843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: significant-fiduciary
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - audit_report
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: sdf_algorithm_due_diligence_done
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 13
+  remediation: Inventory decision algorithms, test outcomes and record mitigations.
+- schema_version: 1.0.0
+  control_id: DPDP-72
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Rights-request identifiers and nomination details published
+  description: 'Published rights means specify identifiers/details needed for access, correction, erasure,
+    grievance and nomination so requests are not rejected for unstated formalities. Applicability: Data
+    Fiduciaries/Processors/Consent Managers/SDFs as stated; conditional duties accept non-applicability
+    declaration. Thresholds: law-mandated only where a period/limit is stated above; any other numeric
+    target is a Sampati default. Cross-refs: CERT-In breach/log duties; SPDI transition; sector packs
+    (RBI/SEBI/IRDAI/UIDAI). | Legal status (27 Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN
+    FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d), 28-34, 36, 37, 44(2);
+    Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)). Prepare now; do not
+    report as a current legal breach/pass. SDF duties additionally need s.10 notification. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: rights
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - dsar_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: rights_identifiers_published
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 14
+  remediation: Publish required identifiers and nomination process; train support teams.
+- schema_version: 1.0.0
+  control_id: DPDP-73
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Grievance and rights timelines within prescribed ceiling
+  description: 'Rights and grievance requests are answered within the period published by the fiduciary,
+    not exceeding any prescribed ceiling, with escalation on breach. Applicability: Data Fiduciaries/Processors/Consent
+    Managers/SDFs as stated; conditional duties accept non-applicability declaration. Thresholds: law-mandated
+    only where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs:
+    CERT-In breach/log duties; SPDI transition; sector packs (RBI/SEBI/IRDAI/UIDAI). | Legal status (27
+    Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10),
+    7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R.
+    843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: rights
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - grievance_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: rights_overdue_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 14
+  remediation: Monitor ageing; zero requests beyond published/prescribed period.
+- schema_version: 1.0.0
+  control_id: DPDP-74
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Breach report to Board contains prescribed particulars
+  description: 'Detailed Board breach report covers nature/extent, timing, impact, mitigation, findings,
+    remedial measures and responsible-person report as prescribed. Applicability: Data Fiduciaries/Processors/Consent
+    Managers/SDFs as stated; conditional duties accept non-applicability declaration. Thresholds: law-mandated
+    only where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs:
+    CERT-In breach/log duties; SPDI transition; sector packs (RBI/SEBI/IRDAI/UIDAI). | Legal status (27
+    Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10),
+    7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R.
+    843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: breach-response
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - breach_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: breach_report_template_complete
+      op: eq
+      value: true
+  citations:
+  - source: DPDP Rules 2025
+    clause: Rule 7
+  remediation: Use a Rule 7 report template rehearsed with security/legal.
+- schema_version: 1.0.0
+  control_id: DPDP-75
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Exemption notifications and startup/class exemptions tracked
+  description: 'Reliance on section 17 exemptions (including notified classes/startups and research/archiving)
+    is pinpointed, time-bound and reviewed when notifications change. Applicability: Data Fiduciaries/Processors/Consent
+    Managers/SDFs as stated; conditional duties accept non-applicability declaration. Thresholds: law-mandated
+    only where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs:
+    CERT-In breach/log duties; SPDI transition; sector packs (RBI/SEBI/IRDAI/UIDAI). | Legal status (27
+    Dec 2026): not_yet_in_force from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10),
+    7-17, 27 except (1)(d), 28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R.
+    843(E); Rules Rule 1(4)). Prepare now; do not report as a current legal breach/pass. SDF duties additionally
+    need s.10 notification. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: scope
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 2160
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Exemption notifications and startup/class exemptions tracked. Include
+      applicability/non-applicability declaration where conditional, dated owner attestation and source
+      pinpoint (DPDP Act 2023, Section 17).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 90
+  citations:
+  - source: DPDP Act 2023
+    clause: Section 17
+  remediation: Maintain exemption register with notification references and expiry review.
+- schema_version: 1.0.0
+  control_id: DPDP-76
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Only Board-registered Consent Managers engaged
+  description: 'Where consent is managed through a Consent Manager, fiduciary verifies the manager is
+    registered with the Data Protection Board and meets First Schedule conditions before and during engagement
+    (Rule 4 in force from 13 Nov 2026). Applicability: data fiduciaries/processors; Consent Manager/SDF
+    duties only where applicable; phased commencement. Thresholds: law-mandated only where a period/limit
+    is stated above; any other numeric target is a Sampati default. Cross-refs: CERT-In, sector localisation.
+    | Legal status (27 Dec 2026): binding_now from 2026-11-13. Consent Manager registration: DPDP Act
+    s.6(9)/s.27(1)(d) + Rules Rule 4/First Schedule in force 13 Nov 2026 (G.S.R. 843(E)/846(E)); role-specific
+    to Consent Managers and fiduciaries engaging them. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: consent-manager
+  severity: high
+  owner_role_hint: ciso
+  requires:
+  - processor_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Only Board-registered Consent Managers engaged. Include applicability/non-applicability
+      declaration where conditional, dated owner attestation and source pinpoint (DPDP Act 2023 s.6(9);
+      DPDP Rules 2025 Rule 4, First Schedule, Rule 4 registration (commencement 13 Nov 2026)).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023 s.6(9); DPDP Rules 2025 Rule 4, First Schedule
+    clause: Rule 4 registration (commencement 13 Nov 2026)
+  remediation: Verify registration status; contract for audit/termination.
+- schema_version: 1.0.0
+  control_id: DPDP-77
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: Corrigendum-applied Rules text version controlled
+  description: 'Compliance mapping uses DPDP Rules 2025 as corrected by corrigendum G.S.R. 892(E) (16
+    Dec 2025) and commencement notification tranches, not uncorrected drafts/press summaries. Applicability:
+    data fiduciaries/processors; Consent Manager/SDF duties only where applicable; phased commencement.
+    Thresholds: law-mandated only where a period/limit is stated above; any other numeric target is a
+    Sampati default. Cross-refs: CERT-In, sector localisation. | Legal status (27 Dec 2026): binding_now
+    from 2025-11-13. Commencement scaffolding only: Rules 1, 2, 17-21 and Act ss.1(2), 2, 18-26, 35, 38-43,
+    44(1)/(3) in force 13 Nov 2025. This tracking control is not itself a substantive fiduciary duty.
+    Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise. Attested/manual
+    evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: accountability
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Corrigendum-applied Rules text version controlled. Include applicability/non-applicability
+      declaration where conditional, dated owner attestation and source pinpoint (DPDP Rules 2025 G.S.R.
+      846(E); Corrigendum G.S.R. 892(E); commencement G.S.R. 843(E), Rule 1 commencement; corrigendum).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: DPDP Rules 2025 G.S.R. 846(E); Corrigendum G.S.R. 892(E); commencement G.S.R. 843(E)
+    clause: Rule 1 commencement; corrigendum
+  remediation: Version-control legal text in compliance register.
+- schema_version: 1.0.0
+  control_id: DPDP-78
+  framework: DPDP
+  framework_version: Act 2023; Rules 2025 (phased to 13 May 2027)
+  title: SDF notification watch and 12-month clock
+  description: 'Entity monitors SDF notification; if notified, DPO/auditor/DPIA-audit duties are calendared
+    from notification/commencement as prescribed, without assuming SDF status before notification. Applicability:
+    data fiduciaries/processors; Consent Manager/SDF duties only where applicable; phased commencement.
+    Thresholds: law-mandated only where a period/limit is stated above; any other numeric target is a
+    Sampati default. Cross-refs: CERT-In, sector localisation. | Legal status (27 Dec 2026): not_yet_in_force
+    from 2027-05-13. NOT YET IN FORCE: core DPDP duties (Act ss.3-5, 6(1)-(8)/(10), 7-17, 27 except (1)(d),
+    28-34, 36, 37, 44(2); Rules 3, 5-16, 22, 23) commence 13 May 2027 (G.S.R. 843(E); Rules Rule 1(4)).
+    Prepare now; do not report as a current legal breach/pass. SDF duties additionally need s.10 notification.
+    Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise. Attested/manual
+    evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: significant-fiduciary
+  severity: high
+  owner_role_hint: ciso
+  requires:
+  - audit_report
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: SDF notification watch and 12-month clock. Include applicability/non-applicability
+      declaration where conditional, dated owner attestation and source pinpoint (DPDP Act 2023 s.10;
+      DPDP Rules 2025 Rule 12, SDF additional obligations).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023 s.10; DPDP Rules 2025 Rule 13
+    clause: SDF additional obligations (Rule 13; Rule 12 is child-processing exemptions)
+  remediation: Watch Gazette/Board notifications; declare non-SDF status.

@@ -2,4 +2,3 @@ target/
 *.db
 *.sqlite
 data/
-plugins/

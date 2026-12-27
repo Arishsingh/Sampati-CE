@@ -737,6 +737,19 @@ install_native() {
   rm -rf "${INSTALL_DIR}/evals"
   cp -a "${src_dir}/backend/evals" "${INSTALL_DIR}/evals"
 
+  # Seed bundled CE compliance packs so a fresh install starts with them
+  # pre-installed. Existing user plugins are never overwritten.
+  if [ -d "${src_dir}/backend/plugins" ]; then
+    for pack_dir in "${src_dir}/backend/plugins"/*/; do
+      [ -f "${pack_dir}manifest.yaml" ] || continue
+      pack_name="$(basename "$pack_dir")"
+      if [ ! -e "${INSTALL_DIR}/plugins/${pack_name}" ]; then
+        cp -a "$pack_dir" "${INSTALL_DIR}/plugins/${pack_name}"
+      fi
+    done
+    ok "Pre-installed bundled compliance packs into ${INSTALL_DIR}/plugins"
+  fi
+
   rm -rf "${INSTALL_DIR}/web"
   mkdir -p "${INSTALL_DIR}/web/.next"
   cp -a "${src_dir}/frontend/.next/standalone/." "${INSTALL_DIR}/web/"

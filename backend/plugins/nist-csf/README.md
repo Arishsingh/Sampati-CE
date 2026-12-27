@@ -1,0 +1,32 @@
+# NIST Cybersecurity Framework 2.0 Control Pack (Sampati)
+
+**Draft for legal/expert (lawyer/CA/auditor) review. Not legal advice, not certification/assessment advice, and not a substitute for the official framework text.**
+
+- Files: `manifest.yaml` (v0.3.0) + `controls/controls.yaml`
+- **Count: 106 controls (42 yaml-rule, 64 manual-evidence). Before this audit: 106.**
+- **Denominator: 106/106 subcategories, 22 categories, 6 functions (GV 31, ID 21, PR 22, DE 11, RS 13, RC 8), ID set verified exact (numbering gaps are intentional CSF 2.0 relocations). No controls added/removed in this audit; applicability/threshold/cross-reference labelling added to every control.**
+- **Applicability:** Voluntary, outcome-based; applicability/priority via organisational Current/Target Profiles and Tiers. NIST does not certify.
+- **Licensed-text limit:** ISO/CIS text is copyrighted/licensed - this pack contains paraphrased titles/themes and exact clause/control citations only, no standard text reproduced. Obtain the licensed standard (ISO/CIS) or official publication (NIST/DoD) and verify numbering/wording there before any customer-facing completeness claim, SoA, or audit use. NIST publications are public; descriptions here are still paraphrases, not NIST requirement text.
+- **Thresholds:** every control description labels applicability and states that evidence-age/review-interval values are **Sampati defaults, not framework requirements**, unless a numeric threshold is expressly stated in that description. Severity, owner hints and yaml evidence field names are VayuX drafting judgement / proposed evidence schema - plugins must emit exactly those fields before automated checks can pass; single-boolean fields are self-attestation until collectors exist.
+- **Evidence/remediation:** each control names required evidence type(s), manual-upload guidance where manual, and remediation with owner + applicability decision + evidence refresh + re-test. Cross-references are cited per control where a parent/related framework exists; no citation was invented - uncertain numbering is flagged in Gaps.
+- **Independent review pass (27 Dec 2026, Batch 2):** denominator ID-set machine-checked where an official/public list exists (NIST OSCAL for 800-53/800-171 Rev. 3 delta, annex/safeguard/subcategory sequences for ISO 27017/27018, CIS, CSF, CMMC<->800-171 Rev. 2 identity); duplicate control IDs and duplicate yaml evidence fields checked (fixes noted above where found); every control checked for exact citation, applicability, threshold labelling, evidence type present in manifest, manual guidance and remediation. Schema validation: see repository `tools/validate.py` run reported with this batch.
+
+## Gaps / not covered
+- Organizational Profiles, Tiers, Informative References and Implementation Examples not enumerated; no SP 800-53/ISO/CIS crosswalk yet.
+- Applicability/SoA/baseline selection is prose in descriptions, not machine-readable data (schema has no applies_when) - scope/disable non-applicable controls per deployment or they will false-fail.
+- Remediation text is partly templated from control themes; practitioner review per control still required before sale.
+
+## Sources
+- NIST CSWP 29, CSF 2.0 (26 Feb 2024) Appendix A; public core-export transcriptions for ID set.
+
+## Evidence plugins needed
+access_control_config, asset_inventory, audit_record, backup_config, change_record, compliance_register, data_inventory, encryption_config, endpoint_config, hr_record, identity_config, incident_register, logging_config, network_config, physical_security_record, risk_register, security_config, security_policy, threat_intelligence, training_record, vendor_register, vulnerability_scan - or manual-upload flows for each type.
+
+<!-- REVIEW-LESSONS:START -->
+## Review-lessons update (27 Dec 2026)
+- **Framework version (pack base):** 2.0. No newer edition verified at 27 Dec 2026; re-verify against the official source before sale.
+- **Counts (see ../COUNTING_RULES.md):** raw rows 106; unique dedup controls 106; enumerated 106; enumerated title-only 0; splits/sub-requirements 0; Sampati theme 0; obligation-level 0. Never quote raw rows as the framework denominator.
+- **Legal status:** binding_if_adopted 106. Proposed/draft/not-yet-in-force duties are labelled per control (description + applicability.yaml) and are **not** counted as binding. Severity, owner, evidence-age and invented numeric thresholds are Sampati defaults unless a clause says regulatory.
+- **Assurance:** yaml-boolean = attested, manual upload = evidence submitted pending review; neither is verified assurance (../ASSURANCE_LABELING.md). Evidence synonyms: ../EVIDENCE_REGISTRY.md.
+- **Gaps:** see ../GAPS_AND_NEXT_STEPS.md (this pack) - licensed/restricted text, legal/CA/CS review, applicability enforcement and evidence-plugin field mapping remain.
+<!-- REVIEW-LESSONS:END -->

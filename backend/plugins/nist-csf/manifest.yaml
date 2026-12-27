@@ -1,0 +1,42 @@
+schema_version: 1.0.0
+id: nist-csf
+name: NIST CSF 2.0 Control Pack
+version: 0.4.0
+plugin_type: compliance
+runtime: yaml
+entrypoint: controls
+description: '106 controls: all CSF 2.0 subcategories (22 categories, 6 functions), ID-verified, paraphrased.
+  Applicability/threshold labelling added. for expert review; CSF is voluntary, NIST does not certify.
+  [Review-lessons update (27 Dec 2026)] Framework version: Pack base 2.0; re-verify current edition before
+  sale (checked 27 Dec 2026). Counts/legal status: see ../README.md; proposed/future never binding.
+  Draft; attested != verified.'
+author: VayuX Systems
+license: MIT
+framework: NIST CSF
+framework_version: '2.0'
+sdk_version: '>=0.1.0,<0.2.0'
+requires_evidence_types:
+- access_control_config
+- asset_inventory
+- audit_record
+- backup_config
+- change_record
+- compliance_register
+- data_inventory
+- encryption_config
+- endpoint_config
+- hr_record
+- identity_config
+- incident_register
+- logging_config
+- network_config
+- physical_security_record
+- risk_register
+- security_config
+- security_policy
+- threat_intelligence
+- training_record
+- vendor_register
+- vulnerability_scan
+permissions: []
+config_schema: []

@@ -1,0 +1,1272 @@
+controls:
+- schema_version: 1.0.0
+  control_id: SPDI-01
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Sensitive personal data categories identified
+  description: 'Sensitive personal data categories mapped in full: passwords; financial information (bank/card/payment
+    details); physical/physiological/mental health condition; sexual orientation; medical records/history;
+    biometric information; related details provided for service; and such information received for processing/storage
+    under lawful contract or otherwise. Public-domain information is not SPDI. | Legal status (27 Dec
+    2026): binding_until_sunset from 2027-05-13. Binding now, sunset expected: IT Act s.43A is omitted
+    by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings need counsel confirmation. Do
+    not sell as standalone future-proof law after that date. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: classification
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: spdi_categories_mapped_count
+      op: gte
+      value: 1
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+    - field: data_inventory_reviewed_days_ago
+      op: lte
+      value: 180
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 3
+  remediation: Classify holdings against Rule 3 sensitive categories.
+- schema_version: 1.0.0
+  control_id: SPDI-02
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Privacy policy published on website
+  description: 'A privacy policy for handling personal information including sensitive data is published
+    on the website and available to providers of information. | Legal status (27 Dec 2026): binding_until_sunset
+    from 2027-05-13. Binding now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13
+    May 2027; SPDI Rules transition/savings need counsel confirmation. Do not sell as standalone future-proof
+    law after that date. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: privacy-policy
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - privacy_notice
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: privacy_policy_published
+      op: eq
+      value: true
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 4
+  remediation: Publish the privacy policy prominently on the website.
+- schema_version: 1.0.0
+  control_id: SPDI-03
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Privacy policy contents are complete
+  description: 'The policy states practices, types of data collected, purpose, disclosure and reasonable
+    security practices. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now,
+    sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: privacy-policy
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - privacy_notice
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload the privacy policy with a Rule 4 contents checklist.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 4
+  remediation: Cover practices, data types, purpose, disclosure and security in the policy.
+- schema_version: 1.0.0
+  control_id: SPDI-04
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Written consent before collecting sensitive data
+  description: 'Consent in writing, including by email, regarding purpose of usage is obtained before
+    collecting sensitive personal data. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13.
+    Binding now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules
+    transition/savings need counsel confirmation. Do not sell as standalone future-proof law after that
+    date. Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise.
+    Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: consent
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - consent_record
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: spdi_written_consent_enabled
+      op: eq
+      value: true
+    - field: spdi_without_consent_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 5(1)
+  remediation: Obtain written or electronic consent before collecting sensitive data.
+- schema_version: 1.0.0
+  control_id: SPDI-05
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Collection only for lawful and necessary purpose
+  description: 'Sensitive data is collected only for a lawful purpose connected with a function or activity,
+    where collection is necessary for that purpose. | Legal status (27 Dec 2026): binding_until_sunset
+    from 2027-05-13. Binding now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13
+    May 2027; SPDI Rules transition/savings need counsel confirmation. Do not sell as standalone future-proof
+    law after that date. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: collection
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload purpose and necessity assessment for each sensitive data category.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 5(2)
+  remediation: Stop collecting sensitive data that is not necessary for a lawful purpose.
+- schema_version: 1.0.0
+  control_id: SPDI-06
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Provider informed at direct collection
+  description: 'When collecting directly, reasonable steps ensure the person knows data is being collected,
+    the purpose, intended recipients, and the collecting agency''s name and address. | Legal status (27
+    Dec 2026): binding_until_sunset from 2027-05-13. Binding now, sunset expected: IT Act s.43A is omitted
+    by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings need counsel confirmation. Do
+    not sell as standalone future-proof law after that date. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: collection
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - privacy_notice
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload collection notices showing fact, purpose, recipients and agency details.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 5(3)
+  remediation: Inform providers at collection of purpose, recipients and agency identity.
+- schema_version: 1.0.0
+  control_id: SPDI-07
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Use limited to stated purpose
+  description: 'Sensitive data is used only for the purpose for which it was collected, subject to legal
+    requirements. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now, sunset
+    expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: use
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: purpose_limitation_enforced
+      op: eq
+      value: true
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 5(5)
+  remediation: Enforce purpose limitation in access and processing rules.
+- schema_version: 1.0.0
+  control_id: SPDI-08
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Retention no longer than required
+  description: 'Sensitive data is not retained longer than required for the purpose or legal requirements.
+    | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now, sunset expected:
+    IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings need counsel
+    confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: retention
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - retention_schedule
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: retention_policy_defined
+      op: eq
+      value: true
+    - field: overdue_retention_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 5(4)
+  remediation: Set and enforce retention limits for sensitive data.
+- schema_version: 1.0.0
+  control_id: SPDI-09
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Review and correction of provided information
+  description: 'Providers can review information they provided and have inaccurate or deficient data corrected
+    or amended as feasible. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding
+    now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: rights
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - dsar_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: review_correction_procedure_published
+      op: eq
+      value: true
+    - field: correction_requests_overdue_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 5(6)
+  remediation: Provide review and correction channels for provided information.
+- schema_version: 1.0.0
+  control_id: SPDI-10
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Option to decline or withdraw consent
+  description: 'Providers can decline to provide sensitive data or withdraw consent given earlier, with
+    consequences explained. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding
+    now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: consent
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - consent_record
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload decline and withdrawal flow with consequence wording.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 5(7)
+  remediation: Offer decline and withdrawal options and honour them.
+- schema_version: 1.0.0
+  control_id: SPDI-11
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Grievance Officer designated and published
+  description: 'A Grievance Officer is designated and their name and contact details are published on
+    the website. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now, sunset
+    expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: grievance
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - grievance_register
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: grievance_officer_published
+      op: eq
+      value: true
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 5(9)
+  remediation: Publish the Grievance Officer's name and contact details.
+- schema_version: 1.0.0
+  control_id: SPDI-12
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Grievances resolved within one month
+  description: 'Grievances are redressed expeditiously and within one month from receipt. | Legal status
+    (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now, sunset expected: IT Act s.43A is
+    omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings need counsel confirmation.
+    Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age are Sampati
+    defaults, not framework values, unless stated otherwise. Attested/manual evidence is not verified
+    assurance (see ../ASSURANCE_LABELING.md).'
+  category: grievance
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - grievance_register
+  max_evidence_age_hours: 168
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: grievance_response_sla_days
+      op: lte
+      value: 30
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+    - field: grievance_open_overdue_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 5(9)
+  remediation: Track grievances to resolution within one month.
+- schema_version: 1.0.0
+  control_id: SPDI-13
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Disclosure only with prior permission or legal basis
+  description: 'Sensitive data is disclosed to third parties only with prior permission, under contract,
+    or as law requires. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now,
+    sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: disclosure
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload disclosure register showing permission, contract or legal basis per disclosure.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 6
+  remediation: Record a lawful basis before every sensitive-data disclosure.
+- schema_version: 1.0.0
+  control_id: SPDI-14
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Government agency disclosures verified and recorded
+  description: 'Disclosure to government agencies mandated by law is made only on a proper written request
+    stating purpose, and is recorded. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13.
+    Binding now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules
+    transition/savings need counsel confirmation. Do not sell as standalone future-proof law after that
+    date. Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise.
+    Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: disclosure
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload the government-request verification and logging procedure.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 6
+  remediation: Verify written authority and purpose before agency disclosure.
+- schema_version: 1.0.0
+  control_id: SPDI-15
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Transfer only to equally protective recipient
+  description: 'Sensitive data is transferred, in or outside India, only to a recipient ensuring the same
+    level of data protection. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding
+    now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: transfers
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - transfer_register
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload transfer assessments showing recipient protection equivalence.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 7
+  remediation: Assess recipient protection before transferring sensitive data.
+- schema_version: 1.0.0
+  control_id: SPDI-16
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Transfer necessity or consent established
+  description: 'Transfer occurs only where necessary for performance of a lawful contract or where the
+    provider has consented. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding
+    now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: transfers
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - transfer_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: transfer_register_complete
+      op: eq
+      value: true
+    - field: transfers_without_basis_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 7
+  remediation: Record contract necessity or consent for each transfer.
+- schema_version: 1.0.0
+  control_id: SPDI-17
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Reasonable security practices programme implemented
+  description: 'Reasonable security practices and procedures, proportionate to the information assets,
+    are implemented to protect sensitive data. MFA/encryption fields are Sampati evidence proxies; Rule
+    8 requires reasonable security practices/programme, it does not name MFA as the legal test. | Legal
+    status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now, sunset expected: IT Act s.43A
+    is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings need counsel confirmation.
+    Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age are Sampati
+    defaults, not framework values, unless stated otherwise. Attested/manual evidence is not verified
+    assurance (see ../ASSURANCE_LABELING.md).'
+  category: security
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - security_config
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: encryption_in_transit
+      op: eq
+      value: true
+    - field: encryption_at_rest
+      op: eq
+      value: true
+    - field: mfa_enabled_for_admins
+      op: eq
+      value: true
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 8
+  - source: IT Act 2000
+    clause: Section 43A
+  remediation: Implement documented technical and organisational security controls.
+- schema_version: 1.0.0
+  control_id: SPDI-18
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Documented information security policies maintained
+  description: 'Security practices are documented in a comprehensive information security programme and
+    policies. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now, sunset
+    expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: security
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - security_config
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload the information security programme and policy index with approval dates.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 8
+  remediation: Document, approve and maintain security policies.
+- schema_version: 1.0.0
+  control_id: SPDI-19
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: ISO 27001 or approved code audited annually where relied on
+  description: 'Where deemed compliance is claimed through IS/ISO/IEC 27001 or an approved code, implementation
+    is audited at least annually by an approved auditor. | Legal status (27 Dec 2026): binding_until_sunset
+    from 2027-05-13. Binding now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13
+    May 2027; SPDI Rules transition/savings need counsel confirmation. Do not sell as standalone future-proof
+    law after that date. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: security
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - audit_report
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: Upload current ISO 27001 certificate or approved-code audit report, or state reliance is
+      not claimed.
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 8
+  remediation: Audit the claimed standard annually through an approved auditor.
+- schema_version: 1.0.0
+  control_id: SPDI-20
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Wrongful disclosure in breach of lawful contract prevented
+  description: 'Personnel/intermediaries with access to personal information under lawful contract are
+    bound and monitored against disclosure without consent or in breach of contract (IT Act s.72A exposure;
+    penalty position verified against current amended text). | Legal status (27 Dec 2026): binding_until_sunset
+    from 2027-05-13. Binding now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13
+    May 2027; SPDI Rules transition/savings need counsel confirmation. Do not sell as standalone future-proof
+    law after that date. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: disclosure
+  severity: critical
+  owner_role_hint: dpo
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload current evidence demonstrating: Wrongful disclosure in breach of lawful contract
+      prevented. Include applicability/category, owner, dates and reviewer sign-off.'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: SPDI Rules 2011
+    clause: IT Act Section 72A
+  remediation: 'Assign owner, implement and evidence: Wrongful disclosure in breach of lawful contract
+    prevented; review on regulatory/business change.'
+- schema_version: 1.0.0
+  control_id: SPDI-21
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Section 43A compensation exposure and negligence prevention
+  description: 'Body corporate handling SPDI maintains reasonable security to prevent wrongful loss/gain;
+    incidents, claims and compensation exposure under s.43A are legally assessed and tracked. | Legal
+    status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now, sunset expected: IT Act s.43A
+    is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings need counsel confirmation.
+    Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age are Sampati
+    defaults, not framework values, unless stated otherwise. Attested/manual evidence is not verified
+    assurance (see ../ASSURANCE_LABELING.md).'
+  category: accountability
+  severity: critical
+  owner_role_hint: compliance_officer
+  requires:
+  - audit_report
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload current evidence demonstrating: Section 43A compensation exposure and negligence
+      prevention. Include applicability/category, owner, dates and reviewer sign-off.'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: SPDI Rules 2011
+    clause: IT Act Section 43A
+  remediation: 'Assign owner, implement and evidence: Section 43A compensation exposure and negligence
+    prevention; review on regulatory/business change.'
+- schema_version: 1.0.0
+  control_id: SPDI-22
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Security audit after significant upgrade or change
+  description: 'Rule 8 programme is audited by independent auditor at least annually and whenever significant
+    upgrade/change to computer resources/procedures occurs. | Legal status (27 Dec 2026): binding_until_sunset
+    from 2027-05-13. Binding now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13
+    May 2027; SPDI Rules transition/savings need counsel confirmation. Do not sell as standalone future-proof
+    law after that date. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: assurance
+  severity: high
+  owner_role_hint: internal_auditor
+  requires:
+  - audit_report
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: spdi_audit_after_major_change
+      op: eq
+      value: true
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 8
+  remediation: 'Assign owner, implement and evidence: Security audit after significant upgrade or change;
+    review on regulatory/business change.'
+- schema_version: 1.0.0
+  control_id: SPDI-23
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: DPDP transition and SPDI sunset plan
+  description: 'Transition plan tracks DPDP commencement and expected omission of IT Act s.43A (18-month
+    phase, 13 May 2027) so SPDI pack is not sold/relied on as standalone current law after omission; DPDP
+    controls take over. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now,
+    sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: governance
+  severity: critical
+  owner_role_hint: dpo
+  requires:
+  - privacy_notice
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload current evidence demonstrating: DPDP transition and SPDI sunset plan. Include applicability/category,
+      owner, dates and reviewer sign-off.'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: SPDI Rules 2011
+    clause: DPDP Act s.44(2); DPDP Rules 2025 commencement
+  remediation: 'Assign owner, implement and evidence: DPDP transition and SPDI sunset plan; review on
+    regulatory/business change.'
+- schema_version: 1.0.0
+  control_id: SPDI-24
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Privacy policy changes communicated and accessible
+  description: 'Privacy policy is clearly accessible on website, states practices/policies, type/purpose
+    of information, disclosure and security practices, and material changes are communicated/versioned.
+    | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now, sunset expected:
+    IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings need counsel
+    confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: privacy-policy
+  severity: medium
+  owner_role_hint: dpo
+  requires:
+  - privacy_notice
+  max_evidence_age_hours: 720
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: privacy_policy_current
+      op: eq
+      value: true
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 4
+  remediation: 'Assign owner, implement and evidence: Privacy policy changes communicated and accessible;
+    review on regulatory/business change.'
+- schema_version: 1.0.0
+  control_id: SPDI-25
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: SPDI categories distinguished from ordinary personal information
+  description: 'Inventory tags Rule 3 sensitive categories (including passwords, financial, health/medical,
+    biometric and similar prescribed items) separately from non-sensitive personal information. Applicability:
+    body corporates handling SPDI until DPDP sunset/transition; verify commencement before reliance. Thresholds:
+    law-mandated only where a period/limit is stated above; any other numeric target is a Sampati default.
+    Cross-refs: DPDP Act/Rules transition; CERT-In incident duties. | Legal status (27 Dec 2026): binding_until_sunset
+    from 2027-05-13. Binding now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13
+    May 2027; SPDI Rules transition/savings need counsel confirmation. Do not sell as standalone future-proof
+    law after that date. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: classification
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: spdi_fields_tagged
+      op: eq
+      value: true
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 3
+  remediation: Tag SPDI fields in inventory; publicly available information exclusion is pinpointed.
+- schema_version: 1.0.0
+  control_id: SPDI-26
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Consent captured by letter, fax, email or equivalent record
+  description: 'Written consent for SPDI collection/use is captured in a retrievable record stating purpose,
+    before collection. Applicability: body corporates handling SPDI until DPDP sunset/transition; verify
+    commencement before reliance. Thresholds: law-mandated only where a period/limit is stated above;
+    any other numeric target is a Sampati default. Cross-refs: DPDP Act/Rules transition; CERT-In incident
+    duties. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now, sunset expected:
+    IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings need counsel
+    confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: consent
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - consent_record
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: spdi_consent_record_complete
+      op: eq
+      value: true
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 5(1)
+  remediation: Retain consent artefact linked to provider and purpose.
+- schema_version: 1.0.0
+  control_id: SPDI-27
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Collection information given at point of collection
+  description: 'Provider is told the fact of collection, purpose, intended recipients and collecting/retaining
+    agency name and address. Applicability: body corporates handling SPDI until DPDP sunset/transition;
+    verify commencement before reliance. Thresholds: law-mandated only where a period/limit is stated
+    above; any other numeric target is a Sampati default. Cross-refs: DPDP Act/Rules transition; CERT-In
+    incident duties. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now,
+    sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: collection
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - privacy_notice
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: collection_notice_complete
+      op: eq
+      value: true
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 5(3)
+  remediation: Show collection notice in every channel and retain version.
+- schema_version: 1.0.0
+  control_id: SPDI-28
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Review/correction process verifies authenticity
+  description: 'Provider can review and correct inaccurate/deficient SPDI; corrections are authenticated
+    and propagated to recipients where feasible. Applicability: body corporates handling SPDI until DPDP
+    sunset/transition; verify commencement before reliance. Thresholds: law-mandated only where a period/limit
+    is stated above; any other numeric target is a Sampati default. Cross-refs: DPDP Act/Rules transition;
+    CERT-In incident duties. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding
+    now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: rights
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - dsar_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: correction_requests_overdue_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 5(6)
+  remediation: Operate correction workflow with identity verification.
+- schema_version: 1.0.0
+  control_id: SPDI-29
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Withdrawal consequences communicated before collection
+  description: 'Provider is told the option to decline/withdraw and the consequences for service availability
+    before consent is taken. Applicability: body corporates handling SPDI until DPDP sunset/transition;
+    verify commencement before reliance. Thresholds: law-mandated only where a period/limit is stated
+    above; any other numeric target is a Sampati default. Cross-refs: DPDP Act/Rules transition; CERT-In
+    incident duties. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now,
+    sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: consent
+  severity: medium
+  owner_role_hint: admin
+  requires:
+  - privacy_notice
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: withdrawal_consequences_published
+      op: eq
+      value: true
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 5(7)
+  remediation: Publish decline/withdrawal consequences in plain language.
+- schema_version: 1.0.0
+  control_id: SPDI-30
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Grievance Officer contact published on website
+  description: 'Grievance Officer name and contact details are published and grievances are redressed
+    expeditiously within one month. Applicability: body corporates handling SPDI until DPDP sunset/transition;
+    verify commencement before reliance. Thresholds: law-mandated only where a period/limit is stated
+    above; any other numeric target is a Sampati default. Cross-refs: DPDP Act/Rules transition; CERT-In
+    incident duties. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now,
+    sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: grievance
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - grievance_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: grievance_overdue_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 5(9)
+  remediation: Publish officer details; monitor one-month ageing.
+- schema_version: 1.0.0
+  control_id: SPDI-31
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Disclosure to third parties only with prior permission or legal duty
+  description: 'SPDI disclosure requires prior permission unless contractually agreed or legally required;
+    each disclosure basis is recorded. Applicability: body corporates handling SPDI until DPDP sunset/transition;
+    verify commencement before reliance. Thresholds: law-mandated only where a period/limit is stated
+    above; any other numeric target is a Sampati default. Cross-refs: DPDP Act/Rules transition; CERT-In
+    incident duties. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now,
+    sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: disclosure
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - transfer_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Disclosure to third parties only with prior permission or legal duty.
+      Include applicability/non-applicability declaration where conditional, dated owner attestation and
+      source pinpoint (SPDI Rules 2011, Rule 6).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 90
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 6
+  remediation: Record permission/legal basis per disclosure class.
+- schema_version: 1.0.0
+  control_id: SPDI-32
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Government disclosure limited to mandated purpose and verified
+  description: 'Disclosure to government agencies is only where mandated by law for identity verification/prevention/detection/investigation/prosecution
+    purposes, after verifying the request. Applicability: body corporates handling SPDI until DPDP sunset/transition;
+    verify commencement before reliance. Thresholds: law-mandated only where a period/limit is stated
+    above; any other numeric target is a Sampati default. Cross-refs: DPDP Act/Rules transition; CERT-In
+    incident duties. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now,
+    sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: disclosure
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - transfer_register
+  max_evidence_age_hours: 2160
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Government disclosure limited to mandated purpose and verified. Include
+      applicability/non-applicability declaration where conditional, dated owner attestation and source
+      pinpoint (SPDI Rules 2011, Rule 6).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 90
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 6
+  remediation: Verify written mandate, minimise data and log disclosure.
+- schema_version: 1.0.0
+  control_id: SPDI-33
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Reasonable security practices mapped to IS/ISO code of practice
+  description: 'Security programme is mapped to IS/ISO/IEC 27001 or a government-approved code, with gaps
+    risk-accepted by management. Applicability: body corporates handling SPDI until DPDP sunset/transition;
+    verify commencement before reliance. Thresholds: law-mandated only where a period/limit is stated
+    above; any other numeric target is a Sampati default. Cross-refs: DPDP Act/Rules transition; CERT-In
+    incident duties. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding now,
+    sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: security
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - security_config
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: security_code_mapping_current
+      op: eq
+      value: true
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 8
+  remediation: Maintain mapping and remediation plan for gaps.
+- schema_version: 1.0.0
+  control_id: SPDI-34
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Annual audit by government-approved agency where code relied on
+  description: 'Where Rule 8 code compliance is relied on, audit/certification is by a government-approved
+    agency at least annually and after significant upgrade/change. Applicability: body corporates handling
+    SPDI until DPDP sunset/transition; verify commencement before reliance. Thresholds: law-mandated only
+    where a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs: DPDP
+    Act/Rules transition; CERT-In incident duties. | Legal status (27 Dec 2026): binding_until_sunset
+    from 2027-05-13. Binding now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13
+    May 2027; SPDI Rules transition/savings need counsel confirmation. Do not sell as standalone future-proof
+    law after that date. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: assurance
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - audit_report
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: spdi_audit_overdue_count
+      op: eq
+      value: 0
+      description: Sampati default threshold/operationalisation, not a value set by the framework/law;
+        confirm with the assessor/counsel.
+  citations:
+  - source: SPDI Rules 2011
+    clause: Rule 8
+  remediation: Schedule approved-agency audit; track findings to closure.
+- schema_version: 1.0.0
+  control_id: SPDI-35
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Section 72A wrongful-disclosure offence controls
+  description: 'Access to SPDI under lawful contract is limited, monitored and contractually bound to
+    prevent intentional/reckless disclosure without consent. Applicability: body corporates handling SPDI
+    until DPDP sunset/transition; verify commencement before reliance. Thresholds: law-mandated only where
+    a period/limit is stated above; any other numeric target is a Sampati default. Cross-refs: DPDP Act/Rules
+    transition; CERT-In incident duties. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13.
+    Binding now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules
+    transition/savings need counsel confirmation. Do not sell as standalone future-proof law after that
+    date. Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise.
+    Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: security
+  severity: critical
+  owner_role_hint: admin
+  requires:
+  - security_config
+  max_evidence_age_hours: 2160
+  rule:
+    engine: yaml
+    quantifier: all
+    all_of:
+    - field: spdi_access_review_current
+      op: eq
+      value: true
+  citations:
+  - source: IT Act 2000
+    clause: Section 72A
+  remediation: Enforce least privilege, DLP and contract clauses for SPDI handlers.
+- schema_version: 1.0.0
+  control_id: SPDI-36
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Body-corporate negligence and compensation readiness (43A)
+  description: 'Entity can evidence reasonable security practices to defend section 43A negligence/compensation
+    claims, including incident and remediation records. Applicability: body corporates handling SPDI until
+    DPDP sunset/transition; verify commencement before reliance. Thresholds: law-mandated only where a
+    period/limit is stated above; any other numeric target is a Sampati default. Cross-refs: DPDP Act/Rules
+    transition; CERT-In incident duties. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13.
+    Binding now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules
+    transition/savings need counsel confirmation. Do not sell as standalone future-proof law after that
+    date. Severity/owner/evidence-age are Sampati defaults, not framework values, unless stated otherwise.
+    Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: accountability
+  severity: high
+  owner_role_hint: admin
+  requires:
+  - audit_report
+  max_evidence_age_hours: 2160
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Body-corporate negligence and compensation readiness (43A). Include
+      applicability/non-applicability declaration where conditional, dated owner attestation and source
+      pinpoint (IT Act 2000, Section 43A).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 90
+  citations:
+  - source: IT Act 2000
+    clause: Section 43A
+  remediation: Maintain evidence pack linking safeguards to SPDI holdings.
+- schema_version: 1.0.0
+  control_id: SPDI-37
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: 'Sunset pinpoint: s.43A omission on 13 May 2027'
+  description: 'SPDI compliance is maintained until DPDP s.44(2) commencement on 13 May 2027 (18 months
+    from 13 Nov 2025, G.S.R. 843(E)), omitting IT Act s.43A and s.87(2)(ob) and adding DPDP to s.81 proviso;
+    pack is not sold as current law after that date. Applicability: body corporates handling SPDI until
+    12 May 2027; DPDP from 13 May 2027. Thresholds: law-mandated only where a period/limit is stated above;
+    any other numeric target is a Sampati default. Cross-refs: DPDP, CERT-In. | Legal status (27 Dec 2026):
+    binding_until_sunset from 2027-05-13. Binding now, sunset expected: IT Act s.43A is omitted by DPDP
+    Act s.44(2) from 13 May 2027; SPDI Rules transition/savings need counsel confirmation. Do not sell
+    as standalone future-proof law after that date. Severity/owner/evidence-age are Sampati defaults,
+    not framework values, unless stated otherwise. Attested/manual evidence is not verified assurance
+    (see ../ASSURANCE_LABELING.md).'
+  category: governance
+  severity: high
+  owner_role_hint: ciso
+  requires:
+  - privacy_notice
+  max_evidence_age_hours: 4320
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Sunset pinpoint: s.43A omission on 13 May 2027. Include applicability/non-applicability
+      declaration where conditional, dated owner attestation and source pinpoint (DPDP Act 2023 s.44(2);
+      commencement G.S.R. 843(E) 13 Nov 2025, s.44(2) omission; 13 May 2027 tranche).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 180
+  citations:
+  - source: DPDP Act 2023 s.44(2); commencement G.S.R. 843(E) 13 Nov 2025
+    clause: s.44(2) omission; 13 May 2027 tranche
+  remediation: Dual-run SPDI/DPDP mapping; retire SPDI claims after sunset.
+- schema_version: 1.0.0
+  control_id: SPDI-38
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Accrued liability and savings assessment at sunset
+  description: 'Legal assessment addresses pending/accrued s.43A/SPDI claims and records retention after
+    omission (including General Clauses Act savings argument), without assuming claims vanish at sunset.
+    Applicability: body corporates handling SPDI until 12 May 2027; DPDP from 13 May 2027. Thresholds:
+    law-mandated only where a period/limit is stated above; any other numeric target is a Sampati default.
+    Cross-refs: DPDP, CERT-In. | Legal status (27 Dec 2026): binding_until_sunset from 2027-05-13. Binding
+    now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13 May 2027; SPDI Rules transition/savings
+    need counsel confirmation. Do not sell as standalone future-proof law after that date. Severity/owner/evidence-age
+    are Sampati defaults, not framework values, unless stated otherwise. Attested/manual evidence is not
+    verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: accountability
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - audit_report
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Accrued liability and savings assessment at sunset. Include applicability/non-applicability
+      declaration where conditional, dated owner attestation and source pinpoint (DPDP Act s.44(2); General
+      Clauses Act 1897 s.6 (legal review), Sunset/savings assessment).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: DPDP Act s.44(2); General Clauses Act 1897 s.6 (legal review)
+    clause: Sunset/savings assessment
+  remediation: Obtain counsel opinion; retain incident/consent records.
+- schema_version: 1.0.0
+  control_id: SPDI-39
+  framework: IT-SPDI
+  framework_version: 2011 (sunset check)
+  title: Public-domain information exclusion narrowly applied
+  description: 'Information freely available/accessible in public domain or furnished under RTI Act is
+    excluded from SPDI only as Rule 3 proviso permits; scraped or leaked sensitive data is not treated
+    as public-domain. Applicability: body corporates handling SPDI until 12 May 2027; DPDP from 13 May
+    2027. Thresholds: law-mandated only where a period/limit is stated above; any other numeric target
+    is a Sampati default. Cross-refs: DPDP, CERT-In. | Legal status (27 Dec 2026): binding_until_sunset
+    from 2027-05-13. Binding now, sunset expected: IT Act s.43A is omitted by DPDP Act s.44(2) from 13
+    May 2027; SPDI Rules transition/savings need counsel confirmation. Do not sell as standalone future-proof
+    law after that date. Severity/owner/evidence-age are Sampati defaults, not framework values, unless
+    stated otherwise. Attested/manual evidence is not verified assurance (see ../ASSURANCE_LABELING.md).'
+  category: classification
+  severity: medium
+  owner_role_hint: ciso
+  requires:
+  - data_inventory
+  max_evidence_age_hours: 8760
+  rule:
+    engine: manual
+  manual_evidence:
+    guidance: 'Upload evidence for: Public-domain information exclusion narrowly applied. Include applicability/non-applicability
+      declaration where conditional, dated owner attestation and source pinpoint (SPDI Rules 2011 Rule
+      3 proviso, Rule 3 sensitive personal data definition/proviso).'
+    accepted_types:
+    - pdf
+    - docx
+    - xlsx
+    - png
+    review_interval_days: 365
+  citations:
+  - source: SPDI Rules 2011 Rule 3 proviso
+    clause: Rule 3 sensitive personal data definition/proviso
+  remediation: Document public-domain basis per dataset.

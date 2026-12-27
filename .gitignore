@@ -8,7 +8,7 @@
 # Local database, uploads, and runtime plugins
 .sampati/
 data/
-plugins/
+/plugins/
 *.db
 *.db-wal
 *.db-shm

@@ -1,0 +1,31 @@
+schema_version: 1.0.0
+id: eu.gdpr
+name: GDPR Compliance Pack
+version: 0.4.0
+plugin_type: compliance
+runtime: yaml
+entrypoint: controls
+description: 'paraphrased pack, 118 obligation controls audited article-by-article incl. annexes/schedules
+  where applicable; actor applicability labelled in each description. for legal/assessor review,
+  not legal advice, not certification. [Review-lessons update (27 Dec 2026)] Framework version: Pack base
+  2016/679; re-verify current edition before sale (checked 27 Dec 2026). Counts/legal status: see ../README.md;
+  proposed/future never binding. Draft; attested != verified.'
+author: VayuX Systems
+license: MIT
+framework: GDPR
+framework_version: 2016/679
+sdk_version: '>=0.1.0,<0.2.0'
+requires_evidence_types:
+- breach_register
+- compliance_register
+- consent_record
+- data_inventory
+- dpia_register
+- dsar_register
+- privacy_notice
+- retention_schedule
+- security_config
+- transfer_register
+- vendor_register
+permissions: []
+config_schema: []

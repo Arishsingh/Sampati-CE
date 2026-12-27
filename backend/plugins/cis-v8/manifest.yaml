@@ -1,0 +1,33 @@
+schema_version: 1.0.0
+id: cis-v8
+name: CIS Controls v8.1 Control Pack (IG1+IG2+IG3)
+version: 0.4.0
+plugin_type: compliance
+runtime: yaml
+entrypoint: controls
+description: '153 controls: all CIS Controls v8.1 safeguards (IG1 56 + IG2 74 + IG3 23), sequence/IG-verified,
+  paraphrased. for expert review. [Review-lessons update (27 Dec 2026)] Framework version: Pack
+  base 8.1; re-verify current edition before sale (checked 27 Dec 2026). Counts/legal status: see ../README.md;
+  proposed/future never binding. Draft; attested != verified.'
+author: VayuX Systems
+license: MIT
+framework: CIS Controls
+framework_version: '8.1'
+sdk_version: '>=0.1.0,<0.2.0'
+requires_evidence_types:
+- access_control_config
+- asset_inventory
+- backup_config
+- data_inventory
+- encryption_config
+- endpoint_config
+- identity_config
+- incident_register
+- logging_config
+- network_config
+- security_config
+- training_record
+- vendor_register
+- vulnerability_scan
+permissions: []
+config_schema: []

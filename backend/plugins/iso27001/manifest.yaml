@@ -1,0 +1,44 @@
+schema_version: 1.0.0
+id: iso27001
+name: ISO/IEC 27001:2022 ISMS Control Pack (Clauses 4-10 + Annex A)
+version: 0.5.0
+plugin_type: compliance
+runtime: yaml
+entrypoint: controls
+description: '129 controls: 93 Annex A + 26 prior Clauses 4-10 + 10 added sub-requirement splits (7.5.1-7.5.3,
+  9.2.1-9.2.2, 9.3.1-9.3.3) and Amendment 1:2024 climate controls (4.1/4.2). Paraphrased titles/themes
+  only; licensed standard required. for expert review. Batch B gap-close: +8 paraphrased sub-requirement/theme
+  controls (129->137 total; theme controls are not framework denominator requirements where labelled).
+  [Review-lessons update (27 Dec 2026)] Framework version: ISO/IEC 27001:2022 + Amendment 1:2024; 93 Annex
+  A + 26 clause + 18 splits = 137 raw. Counts/legal status: see ../README.md; proposed/future never
+  binding. Draft; attested != verified.'
+author: VayuX Systems
+license: MIT
+framework: ISO/IEC 27001
+framework_version: 2022 + Amd 1:2024
+sdk_version: '>=0.1.0,<0.2.0'
+requires_evidence_types:
+- access_control_config
+- asset_inventory
+- audit_record
+- backup_config
+- change_record
+- compliance_register
+- data_inventory
+- encryption_config
+- endpoint_config
+- hr_record
+- identity_config
+- incident_register
+- logging_config
+- network_config
+- physical_security_record
+- risk_register
+- security_config
+- security_policy
+- threat_intelligence
+- training_record
+- vendor_register
+- vulnerability_scan
+permissions: []
+config_schema: []

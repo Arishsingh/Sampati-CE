@@ -37,6 +37,7 @@ RUN groupadd -r -g 1001 sampati \
 
 COPY --from=builder /build/target/release/sampati-ce /usr/local/bin/sampati-ce
 COPY --chown=sampati:sampati evals ./evals
+COPY --chown=sampati:sampati plugins ./plugins
 
 USER sampati
 EXPOSE 8000
