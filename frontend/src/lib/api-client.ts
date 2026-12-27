@@ -15,6 +15,7 @@ import type {
   MappingSuggestionResponse,
   MarketplaceFetchResponse,
   Overview,
+  PackApplicability,
   PluginInstance,
   PluginManifest,
   PostureHistory,
@@ -113,6 +114,7 @@ export const api = {
     request<PostureHistory>(
       `/v1/posture/history?from=${encodeURIComponent(range.from)}&to=${encodeURIComponent(range.to)}`
     ),
+  applicabilityPacks: () => request<{ packs: PackApplicability[] }>("/v1/applicability/packs"),
   listControls: (framework?: string) =>
     request<Control[]>(`/v1/controls${framework ? `?framework=${encodeURIComponent(framework)}` : ""}`),
   pluginCatalog: () =>

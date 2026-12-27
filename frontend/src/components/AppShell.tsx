@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BookOpenCheck,
+  Compass,
   Database,
   Download,
   FileCheck2,
@@ -26,6 +27,7 @@ const NAV_ITEMS = [
   { href: "/", labelKey: "nav.overview", icon: LayoutDashboard },
   { href: "/findings", labelKey: "nav.findings", icon: ShieldAlert },
   { href: "/controls", labelKey: "nav.controls", icon: BookOpenCheck },
+  { href: "/applicability", labelKey: "nav.applicability", icon: Compass },
   { href: "/plugins", labelKey: "nav.plugins", icon: PlugZap },
   { href: "/evidence", labelKey: "nav.evidence", icon: FileCheck2 },
   { href: "/exports", labelKey: "nav.exports", icon: Download },

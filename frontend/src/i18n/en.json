@@ -9,6 +9,7 @@
     "overview": "Overview",
     "findings": "Findings",
     "controls": "Controls",
+    "applicability": "Which packs apply?",
     "plugins": "Plugins",
     "evidence": "Evidence",
     "exports": "Exports",
@@ -107,6 +108,69 @@
       "invalid": "Pick both a start and an end date.",
       "order": "The start date must not be after the end date.",
       "tooLong": "Pick a range of at most 366 days."
+    }
+  },
+  "applicability": {
+    "title": "Which packs apply to me?",
+    "subtitle": "Three questions, then every installed compliance pack is sorted by how its declared scope lines up with your answers, with the reasons shown.",
+    "reset": "Clear answers",
+    "disclaimerTitle": "A starting point, not legal advice",
+    "disclaimerBody": "This compares your answers with the scope each pack declares for itself. Pack scope data is a draft that still needs legal review, and three questions cannot capture exemptions, thresholds or sector rules. Confirm what actually binds you against the official text and with a qualified legal or compliance adviser. Your answers stay in this browser and are not sent to the server.",
+    "loadFailed": "Failed to load pack scope data",
+    "noPacks": "No compliance packs are installed, so there is nothing to compare yet.",
+    "installPack": "Install a compliance pack",
+    "q1": {
+      "legend": "1. Where do you operate, or have customers or users?",
+      "hint": "Pick every place that fits. The list comes from the installed packs.",
+      "none": "None of these"
+    },
+    "q2": {
+      "legend": "2. Do you handle personal data about individuals?",
+      "hint": "Customers, users, employees, leads or anyone else identifiable."
+    },
+    "q3": {
+      "legend": "3. Do you want to adopt a voluntary security framework?",
+      "hint": "For example because a customer or tender asks for it, you want certification, or you want an internal baseline."
+    },
+    "answer": {
+      "yes": "Yes",
+      "no": "No",
+      "unsure": "Not sure"
+    },
+    "resultsHeading": "Installed packs",
+    "answerAll": "Answer all three questions to see how the installed packs line up.",
+    "verdict": {
+      "recommended": "Matches your answers",
+      "check": "Worth checking",
+      "optional": "Optional",
+      "unlikely": "Unlikely from your answers",
+      "unknown": "No scope data"
+    },
+    "whyHeading": "Why",
+    "packSaysHeading": "What the pack says about its scope",
+    "control": "control",
+    "controls": "controls",
+    "reviewStatus": "Scope data status:",
+    "reviewStatusUnknown": "not stated",
+    "viewControls": "Browse controls",
+    "footnote": "\"Matches your answers\" means the pack's declared region and data scope fit what you told us. \"Worth checking\" means it depends on something these questions do not cover, such as the kind of entity you are. \"Unlikely\" is based only on your answers and is not a finding that a law does not apply.",
+    "reason": {
+      "noScope": "This pack does not ship scope data, so it cannot be compared with your answers.",
+      "basisMandatory": "The pack describes itself as mandatory where it applies. Basis:",
+      "basisVoluntary": "The pack describes itself as a voluntary standard: it binds you only if you adopt it or a contract or regulator requires it.",
+      "geoGlobal": "It is not tied to a particular region.",
+      "geoMatch": "Its region matches where you said you operate:",
+      "geoNoMatch": "You did not pick any of the regions it covers:",
+      "personalYes": "You handle personal data, which is what it covers:",
+      "personalNo": "You said you do not handle personal data, which is what it covers:",
+      "personalUnsure": "It covers personal data and you were not sure whether you handle any:",
+      "entityDependent": "Whether it binds you depends on the kind of entity you are. The pack lists:",
+      "wantsYes": "You said you want to adopt a voluntary framework.",
+      "wantsNo": "You said you are not looking to adopt a voluntary framework.",
+      "wantsUnsure": "You were not sure about adopting a voluntary framework.",
+      "triggers": "Triggers:",
+      "exclusions": "Exclusions to verify:",
+      "sizeThreshold": "Size or classification threshold:"
     }
   },
   "findings": {
