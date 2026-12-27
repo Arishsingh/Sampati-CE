@@ -1,6 +1,30 @@
 # Sampati Community Edition (`sampati-ce`)
 
-India-first, local-first open-core compliance automation platform (**GNU AGPL-3.0**) built with **Rust + JavaScript/TypeScript** by [VayuX Systems LLP](https://vayuxsystems.com).
+[![CI](https://github.com/VayuX-Systems/Sampati-CE/actions/workflows/ci.yml/badge.svg)](https://github.com/VayuX-Systems/Sampati-CE/actions/workflows/ci.yml)
+[![Docker](https://github.com/VayuX-Systems/Sampati-CE/actions/workflows/docker.yml/badge.svg)](https://github.com/VayuX-Systems/Sampati-CE/actions/workflows/docker.yml)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-core%20engine-orange.svg)](backend/)
+[![GitHub stars](https://img.shields.io/github/stars/VayuX-Systems/Sampati-CE?style=social)](https://github.com/VayuX-Systems/Sampati-CE/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/VayuX-Systems/Sampati-CE)](https://github.com/VayuX-Systems/Sampati-CE/issues)
+
+**Sampati** is an open-source compliance tool by **VayuX Systems** — an India-first, local-first, open-core compliance automation platform (**GNU AGPL-3.0**) built with **Rust + JavaScript/TypeScript** by [VayuX Systems LLP](https://vayuxsystems.com).
+
+## Pre-installed CE Compliance Packs
+
+Eight Community Edition compliance packs ship pre-installed and are discovered on startup:
+
+| Pack | Framework |
+|---|---|
+| DPDP | India's Digital Personal Data Protection Act |
+| CERT-In | CERT-In Directions |
+| ISO 27001 | ISO/IEC 27001 |
+| NIST CSF | NIST Cybersecurity Framework |
+| CIS | CIS Controls |
+| GDPR | EU General Data Protection Regulation |
+| Essential Eight | ASD Essential Eight |
+| IT SPDI | India's IT (SPDI) Rules |
+
+Controls are mapped to official sources and are being strengthened through independent expert review. Sampati helps you organise controls, evidence and evaluations — it is not legal advice, an audit, or a certification, and it does not by itself make an organisation compliant. Always confirm obligations against the official source text and qualified legal/compliance advice.
 
 > **Modularity principle:** *Plugins do the work. The core engine and dashboard never hard-code a platform (AWS, GitHub, Zoho…) or a law (DPDP, ISO 27001, SOC 2…).*
 
@@ -136,3 +160,19 @@ Or run `make check-all` from the repository root.
 - **[OpenAPI 3.1 Spec (`docs/openapi.json`)](docs/openapi.json)** — Generated REST API contract
 - **[Threat Model (`docs/threat-model.md`)](docs/threat-model.md)** — Security mitigations & local-first invariants
 - **[Contributing (`CONTRIBUTING.md`)](CONTRIBUTING.md) & [CLA (`CONTRIBUTOR_LICENSE_AGREEMENT.md`)](CONTRIBUTOR_LICENSE_AGREEMENT.md)** — DCO + one-way CLA (zero licensing rights granted to contributors)
+
+---
+
+## Community & Support
+
+- **Questions and help:** see [`SUPPORT.md`](SUPPORT.md) before opening an issue.
+- **Bugs and features:** use the [issue templates](https://github.com/VayuX-Systems/Sampati-CE/issues/new/choose). For a wrong or missing control mapping, use the *Compliance Pack / Control Mapping* template and cite the official source.
+- **Contributing:** read [`CONTRIBUTING.md`](CONTRIBUTING.md) — target the `Development` branch, sign off every commit (DCO), and agree to the CLA.
+- **Code of Conduct:** [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) applies to all project spaces.
+- **Security:** never report vulnerabilities in public issues — follow [`SECURITY.md`](SECURITY.md).
+
+If Sampati is useful to you, starring the repository helps other teams discover it.
+
+## License
+
+Sampati Community Edition is licensed under the **GNU Affero General Public License v3.0** — see [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) and [`LICENSES.md`](LICENSES.md) for the full terms and third-party notices. Companion repositories may carry different licenses (see the table above).

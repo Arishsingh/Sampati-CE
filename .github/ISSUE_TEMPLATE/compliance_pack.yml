@@ -1,0 +1,53 @@
+name: Compliance Pack / Control Mapping
+description: Report a wrong, missing or unclear control mapping in a CE compliance pack
+title: "[PACK] "
+labels: ["compliance-pack"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Sampati's compliance packs. Mappings must be traceable to an **official source** — please cite it precisely so maintainers (and expert reviewers) can verify the correction.
+  - type: dropdown
+    id: pack
+    attributes:
+      label: Compliance pack
+      options:
+        - DPDP
+        - CERT-In
+        - ISO 27001
+        - NIST CSF
+        - CIS Controls
+        - GDPR
+        - Essential Eight
+        - IT SPDI
+        - Other / new pack proposal
+    validations:
+      required: true
+  - type: input
+    id: control
+    attributes:
+      label: Control ID / clause
+      description: The control or clause in Sampati and in the official source, if known.
+      placeholder: "e.g. DPDP s.8(5) / pack control dpdp-..."
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, missing or unclear?
+      description: Describe the current mapping and what you believe it should be.
+    validations:
+      required: true
+  - type: textarea
+    id: official_source
+    attributes:
+      label: Official source citation
+      description: Link and pinpoint reference (section/clause/page) in the official law, regulation, direction or standard. Do not paste large copyrighted/licensed text — cite and summarise.
+      placeholder: "Official URL + section/clause reference"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Version/commit you are running, screenshots, or related issues.
