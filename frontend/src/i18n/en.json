@@ -75,6 +75,40 @@
     "recentActivity": "Recent audit events",
     "noFrameworks": "No compliance plugins installed yet. Install a compliance plugin package to see controls."
   },
+  "trend": {
+    "title": "Posture trend",
+    "subtitle": "Share of controls passing, one point per day controls were evaluated (UTC).",
+    "rangeLabel": "Date range",
+    "range": {
+      "7d": "7 days",
+      "30d": "30 days",
+      "90d": "90 days",
+      "custom": "Custom"
+    },
+    "from": "From",
+    "to": "To",
+    "frameworkLabel": "Framework shown in the trend",
+    "allFrameworks": "All frameworks",
+    "pointsSince": "points since",
+    "onDate": "on",
+    "dayRecorded": "day recorded",
+    "daysRecorded": "days recorded",
+    "of": "of",
+    "controlsPassing": "controls passing",
+    "empty": "No posture history in this range yet. A point is recorded each time controls are evaluated.",
+    "singlePoint": "Only one day recorded in this range so far. The line appears once there is a second day.",
+    "tableToggle": "View as table",
+    "colDate": "Date",
+    "colScore": "Posture",
+    "colPassing": "Passing",
+    "colControls": "Controls",
+    "loadFailed": "Failed to load posture history",
+    "rangeError": {
+      "invalid": "Pick both a start and an end date.",
+      "order": "The start date must not be after the end date.",
+      "tooLong": "Pick a range of at most 366 days."
+    }
+  },
   "findings": {
     "title": "Findings",
     "subtitle": "Filter, triage, assign owners, and verify remediation against immutable evidence.",

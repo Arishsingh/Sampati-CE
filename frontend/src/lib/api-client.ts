@@ -17,6 +17,7 @@ import type {
   Overview,
   PluginInstance,
   PluginManifest,
+  PostureHistory,
   Role,
   User,
 } from "./openapi.types";
@@ -108,6 +109,10 @@ export const api = {
     body: { role?: Role; is_active?: boolean; full_name?: string; new_password?: string }
   ) => request<User>(`/v1/users/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
   overview: () => request<Overview>("/v1/overview"),
+  postureHistory: (range: { from: string; to: string }) =>
+    request<PostureHistory>(
+      `/v1/posture/history?from=${encodeURIComponent(range.from)}&to=${encodeURIComponent(range.to)}`
+    ),
   listControls: (framework?: string) =>
     request<Control[]>(`/v1/controls${framework ? `?framework=${encodeURIComponent(framework)}` : ""}`),
   pluginCatalog: () =>

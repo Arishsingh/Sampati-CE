@@ -1730,6 +1730,55 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/posture/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Daily posture per framework for the active tenant scope */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description First day, inclusive (YYYY-MM-DD). Defaults to 30 days ending at 'to'. */
+                    from?: string;
+                    /** @description Last day, inclusive (YYYY-MM-DD, UTC). Defaults to today. */
+                    to?: string;
+                    framework?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Posture history */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PostureHistory"];
+                    };
+                };
+                /** @description Invalid date or range */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/users": {
         parameters: {
             query?: never;
@@ -1998,6 +2047,13 @@ export interface components {
             retrieved_clauses: Record<string, never>[];
             suggestions: Record<string, never>[];
         };
+        OverallPosturePoint: {
+            control_count: number;
+            /** Format: date */
+            date: string;
+            pass_count: number;
+            posture_score: number;
+        };
         Overview: {
             edition: string;
             entity_name: string;
@@ -2034,6 +2090,27 @@ export interface components {
             schedule_cron?: string | null;
             status: string;
             updated_at: string;
+        };
+        PostureHistory: {
+            frameworks: string[];
+            /** Format: date */
+            from: string;
+            overall: components["schemas"]["OverallPosturePoint"][];
+            points: components["schemas"]["PostureHistoryPoint"][];
+            /** Format: date */
+            to: string;
+        };
+        PostureHistoryPoint: {
+            control_count: number;
+            /** Format: date */
+            date: string;
+            fail_count: number;
+            framework: string;
+            framework_version: string;
+            partial_count: number;
+            pass_count: number;
+            posture_score: number;
+            unknown_count: number;
         };
         User: {
             created_at: string;
