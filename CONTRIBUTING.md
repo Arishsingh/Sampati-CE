@@ -2,6 +2,9 @@
 
 Thank you for helping build **Sampati**, the India-first open-core compliance automation platform by VayuX Systems LLP!
 
+
+> **Branch rule (important):** All pull requests must target the **`Development`** branch. `main` is maintainer-only and reserved for verified releases — PRs opened against `main` will be asked to retarget to `Development`. Maintainers merge `Development` into `main` for releases.
+
 ---
 
 ## 1. Contributor License Agreement (CLA) & DCO Sign-Off
