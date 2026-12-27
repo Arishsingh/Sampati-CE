@@ -154,6 +154,7 @@ export default function ExportsPage() {
                   <button
                     type="button"
                     onClick={() => handleDownload(exp)}
+                    aria-label={`Download ${exp.format.toUpperCase()} export ${exp.id.slice(0, 8)}`}
                     className="inline-flex items-center gap-1 rounded-lg border border-navy-200 bg-navy-50 px-3 py-1.5 text-xs font-semibold text-navy-700"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
@@ -166,14 +167,15 @@ export default function ExportsPage() {
 
           <div className="mt-6 hidden overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card md:block">
             <table className="w-full text-left text-sm">
+              <caption className="sr-only">Generated compliance exports</caption>
               <thead className="border-b border-slate-200 bg-slate-50/90 text-[11px] font-bold uppercase tracking-wider text-navy-700">
                 <tr>
-                  <th className="px-4 py-3.5">Format</th>
-                  <th className="px-4 py-3.5">Rows</th>
-                  <th className="px-4 py-3.5">SHA-256 Checksum</th>
-                  <th className="px-4 py-3.5">Created by</th>
-                  <th className="px-4 py-3.5">Created at</th>
-                  <th className="px-4 py-3.5 text-right">Action</th>
+                  <th scope="col" className="px-4 py-3.5">Format</th>
+                  <th scope="col" className="px-4 py-3.5">Rows</th>
+                  <th scope="col" className="px-4 py-3.5">SHA-256 Checksum</th>
+                  <th scope="col" className="px-4 py-3.5">Created by</th>
+                  <th scope="col" className="px-4 py-3.5">Created at</th>
+                  <th scope="col" className="px-4 py-3.5 text-right">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -198,6 +200,7 @@ export default function ExportsPage() {
                       <button
                         type="button"
                         onClick={() => handleDownload(exp)}
+                        aria-label={`Download ${exp.format.toUpperCase()} export ${exp.id.slice(0, 8)}`}
                         className="inline-flex items-center gap-1.5 rounded-xl border border-navy-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-700 transition hover:bg-navy-50"
                       >
                         <Download className="h-3.5 w-3.5" aria-hidden="true" />

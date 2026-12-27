@@ -124,24 +124,44 @@ export function SchemaConfigForm({
 
       {manifest.config_schema
         .filter((f) => !(mode === "edit" && f.secret))
-        .map((field) => (
+        .map((field) => {
+          const descId = field.description ? `cfg-${field.name}-desc` : undefined;
+          return (
         <div key={field.name}>
-          <label
-            htmlFor={`cfg-${field.name}`}
-            className="flex items-center gap-1.5 text-xs font-bold text-navy-800"
-          >
-            {field.secret && <Lock className="h-3.5 w-3.5 text-saffron-600" aria-hidden="true" />}
-            <span>{field.label}</span>
-            {field.required && <span className="text-rose-600">*</span>}
-          </label>
+          {field.type === "boolean" ? (
+            <div className="flex items-center gap-1.5 text-xs font-bold text-navy-800">
+              <span>{field.label}</span>
+              {field.required && (
+                <span className="text-rose-600" aria-hidden="true">
+                  *
+                </span>
+              )}
+            </div>
+          ) : (
+            <label
+              htmlFor={`cfg-${field.name}`}
+              className="flex items-center gap-1.5 text-xs font-bold text-navy-800"
+            >
+              {field.secret && <Lock className="h-3.5 w-3.5 text-saffron-600" aria-hidden="true" />}
+              <span>{field.label}</span>
+              {field.required && (
+                <span className="text-rose-600" aria-hidden="true">
+                  *
+                </span>
+              )}
+            </label>
+          )}
           {field.description && (
-            <p className="mt-0.5 text-xs text-slate-500">{field.description}</p>
+            <p id={descId} className="mt-0.5 text-xs text-slate-600">
+              {field.description}
+            </p>
           )}
 
           {field.type === "select" ? (
             <select
               id={`cfg-${field.name}`}
               required={field.required}
+              aria-describedby={descId}
               value={String(values[field.name] ?? "")}
               onChange={(e) => handleFieldChange(field, e.target.value)}
               className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-navy-900"
@@ -154,10 +174,14 @@ export function SchemaConfigForm({
               ))}
             </select>
           ) : field.type === "boolean" ? (
-            <label className="mt-1 inline-flex items-center gap-2 text-sm text-navy-800">
+            <label
+              htmlFor={`cfg-${field.name}`}
+              className="mt-1 inline-flex items-center gap-2 text-sm text-navy-800"
+            >
               <input
                 id={`cfg-${field.name}`}
                 type="checkbox"
+                aria-describedby={descId}
                 checked={Boolean(values[field.name])}
                 onChange={(e) => handleFieldChange(field, e.target.checked)}
                 className="h-4 w-4 rounded border-slate-300 text-navy-600"
@@ -168,6 +192,7 @@ export function SchemaConfigForm({
             <textarea
               id={`cfg-${field.name}`}
               required={field.required}
+              aria-describedby={descId}
               rows={3}
               placeholder={field.placeholder ?? ""}
               value={String(values[field.name] ?? "")}
@@ -187,6 +212,7 @@ export function SchemaConfigForm({
                       : "text"
               }
               required={field.required}
+              aria-describedby={descId}
               min={field.min_value ?? undefined}
               max={field.max_value ?? undefined}
               placeholder={field.placeholder ?? (field.secret ? "Stored encrypted at rest (AES-256-GCM)" : "")}
@@ -196,7 +222,8 @@ export function SchemaConfigForm({
             />
           )}
         </div>
-      ))}
+          );
+        })}
 
       <div>
         <label htmlFor="schedule_cron" className="block text-xs font-bold uppercase tracking-wide text-navy-800">
@@ -231,7 +258,11 @@ export function SchemaConfigForm({
       )}
 
       {error && (
-        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs text-rose-800">
+        <div
+          id="schema-config-form-error"
+          role="alert"
+          className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs text-rose-800"
+        >
           {error}
         </div>
       )}
