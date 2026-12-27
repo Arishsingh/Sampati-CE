@@ -26,6 +26,19 @@ Eight Community Edition compliance packs ship pre-installed and are discovered o
 
 Controls are mapped to official sources and are being strengthened through independent expert review. Sampati helps you organise controls, evidence and evaluations — it is not legal advice, an audit, or a certification, and it does not by itself make an organisation compliant. Always confirm obligations against the official source text and qualified legal/compliance advice.
 
+## Screenshots
+
+Taken from a fresh install with dummy data (no platform plugins connected yet, so every control is still `unknown`).
+
+![Compliance Overview dashboard](docs/images/dashboard-overview.png)
+*Compliance Overview: overall posture, control counts by status, per-framework progress and the findings severity breakdown.*
+
+![Plugins page listing the installed compliance packs](docs/images/compliance-plugins.png)
+*Plugins: the eight bundled compliance packs in the installed catalog, plus where platform connections are installed and configured.*
+
+![Findings table](docs/images/findings.png)
+*Findings: every evaluated control with its status, severity, owner and last-seen time, filterable by status, severity and framework.*
+
 > **Modularity principle:** *Plugins do the work. The core engine and dashboard never hard-code a platform (AWS, GitHub, Zoho…) or a law (DPDP, ISO 27001, SOC 2…).*
 
 ---
