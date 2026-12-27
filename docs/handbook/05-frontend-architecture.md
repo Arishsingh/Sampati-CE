@@ -8,10 +8,12 @@ The dashboard is built with **Next.js 15 App Router**, **React 19**, **TypeScrip
 - **OpenAPI Type Sync:** Run `make gen-api` from repo root to export `docs/openapi.json` from Rust (`sampati-ce export-openapi`) and regenerate `src/lib/openapi.generated.d.ts` via `openapi-typescript`.
 - **Schema-Driven Forms ([`SchemaConfigForm.tsx`](../../frontend/src/components/SchemaConfigForm.tsx)):** Renders plugin connection forms dynamically from `PluginManifest.config_schema` — zero per-plugin React code needed.
 - **i18n Strings ([`src/i18n/en.json`](../../frontend/src/i18n/en.json)):** Externalized labels and messages across all 7 routes (`/`, `/login`, `/findings`, `/controls`, `/plugins`, `/evidence`, `/exports`, `/settings`).
+- **Control Search & Cross-Framework View ([`src/lib/control-mapping.ts`](../../frontend/src/lib/control-mapping.ts)):** The `/controls` page searches control ID, title, description, category, framework, evidence requirement and citations (ID/title matches first), and can group controls **by evidence requirement** so one evidence type is shown once with every framework that relies on it. The grouping is derived only from each control's `requires` list in the pack, so it works for any installed pack and is not a legal crosswalk between clauses. Summary counts are de-duplicated: a control listed under two requirements is still counted once. Unit tests: `npm run test:unit` (Node's built-in test runner, no extra dependency; needs Node 22.6+).
 - **Quality Gates:**
   ```bash
   cd frontend
   npm run lint        # ESLint --max-warnings 0
+  npm run test:unit   # node --test unit tests for src/lib helpers
   npm run typecheck   # tsc --noEmit
   npm run build       # Production Next.js build
   ```
