@@ -103,11 +103,8 @@ jobs:
           SAMPATI_JWT_SECRET: ci-placeholder-jwt-secret-minimum-32-chars
         run: docker compose config -q
 
-      - name: Secret Scan (Trivy)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: fs
-          scan-ref: .
-          scanners: secret
-          exit-code: "1"
-          format: table
+      - name: Secret Scan (Gitleaks)
+          uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
