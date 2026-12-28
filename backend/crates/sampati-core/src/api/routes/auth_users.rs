@@ -226,7 +226,9 @@ pub async fn auth_status(
         "edition": state.extensions.edition(),
         "capabilities": state.extensions.capabilities(),
         "workspace": if state.settings.demo_workspace { "demo" } else { "primary" },
-        "demo_available": state.settings.demo_mode_enabled && !state.settings.demo_workspace,
+        "demo_available": state.settings.demo_mode_enabled
+            && !state.settings.demo_workspace
+            && crate::core::demo::demo_dir_problem(&state.settings).is_none(),
     })))
 }
 

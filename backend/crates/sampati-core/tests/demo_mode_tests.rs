@@ -1,14 +1,20 @@
 use std::path::Path;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use axum::Router;
 use axum::body::{Body, to_bytes};
 use axum::http::{Request, StatusCode, header};
 use sampati_core::api::{AppState, build_router};
 use sampati_core::config::Settings;
+use sampati_core::contracts::ControlDefinition;
 use sampati_core::core::demo::{
-    DEMO_ORG_NAME, DEMO_RESOURCE_ID, EvidenceFreshness, find_existing, plan_seed,
+    DEMO_MAX_UPLOAD_BYTES, DEMO_ORG_NAME, DEMO_RESOURCE_ID, DEMO_UPLOAD_QUOTA_BYTES, DemoPaths,
+    EvidenceFreshness, demo_dir_problem, demo_settings, find_existing, plan_seed,
 };
+use sampati_core::core::extensions::AppExtensionHooks;
 use sampati_core::core::plugin_loader::discover_plugins;
+use sampati_core::db::FindingRow;
 use serde_json::{Value, json};
 use tower::ServiceExt;
 
@@ -586,4 +592,255 @@ async fn demo_mode_can_be_switched_off_and_needs_a_pack() {
     let (code, body, _) = send(&empty.app, "POST", "/v1/demo/start", None, false, None).await;
     assert_eq!(code, StatusCode::CONFLICT, "{body}");
     assert_eq!(demo_dirs(&empty.settings), 0);
+}
+
+async fn upload(app: &Router, token: &str, control_id: &str, size: usize) -> (StatusCode, Value) {
+    let boundary = "demo-test-boundary";
+    let mut body = Vec::new();
+    for (name, value) in [
+        ("control_id", control_id),
+        ("title", "Uploaded in the demo"),
+    ] {
+        body.extend_from_slice(
+            format!(
+                "--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n"
+            )
+            .as_bytes(),
+        );
+    }
+    body.extend_from_slice(
+        format!(
+            "--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"policy.txt\"\r\nContent-Type: text/plain\r\n\r\n"
+        )
+        .as_bytes(),
+    );
+    body.extend(std::iter::repeat_n(b'a', size));
+    body.extend_from_slice(format!("\r\n--{boundary}--\r\n").as_bytes());
+    let req = Request::builder()
+        .method("POST")
+        .uri("/v1/evidence/manual/upload")
+        .header(header::AUTHORIZATION, format!("Bearer {token}"))
+        .header("X-Sampati-Workspace", "demo")
+        .header(
+            header::CONTENT_TYPE,
+            format!("multipart/form-data; boundary={boundary}"),
+        )
+        .body(Body::from(body))
+        .unwrap();
+    let resp = app.clone().oneshot(req).await.unwrap();
+    let status = resp.status();
+    let bytes = to_bytes(resp.into_body(), 1024 * 1024).await.unwrap();
+    let value = serde_json::from_slice(&bytes)
+        .unwrap_or_else(|_| Value::String(String::from_utf8_lossy(&bytes).into_owned()));
+    (status, value)
+}
+
+#[test]
+fn demo_dir_that_overlaps_the_primary_workspace_is_refused() {
+    let temp = tempfile::tempdir().unwrap();
+    let base = Settings::for_test(temp.path());
+    std::fs::create_dir_all(&base.storage_dir).unwrap();
+    std::fs::create_dir_all(&base.plugins_dir).unwrap();
+    assert_eq!(
+        demo_dir_problem(&base),
+        None,
+        "the default is a directory of its own"
+    );
+
+    let with = |dir: std::path::PathBuf| {
+        let mut settings = base.clone();
+        settings.demo_dir = dir;
+        demo_dir_problem(&settings)
+    };
+    // Holds the primary database, blobs and plugins.
+    assert!(with(temp.path().to_path_buf()).is_some());
+    // The same place under another spelling.
+    assert!(with(base.storage_dir.join("..")).is_some());
+    assert!(with(base.storage_dir.clone()).is_some());
+    assert!(with(base.plugins_dir.clone()).is_some());
+    // Inside the evidence or plugin directory.
+    assert!(with(base.storage_dir.join("demo")).is_some());
+    assert!(with(base.plugins_dir.join("demo")).is_some());
+    assert!(with(std::path::PathBuf::from("/")).is_some());
+    // A sibling is fine, whether or not it exists yet.
+    assert_eq!(with(temp.path().join("somewhere-else").join("demo")), None);
+}
+
+#[tokio::test]
+async fn an_unsafe_demo_dir_switches_the_demo_off_and_nothing_is_deleted() {
+    let inst = instance_with(|s| {
+        s.demo_dir = s.storage_dir.parent().unwrap().to_path_buf();
+    });
+    let app = &inst.app;
+    let blob = inst
+        .settings
+        .storage_dir
+        .join("orgs")
+        .join("real-evidence.pdf");
+    std::fs::create_dir_all(blob.parent().unwrap()).unwrap();
+    std::fs::write(&blob, b"real evidence").unwrap();
+
+    let (_, status, _) = send(app, "GET", "/v1/auth/status", None, false, None).await;
+    assert_eq!(status["demo_available"], json!(false));
+    for (method, uri) in [
+        ("POST", "/v1/demo/start"),
+        ("POST", "/v1/demo/reset"),
+        ("DELETE", "/v1/demo"),
+    ] {
+        let (code, body, _) = send(app, method, uri, None, false, None).await;
+        assert_eq!(code, StatusCode::CONFLICT, "{method} {uri}: {body}");
+    }
+    assert!(blob.is_file(), "primary evidence must survive");
+    assert!(inst.settings.plugins_dir.join("unit-demo").is_dir());
+    assert!(inst.settings.database_path.is_file());
+}
+
+#[tokio::test]
+async fn reset_and_remove_only_delete_directories_the_demo_created() {
+    let inst = instance();
+    let app = &inst.app;
+    start_demo(app, None).await;
+
+    let foreign = inst.settings.demo_dir.join("not-ours");
+    std::fs::create_dir_all(&foreign).unwrap();
+    std::fs::write(foreign.join("keep.txt"), b"keep").unwrap();
+
+    let (code, _, _) = send(app, "POST", "/v1/demo/reset", None, false, None).await;
+    assert_eq!(code, StatusCode::OK);
+    assert_eq!(
+        demo_dirs(&inst.settings),
+        2,
+        "one workspace and the foreign directory"
+    );
+    assert!(foreign.join("keep.txt").is_file());
+
+    let (code, _, _) = send(app, "DELETE", "/v1/demo", None, false, None).await;
+    assert_eq!(code, StatusCode::OK);
+    assert!(find_existing(&inst.settings.demo_dir).is_none());
+    assert_eq!(demo_dirs(&inst.settings), 1);
+    assert!(foreign.join("keep.txt").is_file());
+}
+
+#[tokio::test]
+async fn demo_uploads_are_capped_per_file_and_in_total() {
+    let inst = instance();
+    let app = &inst.app;
+    let (token, _) = start_demo(app, None).await;
+
+    let (code, body) = upload(app, &token, "UNIT-M06", DEMO_MAX_UPLOAD_BYTES + 1).await;
+    assert_eq!(code, StatusCode::PAYLOAD_TOO_LARGE, "{body}");
+
+    let allowed = usize::try_from(DEMO_UPLOAD_QUOTA_BYTES).unwrap() / DEMO_MAX_UPLOAD_BYTES;
+    for n in 0..allowed {
+        let (code, body) = upload(app, &token, "UNIT-M06", DEMO_MAX_UPLOAD_BYTES).await;
+        assert_eq!(code, StatusCode::CREATED, "upload {n}: {body}");
+    }
+    let (code, body) = upload(app, &token, "UNIT-M06", 1024).await;
+    assert_eq!(code, StatusCode::PAYLOAD_TOO_LARGE, "{body}");
+    assert!(body["detail"].as_str().unwrap().contains("upload limit"));
+    assert_eq!(primary_count(&inst.state, "manual_evidence_uploads"), 0);
+
+    // A reset gives the allowance back.
+    let (code, reset, _) = send(app, "POST", "/v1/demo/reset", None, false, None).await;
+    assert_eq!(code, StatusCode::OK);
+    let fresh = reset["access_token"].as_str().unwrap();
+    let (code, body) = upload(app, fresh, "UNIT-M06", 1024).await;
+    assert_eq!(code, StatusCode::CREATED, "{body}");
+}
+
+#[tokio::test]
+async fn starting_resetting_and_removing_the_demo_is_rate_limited() {
+    let inst = instance();
+    let app = &inst.app;
+    start_demo(app, None).await;
+    // Entering a demo that already exists costs nothing.
+    for _ in 0..10 {
+        start_demo(app, None).await;
+    }
+
+    let mut limited = None;
+    for n in 0..10 {
+        let (code, _, headers) = send(app, "POST", "/v1/demo/reset", None, false, None).await;
+        if code == StatusCode::TOO_MANY_REQUESTS {
+            limited = Some((n, headers));
+            break;
+        }
+        assert_eq!(code, StatusCode::OK);
+    }
+    let (resets_allowed, headers) = limited.expect("resets must run into the limit");
+    assert_eq!(
+        resets_allowed, 5,
+        "the first start counts as one of the six"
+    );
+    assert!(headers.contains_key(header::RETRY_AFTER));
+    let (code, _, _) = send(app, "DELETE", "/v1/demo", None, false, None).await;
+    assert_eq!(code, StatusCode::TOO_MANY_REQUESTS);
+
+    // The demo that is there keeps working.
+    let (token, _) = start_demo(app, None).await;
+    let (code, _, _) = send(app, "GET", "/v1/overview", Some(&token), true, None).await;
+    assert_eq!(code, StatusCode::OK);
+}
+
+#[derive(Default)]
+struct CountingHooks {
+    findings: AtomicUsize,
+}
+
+impl AppExtensionHooks for CountingHooks {
+    fn edition(&self) -> &'static str {
+        "enterprise"
+    }
+
+    fn on_finding_recorded(&self, _control: &ControlDefinition, _finding: &FindingRow) {
+        self.findings.fetch_add(1, Ordering::SeqCst);
+    }
+}
+
+#[tokio::test]
+async fn the_demo_has_its_own_keys_and_never_calls_the_primary_extension_hooks() {
+    let temp = tempfile::tempdir().unwrap();
+    let settings = Settings::for_test(temp.path());
+    write_unit_pack(&settings.plugins_dir);
+
+    let paths = DemoPaths::new_generation(&temp.path().join("elsewhere")).unwrap();
+    let demo = demo_settings(&settings, &paths);
+    assert_ne!(demo.encryption_keys, settings.encryption_keys);
+    assert!(settings.encryption_keys.iter().all(|key| {
+        demo.encryption_keys
+            .iter()
+            .all(|d| !d.contains(key.as_str()))
+    }));
+    assert_ne!(demo.jwt_secret, settings.jwt_secret);
+    assert_eq!(demo.max_upload_bytes, DEMO_MAX_UPLOAD_BYTES);
+
+    let hooks = Arc::new(CountingHooks::default());
+    let state =
+        AppState::initialize_with_extensions(settings.clone(), None, hooks.clone()).unwrap();
+    let app = build_router(state);
+    let (status, _, _) = send(&app, "GET", "/v1/auth/status", None, false, None).await;
+    assert_eq!(status, StatusCode::OK);
+
+    let (token, body) = start_demo(&app, None).await;
+    assert!(body["summary"]["controls"].as_u64().unwrap() > 0);
+    let (code, _, _) = send(
+        &app,
+        "POST",
+        "/v1/findings/evaluate",
+        Some(&token),
+        true,
+        None,
+    )
+    .await;
+    assert!(
+        code.is_success(),
+        "re-evaluating in the demo failed: {code}"
+    );
+    assert_eq!(
+        hooks.findings.load(Ordering::SeqCst),
+        0,
+        "findings recorded in the demo must not reach the primary hooks"
+    );
+    let (_, demo_status, _) = send(&app, "GET", "/v1/auth/status", Some(&token), true, None).await;
+    assert_eq!(demo_status["edition"], json!("community"));
 }

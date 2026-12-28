@@ -16,9 +16,18 @@ use tower::Service;
 
 use crate::api::{AppState, workspace_routes};
 use crate::core::demo::{
-    DemoPaths, DemoSeedSummary, copy_compliance_packs, demo_settings, find_existing, remove_all,
-    seed_demo_workspace, write_marker,
+    DEMO_MAX_DATABASE_BYTES, DemoPaths, DemoSeedSummary, copy_compliance_packs, demo_dir_problem,
+    demo_settings, find_existing, remove_all, seed_demo_workspace, write_marker,
 };
+use crate::core::extensions::NoopExtensionHooks;
+
+/// Seeding, resetting and removing write and delete a whole workspace, so together they are
+/// limited to this many per window for the instance.
+const LIFECYCLE_RATE_LIMIT_MAX: usize = 6;
+const LIFECYCLE_RATE_LIMIT_WINDOW_SECONDS: u64 = 300;
+const LIFECYCLE_RATE_LIMIT_KEY: &str = "demo:lifecycle";
+/// Room for the multipart framing around an upload of the largest allowed size.
+const BODY_LIMIT_SLACK_BYTES: usize = 64 * 1024;
 
 /// Request header that selects the workspace. The only recognised value is `demo`.
 pub const WORKSPACE_HEADER: &str = "x-sampati-workspace";
@@ -29,6 +38,10 @@ pub enum DemoError {
     Disabled,
     /// There is no pure-YAML compliance pack to build sample data from.
     NoPacks,
+    /// `SAMPATI_DEMO_DIR` overlaps the primary workspace, so nothing is created or deleted.
+    UnsafeDir(String),
+    /// Too many seed, reset and remove calls. Carries the seconds to wait.
+    RateLimited(u64),
     Internal(String),
 }
 
@@ -41,6 +54,8 @@ pub struct ActiveDemo {
 
 struct DemoInner {
     primary: AppState,
+    /// Set when the configured demo directory overlaps the primary workspace.
+    dir_problem: Option<String>,
     /// Serialises seed, reset and remove so two requests never build the workspace twice.
     lifecycle: tokio::sync::Mutex<()>,
     active: RwLock<Option<ActiveDemo>>,
@@ -53,9 +68,17 @@ pub struct DemoManager {
 
 impl DemoManager {
     pub fn new(primary: AppState) -> Self {
+        let wanted = primary.settings.demo_mode_enabled && !primary.settings.demo_workspace;
+        let dir_problem = wanted
+            .then(|| demo_dir_problem(&primary.settings))
+            .flatten();
+        if let Some(problem) = &dir_problem {
+            tracing::error!("Demo mode is switched off: {problem}");
+        }
         Self {
             inner: Arc::new(DemoInner {
                 primary,
+                dir_problem,
                 lifecycle: tokio::sync::Mutex::new(()),
                 active: RwLock::new(None),
             }),
@@ -68,7 +91,35 @@ impl DemoManager {
 
     pub fn enabled(&self) -> bool {
         let settings = &self.inner.primary.settings;
-        settings.demo_mode_enabled && !settings.demo_workspace
+        settings.demo_mode_enabled && !settings.demo_workspace && self.inner.dir_problem.is_none()
+    }
+
+    /// Whether the demo can be used at all, and if not, why.
+    pub fn available(&self) -> Result<(), DemoError> {
+        if let Some(problem) = &self.inner.dir_problem {
+            return Err(DemoError::UnsafeDir(problem.clone()));
+        }
+        if !self.enabled() {
+            return Err(DemoError::Disabled);
+        }
+        Ok(())
+    }
+
+    /// Count one seed, reset or remove against the instance-wide limit.
+    pub fn throttle(&self) -> Result<(), DemoError> {
+        let limiter = &self.inner.primary.rate_limiter;
+        if let Some(wait) = limiter.retry_after(
+            LIFECYCLE_RATE_LIMIT_KEY,
+            LIFECYCLE_RATE_LIMIT_MAX,
+            LIFECYCLE_RATE_LIMIT_WINDOW_SECONDS,
+        ) {
+            return Err(DemoError::RateLimited(wait));
+        }
+        limiter.record_failure(
+            LIFECYCLE_RATE_LIMIT_KEY,
+            LIFECYCLE_RATE_LIMIT_WINDOW_SECONDS,
+        );
+        Ok(())
     }
 
     fn loaded(&self) -> Option<ActiveDemo> {
@@ -99,10 +150,11 @@ impl DemoManager {
             demo_settings(&primary.settings, paths),
             Some(primary.executor.clone()),
             None,
-            primary.extensions.clone(),
+            // Never the primary hooks: nothing that happens in the demo is reported to them.
+            Arc::new(NoopExtensionHooks),
         )
         .map_err(DemoError::Internal)?;
-        let body_limit = state.settings.max_upload_bytes.max(55 * 1024 * 1024);
+        let body_limit = state.settings.max_upload_bytes + BODY_LIMIT_SLACK_BYTES;
         // The primary router's security middleware already wraps every request that reaches
         // this router, so it is not added a second time here.
         let router = workspace_routes(state.clone()).layer(DefaultBodyLimit::max(body_limit));
@@ -162,9 +214,7 @@ impl DemoManager {
 
     /// The demo workspace, opened from disk or seeded if there is none yet.
     pub async fn ensure(&self) -> Result<ActiveDemo, DemoError> {
-        if !self.enabled() {
-            return Err(DemoError::Disabled);
-        }
+        self.available()?;
         let _guard = self.inner.lifecycle.lock().await;
         if let Some(demo) = self.loaded() {
             return Ok(demo);
@@ -187,9 +237,7 @@ impl DemoManager {
 
     /// Throw the demo workspace away and seed a new one.
     pub async fn reset(&self) -> Result<ActiveDemo, DemoError> {
-        if !self.enabled() {
-            return Err(DemoError::Disabled);
-        }
+        self.available()?;
         let _guard = self.inner.lifecycle.lock().await;
         self.set_active(None);
         self.create().await
@@ -197,9 +245,7 @@ impl DemoManager {
 
     /// Delete the demo workspace. Returns whether there was one.
     pub async fn remove(&self) -> Result<bool, DemoError> {
-        if !self.enabled() {
-            return Err(DemoError::Disabled);
-        }
+        self.available()?;
         let _guard = self.inner.lifecycle.lock().await;
         let base = self.inner.primary.settings.demo_dir.clone();
         let existed = self.loaded().is_some() || find_existing(&base).is_some();
@@ -210,21 +256,21 @@ impl DemoManager {
 
     /// Router of the demo workspace for an incoming request. A workspace left on disk by an
     /// earlier run is opened on first use; nothing is seeded from here.
-    async fn router_for_request(&self) -> Option<Router> {
+    async fn demo_for_request(&self) -> Option<ActiveDemo> {
         if !self.enabled() {
             return None;
         }
         if let Some(demo) = self.loaded() {
-            return Some(demo.router);
+            return Some(demo);
         }
         let _guard = self.inner.lifecycle.lock().await;
         if let Some(demo) = self.loaded() {
-            return Some(demo.router);
+            return Some(demo);
         }
         let (paths, summary) = find_existing(&self.inner.primary.settings.demo_dir)?;
         let demo = self.open(&paths, summary).ok()?;
         self.set_active(Some(demo.clone()));
-        Some(demo.router)
+        Some(demo)
     }
 }
 
@@ -251,11 +297,25 @@ pub async fn workspace_dispatch(
     // parameter would see every parameter twice.
     req.extensions_mut().clear();
 
-    match manager.router_for_request().await {
-        Some(mut router) => match router.call(req).await {
-            Ok(resp) => resp,
-            Err(never) => match never {},
-        },
+    match manager.demo_for_request().await {
+        Some(demo) => {
+            let reads_only = matches!(*req.method(), Method::GET | Method::HEAD);
+            if !reads_only
+                && DemoPaths::database_bytes(&demo.state.settings.database_path)
+                    > DEMO_MAX_DATABASE_BYTES
+            {
+                return (
+                    StatusCode::INSUFFICIENT_STORAGE,
+                    Json(json!({ "detail": "The demo workspace is full. Reset the demo data to keep exploring." })),
+                )
+                    .into_response();
+            }
+            let mut router = demo.router;
+            match router.call(req).await {
+                Ok(resp) => resp,
+                Err(never) => match never {},
+            }
+        }
         None => (
             StatusCode::GONE,
             Json(json!({ "detail": "The demo workspace is not available. Start the demo again." })),

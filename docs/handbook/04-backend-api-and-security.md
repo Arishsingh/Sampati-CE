@@ -30,6 +30,9 @@ Demo mode is a second workspace, not rows in the real one. It has its own SQLite
 - **Sessions:** `POST /v1/demo/start` returns a token signed with a key derived for the demo, so it is rejected by the primary workspace, and a primary token is rejected by the demo. Nobody is admin in the demo: a viewer stays a viewer, everyone else is an editor.
 - **Who may start it:** before first-run setup anyone who can reach the instance (the same people who could run setup). After setup a signed-in user is required; creating, resetting and removing need `editor`, and those actions are written to the primary audit log as `demo.start`, `demo.reset`, `demo.remove`.
 - **Labelling:** `GET /v1/auth/status` reports `workspace: "demo"`, the organization is named "Fictional Co (demo data)", evidence carries `source_plugin_id: demo.seed` and `demo_data: true`, and exported files are named `sampati-DEMO-findings-*`.
+- **Keys and hooks:** the demo gets its own derived encryption key ring and `NoopExtensionHooks`. It never holds the primary `SAMPATI_ENCRYPTION_KEYS` and nothing that happens in it is reported to extension hooks.
+- **What gets deleted:** reset and remove only delete workspace directories that demo mode created itself (each carries an owner file from the moment it is made). `SAMPATI_DEMO_DIR` is checked at startup with paths resolved: if it is the same as, contains or is inside the primary database, evidence or plugins location, demo mode is off and the endpoints answer 409.
+- **Limits:** a file uploaded in the demo may be 1 MiB at most and all uploads in one demo workspace 20 MiB together; once the demo database reaches 128 MiB the workspace only accepts reads until it is reset. Seeding, resetting and removing are limited to 6 calls per 5 minutes for the instance (429 with `Retry-After`). Entering a demo that already exists is not counted.
 - **Switching it off:** `SAMPATI_DEMO_MODE_ENABLED=false`.
 
 ## Background Tokio Worker (`src/worker/mod.rs`)

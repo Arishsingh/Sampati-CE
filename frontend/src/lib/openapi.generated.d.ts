@@ -711,6 +711,20 @@ export interface paths {
                     };
                     content?: never;
                 };
+                /** @description SAMPATI_DEMO_DIR overlaps the primary workspace */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Too many start, reset and remove calls */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
             };
         };
         options?: never;
@@ -755,6 +769,20 @@ export interface paths {
                 };
                 /** @description Demo mode disabled */
                 404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description SAMPATI_DEMO_DIR overlaps the primary workspace */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Too many start, reset and remove calls */
+                429: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -810,8 +838,15 @@ export interface paths {
                     };
                     content?: never;
                 };
-                /** @description No YAML compliance pack installed to build sample data from */
+                /** @description No YAML compliance pack installed to build sample data from, or SAMPATI_DEMO_DIR overlaps the primary workspace */
                 409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Too many start, reset and remove calls */
+                429: {
                     headers: {
                         [name: string]: unknown;
                     };

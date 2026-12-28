@@ -46,6 +46,16 @@ pub const DEMO_EDITOR_EMAIL: &str = "demo-editor@demo.invalid";
 pub const DEMO_VIEWER_EMAIL: &str = "demo-viewer@demo.invalid";
 
 const MARKER_FILE: &str = "demo.json";
+/// Written into a workspace directory the moment it is created. Reset and remove only ever
+/// delete directories that carry this file (or the finished-seed marker).
+const OWNER_FILE: &str = ".sampati-demo-workspace";
+
+/// Largest single file that can be uploaded inside the demo workspace.
+pub const DEMO_MAX_UPLOAD_BYTES: usize = 1024 * 1024;
+/// Total size of all files uploaded into one demo workspace. A reset starts the count again.
+pub const DEMO_UPLOAD_QUOTA_BYTES: u64 = 20 * 1024 * 1024;
+/// Once the demo database is this large the workspace turns read-only until it is reset.
+pub const DEMO_MAX_DATABASE_BYTES: u64 = 128 * 1024 * 1024;
 const DEMO_NOTE: &str =
     "Fictional sample data created by Sampati demo mode. Not collected from any real system.";
 const MAX_PACK_COPY_BYTES: u64 = 64 * 1024 * 1024;
@@ -441,8 +451,104 @@ impl DemoPaths {
         let paths = Self::at(base.join(Uuid::new_v4().simple().to_string()));
         std::fs::create_dir_all(&paths.plugins_dir)
             .map_err(|e| format!("Failed creating demo workspace directory: {e}"))?;
+        std::fs::write(paths.root.join(OWNER_FILE), b"sampati demo workspace\n")
+            .map_err(|e| format!("Failed marking demo workspace directory: {e}"))?;
         Ok(paths)
     }
+
+    /// Bytes the demo database takes on disk, write-ahead log included.
+    pub fn database_bytes(database_path: &Path) -> u64 {
+        let size = |p: &Path| std::fs::metadata(p).map(|m| m.len()).unwrap_or(0);
+        let mut wal = database_path.as_os_str().to_owned();
+        wal.push("-wal");
+        size(database_path) + size(Path::new(&wal))
+    }
+}
+
+/// Subdirectories of `base` that are real directories (a symlink is never followed).
+fn real_subdirs(base: &Path) -> Vec<PathBuf> {
+    let Ok(entries) = std::fs::read_dir(base) else {
+        return Vec::new();
+    };
+    entries
+        .filter_map(Result::ok)
+        .filter(|entry| entry.file_type().is_ok_and(|t| t.is_dir()))
+        .map(|entry| entry.path())
+        .collect()
+}
+
+/// Absolute form of `path` with symlinks resolved as far as the path exists, so two spellings
+/// of one location compare equal.
+fn resolved(path: &Path) -> PathBuf {
+    let absolute = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
+    let mut clean = PathBuf::new();
+    for part in absolute.components() {
+        match part {
+            std::path::Component::ParentDir => {
+                clean.pop();
+            }
+            std::path::Component::CurDir => {}
+            other => clean.push(other),
+        }
+    }
+    let mut missing = Vec::new();
+    let mut existing = clean.as_path();
+    loop {
+        if let Ok(real) = existing.canonicalize() {
+            let mut out = real;
+            out.extend(missing.iter().rev());
+            return out;
+        }
+        match (existing.parent(), existing.file_name()) {
+            (Some(parent), Some(name)) => {
+                missing.push(name.to_owned());
+                existing = parent;
+            }
+            _ => return clean,
+        }
+    }
+}
+
+/// Why the configured demo directory must not be used, if it must not.
+///
+/// Reset and remove delete directories under the demo directory, so it has to be a place of its
+/// own: not the folder that holds the primary database, and not the same as, above or inside the
+/// primary evidence or plugin directories.
+pub fn demo_dir_problem(settings: &Settings) -> Option<String> {
+    let demo = resolved(&settings.demo_dir);
+    if demo.parent().is_none() {
+        return Some("SAMPATI_DEMO_DIR must not be the filesystem root".to_string());
+    }
+    let mut protected: Vec<(&str, PathBuf, bool)> = vec![
+        (
+            "evidence storage directory",
+            resolved(&settings.storage_dir),
+            true,
+        ),
+        ("plugins directory", resolved(&settings.plugins_dir), true),
+    ];
+    if settings.database_path.as_os_str() != ":memory:" {
+        protected.push(("database", resolved(&settings.database_path), false));
+    }
+    for (label, path, is_dir) in protected {
+        if path.starts_with(&demo) {
+            return Some(format!(
+                "SAMPATI_DEMO_DIR ({}) is the same as or contains the primary {label} ({}). \
+                 Point it at a directory of its own.",
+                demo.display(),
+                path.display()
+            ));
+        }
+        if is_dir && demo.starts_with(&path) {
+            return Some(format!(
+                "SAMPATI_DEMO_DIR ({}) is inside the primary {label} ({}). \
+                 Point it at a directory of its own.",
+                demo.display(),
+                path.display()
+            ));
+        }
+    }
+    None
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
@@ -468,11 +574,8 @@ pub fn write_marker(paths: &DemoPaths, summary: &DemoSeedSummary) -> Result<(), 
 /// The seeded demo workspace under `base`, if there is one. A directory without the marker is a
 /// seed that never finished and is ignored.
 pub fn find_existing(base: &Path) -> Option<(DemoPaths, DemoSeedSummary)> {
-    let mut found: Vec<(DemoPaths, DemoSeedSummary)> = std::fs::read_dir(base)
-        .ok()?
-        .filter_map(Result::ok)
-        .map(|entry| entry.path())
-        .filter(|path| path.is_dir())
+    let mut found: Vec<(DemoPaths, DemoSeedSummary)> = real_subdirs(base)
+        .into_iter()
         .filter_map(|path| {
             let body = std::fs::read(path.join(MARKER_FILE)).ok()?;
             let summary: DemoSeedSummary = serde_json::from_slice(&body).ok()?;
@@ -484,16 +587,17 @@ pub fn find_existing(base: &Path) -> Option<(DemoPaths, DemoSeedSummary)> {
     found.pop()
 }
 
-/// Delete everything under `base`. Markers go first, so that even if a file cannot be deleted
-/// right now (an open handle on Windows) the leftover is never picked up as a demo workspace again.
+/// Delete every demo workspace under `base`, and nothing else: a directory is only touched if
+/// demo mode created it (it carries the owner file or the seed marker). Anything else that
+/// happens to sit in `base` is left alone.
+///
+/// Seed markers go first, so that even if a file cannot be deleted right now (an open handle on
+/// Windows) the leftover is never picked up as a demo workspace again. The owner file stays, so
+/// the next reset or remove tries the leftover again.
 pub fn remove_all(base: &Path) -> Result<(), String> {
-    let Ok(entries) = std::fs::read_dir(base) else {
-        return Ok(());
-    };
-    let dirs: Vec<PathBuf> = entries
-        .filter_map(Result::ok)
-        .map(|entry| entry.path())
-        .filter(|path| path.is_dir())
+    let dirs: Vec<PathBuf> = real_subdirs(base)
+        .into_iter()
+        .filter(|dir| dir.join(OWNER_FILE).is_file() || dir.join(MARKER_FILE).is_file())
         .collect();
     for dir in &dirs {
         let marker = dir.join(MARKER_FILE);
@@ -593,16 +697,22 @@ pub fn copy_compliance_packs(
 /// Settings for the demo workspace: the primary settings pointed at the demo directory, with
 /// everything that reaches outside the process switched off.
 pub fn demo_settings(primary: &Settings, paths: &DemoPaths) -> Settings {
-    let mut hasher = Sha256::new();
-    hasher.update(b"sampati-demo-workspace|");
-    hasher.update(primary.jwt_secret.as_bytes());
+    let derived = |label: &[u8]| {
+        let mut hasher = Sha256::new();
+        hasher.update(label);
+        hasher.update(primary.jwt_secret.as_bytes());
+        hex::encode(hasher.finalize())
+    };
 
     let mut settings = primary.clone();
     settings.database_path = paths.database_path.clone();
     settings.storage_dir = paths.storage_dir.clone();
     settings.plugins_dir = paths.plugins_dir.clone();
     // A separate signing key: a demo session token is never valid on the primary workspace.
-    settings.jwt_secret = hex::encode(hasher.finalize());
+    settings.jwt_secret = derived(b"sampati-demo-workspace|");
+    // A key ring of its own as well: the demo never holds the keys that protect real secrets.
+    settings.encryption_keys = vec![format!("demo:{}", derived(b"sampati-demo-keyring|"))];
+    settings.max_upload_bytes = primary.max_upload_bytes.min(DEMO_MAX_UPLOAD_BYTES);
     settings.scheduler_enabled = false;
     settings.marketplace_enabled = false;
     settings.ai_provider = "none".to_string();

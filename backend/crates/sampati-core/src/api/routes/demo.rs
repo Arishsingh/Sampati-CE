@@ -20,6 +20,13 @@ impl From<DemoError> for ApiError {
             DemoError::NoPacks => ApiError::conflict(
                 "The demo needs at least one installed YAML compliance pack to build sample data from",
             ),
+            DemoError::UnsafeDir(detail) => {
+                ApiError::conflict(format!("Demo mode is not available: {detail}"))
+            }
+            DemoError::RateLimited(wait) => ApiError::too_many_requests(
+                "The demo was started, reset or removed too many times. Try again shortly.",
+                wait,
+            ),
             DemoError::Internal(detail) => {
                 ApiError::internal(format!("Demo workspace error: {detail}"))
             }
@@ -127,6 +134,8 @@ pub async fn start(
     if !existed {
         // Building the workspace writes to disk; a viewer may only enter one that exists.
         require_editor(&who)?;
+        manager.available()?;
+        manager.throttle()?;
     }
     let demo = manager.ensure().await?;
     if !existed {
@@ -146,6 +155,8 @@ pub async fn reset(
 ) -> Result<Json<Value>, ApiError> {
     let who = caller(manager.primary(), &headers)?;
     require_editor(&who)?;
+    manager.available()?;
+    manager.throttle()?;
     let demo = manager.reset().await?;
     record(
         manager.primary(),
@@ -162,6 +173,8 @@ pub async fn remove(
 ) -> Result<Json<Value>, ApiError> {
     let who = caller(manager.primary(), &headers)?;
     require_editor(&who)?;
+    manager.available()?;
+    manager.throttle()?;
     let removed = manager.remove().await?;
     if removed {
         record(manager.primary(), &who, "demo.remove", json!({}));

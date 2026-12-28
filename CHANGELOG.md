@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
-- **Demo mode:** one-click sample workspace with fictional data, derived from the installed compliance packs and kept in its own SQLite file. Labelled on every page, with reset and remove. New endpoints `GET/DELETE /v1/demo`, `POST /v1/demo/start`, `POST /v1/demo/reset`; new settings `SAMPATI_DEMO_MODE_ENABLED` and `SAMPATI_DEMO_DIR`.
+- **Demo mode:** one-click sample workspace with fictional data, derived from the installed compliance packs and kept in its own SQLite file. Labelled on every page, with reset and remove. New endpoints `GET/DELETE /v1/demo`, `POST /v1/demo/start`, `POST /v1/demo/reset`; new settings `SAMPATI_DEMO_MODE_ENABLED` and `SAMPATI_DEMO_DIR`. The demo has its own keys and no extension hooks, capped uploads, a rate limit on start/reset/remove, and refuses a `SAMPATI_DEMO_DIR` that overlaps the primary data.
 
 ## [0.1.0] - 2026-12-26
 

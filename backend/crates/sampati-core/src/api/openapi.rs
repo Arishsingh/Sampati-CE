@@ -719,7 +719,9 @@ fn paths_demo() -> Value {
                 "responses": {
                     "200": { "description": "Removed (or nothing to remove)" },
                     "403": { "description": "Editor role required" },
-                    "404": { "description": "Demo mode disabled" }
+                    "404": { "description": "Demo mode disabled" },
+                    "409": { "description": "SAMPATI_DEMO_DIR overlaps the primary workspace" },
+                    "429": { "description": "Too many start, reset and remove calls" }
                 }
             }
         },
@@ -730,7 +732,8 @@ fn paths_demo() -> Value {
                     "200": session,
                     "403": { "description": "Editor role required to create the workspace" },
                     "404": { "description": "Demo mode disabled" },
-                    "409": { "description": "No YAML compliance pack installed to build sample data from" }
+                    "409": { "description": "No YAML compliance pack installed to build sample data from, or SAMPATI_DEMO_DIR overlaps the primary workspace" },
+                    "429": { "description": "Too many start, reset and remove calls" }
                 }
             }
         },
@@ -740,7 +743,9 @@ fn paths_demo() -> Value {
                 "responses": {
                     "200": session,
                     "403": { "description": "Editor role required" },
-                    "404": { "description": "Demo mode disabled" }
+                    "404": { "description": "Demo mode disabled" },
+                    "409": { "description": "SAMPATI_DEMO_DIR overlaps the primary workspace" },
+                    "429": { "description": "Too many start, reset and remove calls" }
                 }
             }
         }

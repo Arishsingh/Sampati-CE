@@ -1454,6 +1454,12 @@
           },
           "404": {
             "description": "Demo mode disabled"
+          },
+          "409": {
+            "description": "SAMPATI_DEMO_DIR overlaps the primary workspace"
+          },
+          "429": {
+            "description": "Too many start, reset and remove calls"
           }
         },
         "summary": "Delete the demo workspace and all of its data"
@@ -1496,6 +1502,12 @@
           },
           "404": {
             "description": "Demo mode disabled"
+          },
+          "409": {
+            "description": "SAMPATI_DEMO_DIR overlaps the primary workspace"
+          },
+          "429": {
+            "description": "Too many start, reset and remove calls"
           }
         },
         "summary": "Discard the demo workspace and seed a fresh one"
@@ -1521,7 +1533,10 @@
             "description": "Demo mode disabled"
           },
           "409": {
-            "description": "No YAML compliance pack installed to build sample data from"
+            "description": "No YAML compliance pack installed to build sample data from, or SAMPATI_DEMO_DIR overlaps the primary workspace"
+          },
+          "429": {
+            "description": "Too many start, reset and remove calls"
           }
         },
         "summary": "Enter the demo workspace, seeding it first if it does not exist"
