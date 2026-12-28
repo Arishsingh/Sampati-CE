@@ -1,3 +1,7 @@
+## Base branch
+
+- [ ] This PR targets the `Development` branch (not `main` — `main` is maintainer-only/release; PRs to `main` will be asked to retarget).
+
 ## Summary
 
 Describe the change and link any relevant issue (`Fixes #<number>`).
