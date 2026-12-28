@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { t } from "@/i18n";
 import { useAuth } from "@/lib/auth-context";
+import { useDialogFocus } from "@/lib/use-dialog-focus";
 
 const NAV_ITEMS = [
   { href: "/", labelKey: "nav.overview", icon: LayoutDashboard },
@@ -42,17 +43,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { user, loading, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileDrawerRef = useDialogFocus(mobileOpen, () => setMobileOpen(false));
 
   if (loading || !user) {
     return (
-      <div className="surface-ambient flex min-h-screen flex-col items-center justify-center bg-[#f3f6fb] px-4 text-navy-700">
+      <div
+        role="status"
+        aria-live="polite"
+        className="surface-ambient flex min-h-screen flex-col items-center justify-center bg-[#f3f6fb] px-4 text-navy-700"
+      >
         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-900 text-saffron-400 shadow-md ring-1 ring-navy-700">
           <ShieldCheck className="h-6 w-6 animate-pulse" aria-hidden="true" />
         </div>
         <div className="mt-3 text-sm font-semibold tracking-tight text-navy-900">
           {t("brand.name")}
         </div>
-        <div className="mt-1 text-xs text-slate-500">
+        <div className="mt-1 text-xs text-slate-600">
           {loading ? "Verifying session..." : "Redirecting to sign in..."}
         </div>
       </div>
@@ -82,7 +88,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             aria-label="Close navigation menu"
             className="rounded-lg p-1.5 text-navy-200 hover:bg-white/10 lg:hidden"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -94,7 +100,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+      <nav aria-label="Primary navigation" className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
         {NAV_ITEMS.map(({ href, labelKey, icon: Icon }) => {
           const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
           return (
@@ -174,14 +180,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           type="button"
           onClick={() => setMobileOpen(true)}
           aria-label="Open navigation menu"
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-nav-drawer"
           className="rounded-lg p-1.5 text-navy-100 hover:bg-white/10"
         >
-          <Menu className="h-5 w-5" />
+          <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
       </header>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+        <div
+          id="mobile-nav-drawer"
+          ref={mobileDrawerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+          tabIndex={-1}
+          className="fixed inset-0 z-50 flex lg:hidden"
+        >
           <div className="h-full w-72 shrink-0 shadow-2xl">{sidebarContent}</div>
           <button
             type="button"

@@ -55,7 +55,7 @@ function ControlCard({ control: c, allGroups }: { control: Control; allGroups: R
           <span className="font-medium">
             {c.framework} v{c.framework_version}
           </span>
-          <ChevronDown className="h-4 w-4 text-slate-400 transition group-open:rotate-180" aria-hidden="true" />
+          <ChevronDown className="h-4 w-4 text-slate-600 transition group-open:rotate-180" aria-hidden="true" />
         </div>
       </summary>
       <div className="space-y-4 border-t border-slate-100 bg-slate-50/70 p-5 text-xs">
@@ -149,7 +149,7 @@ function RequirementCard({ group, allGroups }: { group: RequirementGroup; allGro
             </span>
           ))}
           <ChevronDown
-            className="h-4 w-4 text-slate-400 transition group-open/req:rotate-180"
+            className="h-4 w-4 text-slate-600 transition group-open/req:rotate-180"
             aria-hidden="true"
           />
         </div>
@@ -262,7 +262,7 @@ export default function ControlsPage() {
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative min-w-[240px] flex-1">
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
               aria-hidden="true"
             />
             <input
@@ -333,12 +333,19 @@ export default function ControlsPage() {
             Indian PII Auto-Redacted
           </span>
         </div>
-        <p className="mt-1 text-xs text-saffron-700/90">{t("controls.confirmWarning")}</p>
+        <p id="policy-mapping-warning" className="mt-1 text-xs text-saffron-700">
+          {t("controls.confirmWarning")}
+        </p>
 
         <form onSubmit={handleSuggest} className="mt-3 space-y-3">
+          <label htmlFor="policy-mapping-text" className="sr-only">
+            Policy excerpt for control mapping suggestions
+          </label>
           <textarea
+            id="policy-mapping-text"
             rows={3}
             required
+            aria-describedby="policy-mapping-warning"
             value={policyText}
             onChange={(e) => setPolicyText(e.target.value)}
             placeholder={t("controls.assistantPlaceholder")}
@@ -355,7 +362,10 @@ export default function ControlsPage() {
         </form>
 
         {suggestions && (
-          <div className="mt-4 space-y-3 rounded-xl border border-saffron-200 bg-white p-4 text-xs">
+          <div
+            aria-live="polite"
+            className="mt-4 space-y-3 rounded-xl border border-saffron-200 bg-white p-4 text-xs"
+          >
             <div className="flex flex-wrap items-center justify-between gap-2 font-semibold text-navy-800">
               <span>Mode: {suggestions.mode}</span>
               <span className="font-mono text-[11px] text-slate-600">
