@@ -15,6 +15,7 @@
 | Auth & Users | `GET /v1/auth/status`, `POST /v1/auth/bootstrap`, `POST /v1/auth/login`, `POST /v1/auth/logout`, `POST /v1/auth/change-password`, `GET /v1/auth/me`, `GET/POST /v1/users`, `PATCH /v1/users/{id}` |
 | Posture & Controls | `GET /v1/overview`, `GET /v1/frameworks`, `GET /v1/posture/history?from=&to=&framework=` (daily posture per framework, dates as `YYYY-MM-DD` in UTC, default last 30 days, max 366), `GET /v1/controls`, `GET /v1/controls/{control_id}` |
 | Demo workspace | `GET /v1/demo`, `POST /v1/demo/start`, `POST /v1/demo/reset`, `DELETE /v1/demo`. Any other endpoint is answered by the demo workspace when the request carries `X-Sampati-Workspace: demo` and a demo session token (see below) |
+| Applicability | `GET /v1/applicability/packs` (read-only pass-through of each installed compliance pack's `applicability.yaml` `pack_scope`; `scope` is `null` for packs without a sidecar) |
 | Plugins | `GET /v1/plugins/catalog`, `POST /v1/plugins/sync`, `GET/POST /v1/plugins/instances`, `PATCH/DELETE /v1/plugins/instances/{id}`, `POST .../rotate-secret`, `POST .../test`, `POST .../collect?mode=auto\|sync\|queue` |
 | Evidence | `GET /v1/evidence`, `GET /v1/evidence/{id}`, `GET/POST /v1/evidence/manual`, `POST /v1/evidence/manual/upload`, `GET /v1/evidence/manual/{id}/download` |
 | Findings | `GET /v1/findings`, `POST /v1/findings/evaluate`, `GET/PATCH /v1/findings/{id}`, `POST /v1/findings/{id}/recheck` |

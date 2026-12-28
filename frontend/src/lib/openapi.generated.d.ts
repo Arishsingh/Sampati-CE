@@ -293,6 +293,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/applicability/packs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Scope each installed compliance pack declares in its applicability sidecar */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Pack applicability */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PackApplicabilityList"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/audit-events": {
         parameters: {
             query?: never;
@@ -2317,6 +2353,29 @@ export interface components {
             };
             total_controls: number;
             total_findings: number;
+        };
+        PackApplicability: {
+            control_count: number;
+            framework: string;
+            framework_version: string;
+            name: string;
+            plugin_id: string;
+            review_status: string;
+            scope: components["schemas"]["PackScope"] | null;
+        };
+        PackApplicabilityList: {
+            packs: components["schemas"]["PackApplicability"][];
+        };
+        PackScope: {
+            basis: string;
+            data_types: string[];
+            entity_types: string[];
+            exclusions: string[];
+            jurisdictions: string[];
+            roles: string[];
+            sectors: string[];
+            size_threshold: string;
+            triggers: string[];
         };
         PluginInstance: {
             config: Record<string, never>;

@@ -183,6 +183,10 @@ pub(crate) fn workspace_routes(state: AppState) -> Router {
         )
         .route("/v1/plugins/catalog", get(routes::plugins::catalog))
         .route(
+            "/v1/applicability/packs",
+            get(routes::plugins::applicability_packs),
+        )
+        .route(
             "/v1/plugins/catalog/{plugin_id}",
             patch(routes::plugins::toggle_installed_plugin)
                 .delete(routes::plugins::uninstall_installed_plugin),
