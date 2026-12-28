@@ -1,5 +1,6 @@
 pub mod audit;
 pub mod crypto;
+pub mod demo;
 pub mod exporters;
 pub mod extensions;
 pub mod marketplace;
