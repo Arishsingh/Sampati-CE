@@ -27,6 +27,9 @@ export type Verdict = (typeof VERDICT_ORDER)[number];
 
 export type ReasonCode =
   | "noScope"
+  | "scopeIncomplete"
+  | "basisMissing"
+  | "geoMissing"
   | "basisMandatory"
   | "basisVoluntary"
   | "geoGlobal"
@@ -104,12 +107,30 @@ function isVoluntary(scope: PackScope): boolean {
   return scope.basis.toLowerCase().includes("voluntary");
 }
 
+/** Regions the pack actually declares. A sidecar that leaves the list out declares none. */
+function declaredRegions(scope: PackScope): string[] {
+  return (scope.jurisdictions ?? []).map((j) => j.trim()).filter((j) => j.length > 0);
+}
+
+/** Global only when the pack says so. A missing region list is missing data, not "everywhere". */
 function isGlobal(scope: PackScope): boolean {
-  return scope.jurisdictions.length === 0 || scope.jurisdictions.some((j) => j.trim().toLowerCase() === GLOBAL);
+  return declaredRegions(scope).some((j) => j.toLowerCase() === GLOBAL);
+}
+
+const NEGATIONS = new Set(["non", "not", "no", "without", "excluding"]);
+
+/**
+ * True for `personal_data` or `digital_personal_data`, false for `non_personal_data`,
+ * `nonpersonal_data` or `personalisation_settings`: "personal" has to be a word of its own
+ * and must not be negated by the word in front of it.
+ */
+export function isPersonalDataType(dataType: string): boolean {
+  const words = dataType.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  return words.some((word, i) => word === "personal" && !NEGATIONS.has(words[i - 1] ?? ""));
 }
 
 function personalDataTypes(scope: PackScope): string[] {
-  return scope.data_types.filter((d) => d.toLowerCase().includes("personal"));
+  return scope.data_types.filter(isPersonalDataType);
 }
 
 function isOpenEntityType(value: string): boolean {
@@ -134,20 +155,39 @@ export function assessPack(pack: PackApplicability, answers: Answers): Assessmen
 
   const reasons: Reason[] = [];
   const notes = contextNotes(scope);
+  const regions = declaredRegions(scope);
+  const geoMissing = regions.length === 0;
+  const basisMissing = (scope.basis ?? "").trim().length === 0;
+
+  // A sidecar that states neither what kind of rule this is nor where it applies gives
+  // nothing to compare with the answers. Missing data must never turn into a match.
+  if (geoMissing && basisMissing) {
+    return { pack, verdict: "unknown", reasons: [{ code: "scopeIncomplete", values: [] }], notes };
+  }
+
   const picked = new Set((answers.regions ?? []).map((r) => r.toUpperCase()));
-  const matched = scope.jurisdictions.filter((j) => picked.has(j.trim().toUpperCase()));
+  const matched = regions.filter((j) => picked.has(j.toUpperCase()));
   const inRegion = isGlobal(scope) || matched.length > 0;
 
-  if (isGlobal(scope)) {
+  if (geoMissing) {
+    reasons.push({ code: "geoMissing", values: [] });
+  } else if (isGlobal(scope)) {
     reasons.push({ code: "geoGlobal", values: [] });
   } else if (matched.length > 0) {
     reasons.push({ code: "geoMatch", values: matched.map(regionLabel) });
   } else {
-    reasons.push({ code: "geoNoMatch", values: scope.jurisdictions.map(regionLabel) });
+    reasons.push({ code: "geoNoMatch", values: regions.map(regionLabel) });
+  }
+
+  if (basisMissing) {
+    reasons.unshift({ code: "basisMissing", values: [] });
+    // The regions it does declare still count against it; nothing counts for it.
+    return { pack, verdict: inRegion ? "check" : "unlikely", reasons, notes };
   }
 
   if (isVoluntary(scope)) {
     reasons.unshift({ code: "basisVoluntary", values: [] });
+    if (geoMissing) return { pack, verdict: "check", reasons, notes };
     if (!inRegion) return { pack, verdict: "unlikely", reasons, notes };
     if (answers.wantsStandard === "yes") {
       reasons.push({ code: "wantsYes", values: [] });
@@ -157,7 +197,8 @@ export function assessPack(pack: PackApplicability, answers: Answers): Assessmen
     return { pack, verdict: "optional", reasons, notes };
   }
 
-  reasons.unshift({ code: "basisMandatory", values: scope.basis ? [humanize(scope.basis)] : [] });
+  reasons.unshift({ code: "basisMandatory", values: [humanize(scope.basis)] });
+  if (geoMissing) return { pack, verdict: "check", reasons, notes };
   if (!inRegion) return { pack, verdict: "unlikely", reasons, notes };
 
   const personal = personalDataTypes(scope);

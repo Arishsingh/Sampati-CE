@@ -8,6 +8,7 @@ import {
   countByVerdict,
   humanize,
   isComplete,
+  isPersonalDataType,
   parseSavedAnswers,
   rankPacks,
   regionLabel,
@@ -154,6 +155,84 @@ describe("assessPack", () => {
 
   it("handles 'none of these regions'", () => {
     assert.equal(assessPack(privacyLaw, answers({ regions: [] })).verdict, "unlikely");
+  });
+});
+
+describe("partial scope data", () => {
+  const eager = answers({ wantsStandard: "yes" });
+
+  it("does not treat a missing region list as global", () => {
+    const law = pack("NoRegion", scope({ basis: "law", jurisdictions: [], data_types: ["personal_data"] }));
+    const result = assessPack(law, eager);
+    assert.equal(result.verdict, "check");
+    assert.deepEqual(result.reasons.map((r) => r.code), ["basisMandatory", "geoMissing"]);
+    assert.equal(assessPack(law, answers({ personalData: "no" })).verdict, "check");
+
+    const std = pack("NoRegionStd", scope({ basis: "voluntary_standard", jurisdictions: ["", "  "] }));
+    assert.equal(assessPack(std, eager).verdict, "check");
+    assert.deepEqual(assessPack(std, eager).reasons.map((r) => r.code), ["basisVoluntary", "geoMissing"]);
+  });
+
+  it("does not treat a missing basis as mandatory", () => {
+    const inRegion = pack("NoBasis", scope({ basis: "", jurisdictions: ["IN"], data_types: ["personal_data"] }));
+    const result = assessPack(inRegion, eager);
+    assert.equal(result.verdict, "check");
+    assert.deepEqual(result.reasons.map((r) => r.code), ["basisMissing", "geoMatch"]);
+
+    const global = pack("NoBasisGlobal", scope({ basis: "  ", jurisdictions: ["global"] }));
+    assert.equal(assessPack(global, eager).verdict, "check");
+
+    // Regions it does declare can still rule it out.
+    const elsewhere = pack("NoBasisElsewhere", scope({ basis: "", jurisdictions: ["EU"] }));
+    assert.equal(assessPack(elsewhere, eager).verdict, "unlikely");
+    assert.deepEqual(assessPack(elsewhere, eager).reasons.map((r) => r.code), ["basisMissing", "geoNoMatch"]);
+  });
+
+  it("reports a sidecar with neither basis nor regions as no scope data", () => {
+    const empty = pack("Empty", scope({ basis: "", jurisdictions: [], data_types: ["personal_data"], triggers: ["x"] }));
+    const result = assessPack(empty, eager);
+    assert.equal(result.verdict, "unknown");
+    assert.deepEqual(result.reasons, [{ code: "scopeIncomplete", values: [] }]);
+    assert.deepEqual(result.notes.map((n) => n.code), ["triggers"]);
+  });
+
+  it("never recommends a pack with partial scope data, whatever the answers", () => {
+    const partial = [
+      scope({ basis: "", jurisdictions: [] }),
+      scope({ basis: "law", jurisdictions: [], data_types: ["personal_data"] }),
+      scope({ basis: "", jurisdictions: ["IN"], data_types: ["personal_data"] }),
+      scope({ basis: "voluntary_standard", jurisdictions: [] }),
+    ];
+    for (const s of partial) {
+      for (const personalData of ["yes", "no", "unsure"] as const) {
+        for (const wantsStandard of ["yes", "no", "unsure"] as const) {
+          const verdict = assessPack(pack("Partial", s), answers({ personalData, wantsStandard })).verdict;
+          assert.ok(verdict === "check" || verdict === "unknown", `${JSON.stringify(s)} gave ${verdict}`);
+        }
+      }
+    }
+  });
+});
+
+describe("personal data detection", () => {
+  it("matches 'personal' as a word and respects a negation in front of it", () => {
+    for (const yes of ["personal_data", "digital_personal_data", "Sensitive-Personal-Data", "personal information"]) {
+      assert.equal(isPersonalDataType(yes), true, yes);
+    }
+    for (const no of ["non_personal_data", "non-personal data", "nonpersonal_data", "not_personal_data", "personalisation_settings", "impersonal_records", "system_logs", ""]) {
+      assert.equal(isPersonalDataType(no), false, no);
+    }
+  });
+
+  it("does not read a non-personal-data rule as a personal-data law", () => {
+    const rule = pack(
+      "Telemetry",
+      scope({ basis: "regulation", jurisdictions: ["IN"], entity_types: ["operator"], data_types: ["non_personal_data"] })
+    );
+    const result = assessPack(rule, answers({ personalData: "yes" }));
+    assert.equal(result.verdict, "check");
+    assert.equal(result.reasons[2].code, "entityDependent");
+    assert.equal(assessPack(rule, answers({ personalData: "no" })).verdict, "check");
   });
 });
 

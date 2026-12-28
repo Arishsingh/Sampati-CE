@@ -156,6 +156,9 @@
     "footnote": "\"Matches your answers\" means the pack's declared region and data scope fit what you told us. \"Worth checking\" means it depends on something these questions do not cover, such as the kind of entity you are. \"Unlikely\" is based only on your answers and is not a finding that a law does not apply.",
     "reason": {
       "noScope": "This pack does not ship scope data, so it cannot be compared with your answers.",
+      "scopeIncomplete": "This pack's scope data does not say what kind of rule it is or where it applies, so it cannot be compared with your answers.",
+      "basisMissing": "The pack's scope data does not say whether it is a law, a regulation or a voluntary standard, so it is not shown as a match.",
+      "geoMissing": "The pack's scope data does not list any region, so where it applies is unknown.",
       "basisMandatory": "The pack describes itself as mandatory where it applies. Basis:",
       "basisVoluntary": "The pack describes itself as a voluntary standard: it binds you only if you adopt it or a contract or regulator requires it.",
       "geoGlobal": "It is not tied to a particular region.",
