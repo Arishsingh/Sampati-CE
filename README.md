@@ -83,6 +83,15 @@ flowchart LR
 
 Install interactively with automatic **AES-256-GCM & JWT secret generation**, terminal `.env` configuration, and choice of **Docker** (prebuilt GHCR images or local build, plus optional Caddy automatic HTTPS) or **Direct Native Build** (`sampati-ce` + Next.js + `sampati-ctl`):
 
+### Prerequisites
+
+| Install method | You need |
+|---|---|
+| **Docker** (recommended) | Docker Engine or Docker Desktop with the Compose v2 plugin (`docker compose version`), plus `curl` or `git`. Building images locally instead of pulling them adds a few minutes for the Rust compile. |
+| **Direct native** | Rust toolchain (`cargo`/`rustc`, edition 2024 — install via [rustup](https://rustup.rs)), Node.js 20+ with `npm` (22 LTS recommended), a C compiler (`build-essential`/`gcc`, or Xcode Command Line Tools on macOS) and `git`. |
+
+By default the dashboard is published on host port **3000** and the API on **127.0.0.1:8000**. If either port is already in use, see [Troubleshooting](#troubleshooting-the-first-install) before you start.
+
 ### Linux & macOS (Bash)
 
 ```bash
@@ -96,7 +105,11 @@ Or from a cloned repository:
 # Non-interactive flags are also supported, e.g.:
 # ./scripts/install.sh --mode docker --source pull --yes
 # ./scripts/install.sh --mode native --dir /opt/sampati --yes
+# Port 8000 already taken on this host? Pick another API port:
+# SAMPATI_API_PORT=8001 ./scripts/install.sh --mode docker --source pull --yes
 ```
+
+When run from a clone, the Docker installer writes `.env` into the repository root (or into `--dir` if given) and prints the exact `docker compose --env-file … -f …` command to manage the stack afterwards.
 
 ### Windows (PowerShell 5.1 or 7+)
 
@@ -122,16 +135,50 @@ With non-interactive parameters (or from a cloned repository):
 
 ```bash
 cp .env.example .env
-# Set SAMPATI_ENV=production and replace SAMPATI_ENCRYPTION_KEYS & SAMPATI_JWT_SECRET:
-openssl rand -base64 32
-openssl rand -base64 48
-
-docker compose up --build -d
 ```
+
+Edit `.env` and change these three lines (the placeholder secrets shipped in `.env.example` are rejected when `SAMPATI_ENV=production`):
+
+```bash
+SAMPATI_ENV=production
+# Keep the "v1:" version prefix in front of the key:
+SAMPATI_ENCRYPTION_KEYS=v1:<output of: openssl rand -base64 32>
+SAMPATI_JWT_SECRET=<output of: openssl rand -base64 48>
+```
+
+If host port 8000 or 3000 is already in use, also add `SAMPATI_API_PORT=8001` and/or `SAMPATI_WEB_LISTEN=3001` to `.env`. Then build and start:
+
+```bash
+docker compose up --build -d
+docker compose ps          # core should be "healthy", frontend "Up"
+```
+
+The first build compiles the Rust core engine and takes a few minutes; later starts are instant. Back up `.env` — losing `SAMPATI_ENCRYPTION_KEYS` makes stored plugin credentials unreadable.
 
 </details>
 
 Open `http://localhost:3000` (or your configured HTTPS domain) to complete **First-Run Setup** (initialize your organization and admin account on a completely clean production database — no fake data; the eight bundled CE compliance packs in `backend/plugins/` are pre-installed and discovered on startup), then install platform or compliance plugins directly from the **Plugins** page via the Marketplace, `.tar.gz`/`.zip` package upload, or declarative YAML pack upload (persisted in `sampati_plugins:/app/plugins` or `<install_dir>/plugins`).
+
+### Verify the install
+
+```bash
+curl http://127.0.0.1:8000/healthz
+# {"edition":"community","service":"sampati-ce","status":"ok"}
+```
+
+(Use your `SAMPATI_API_PORT` if you changed it.) Opening the dashboard on a fresh install shows **First-Run Setup · Step 1 of 2**: enter your organization, primary entity, industry, and an administrator name, email and password (minimum 10 characters), then choose **Create workspace**. You land on the **Compliance Overview** with the bundled packs' controls already listed under **Controls**.
+
+### Troubleshooting the first install
+
+| Symptom | Cause and fix |
+|---|---|
+| `permission denied: ./scripts/install.sh` | The script is not marked executable in your checkout. Run `chmod +x scripts/install.sh` or `bash scripts/install.sh`. |
+| `Bind for 0.0.0.0:8000 failed: port is already allocated` (or the same for 3000) | Another service owns the port. Set `SAMPATI_API_PORT=8001` and/or `SAMPATI_WEB_LISTEN=3001` in `.env` and re-run `docker compose up -d`. With the installer, pass `SAMPATI_API_PORT=8001` in the environment and give the dashboard URL with the port you want (e.g. `http://localhost:3001`). Re-running the installer this way also updates the port in a `.env` it wrote earlier; your secrets are kept. |
+| Dashboard loads but saving anything fails with `CSRF origin validation failed` (HTTP 403) | The URL in your browser is not listed in `SAMPATI_CORS_ORIGINS`. This happens after changing the dashboard port or hostname. Set `SAMPATI_CORS_ORIGINS` to the exact URL you open (e.g. `http://localhost:3001`) and restart. |
+| `Set SAMPATI_ENCRYPTION_KEYS in .env` / `Set SAMPATI_JWT_SECRET in .env` | `.env` is missing or Compose is not reading it. Run Compose from the directory that contains `.env`, or pass `--env-file <path>/.env`. |
+| `core` container keeps restarting | Run `docker compose logs core`. In production mode the engine refuses to start with placeholder or short secrets; regenerate them as shown above. |
+| `failed to authorize` / `DeadlineExceeded` while building | A transient registry (Docker Hub) timeout while fetching base images. Re-run the same command. |
+| Start again from an empty database | `docker compose down -v` removes the containers **and** the `sampati_data` / `sampati_plugins` volumes. This deletes all data. |
 
 > **Branching & Maintainer Release Note:** Active development commits land on the **`Development`** branch until ready for release, keeping `main` clean for one-command installs. CI test workflows ([`ci.yml`](.github/workflows/ci.yml), [`dco.yml`](.github/workflows/dco.yml)) run manually via **workflow_dispatch**, while [`docker.yml`](.github/workflows/docker.yml) builds multi-arch `ghcr.io` images natively (`linux/amd64` + `linux/arm64`) on release tags (`git tag v0.1.0 && git push origin v0.1.0`) or manual runs. After the very first push, set both GHCR packages (`sampati-ce` and `sampati-web`) to **Public** in GitHub package settings so pilot hosts can `docker pull` without credentials.
 
@@ -139,10 +186,26 @@ Open `http://localhost:3000` (or your configured HTTPS domain) to complete **Fir
 
 ## Local Development
 
-```bash
-# Companion SDK & Marketplace validator (optional sibling checkout)
-cd ../sampati-sdk && npm ci && npm run build && npm test && npm run validate && cd ../sampati
+Requires the Rust toolchain and Node.js 20+ (see [Prerequisites](#prerequisites)).
 
+**Run the app from source** (two terminals):
+
+```bash
+# Terminal 1 — Rust core engine on port 8000. With no .env, development mode stores data
+# in backend/data, loads the bundled packs from backend/plugins, and generates ephemeral
+# secrets on every start (sessions and stored plugin credentials do not survive a restart).
+cd backend
+cargo run --bin sampati-ce -- serve
+
+# Terminal 2 — Next.js dashboard on http://localhost:3000 (proxies /v1/* to the engine)
+cd frontend
+npm install
+npm run dev
+```
+
+**Run the quality gates:**
+
+```bash
 # Backend (Rust core engine + CLI)
 cd backend
 cargo fmt --check
@@ -159,7 +222,9 @@ npm install
 npm run lint
 npm run typecheck
 npm run build
-npm run dev
+
+# Companion SDK & Marketplace validator (optional sibling checkout of sampati-plugin-sdk)
+cd ../../sampati-plugin-sdk && npm ci && npm run build && npm test && npm run validate
 ```
 
 Or run `make check-all` from the repository root.
@@ -169,7 +234,7 @@ Or run `make check-all` from the repository root.
 ## Documentation Index
 
 - **[Engineering Handbook (`docs/handbook/`)](docs/handbook/README.md)** — Developer guides (`01`–`07`)
-- **[Architecture Decision Records (`docs/adr/`)](docs/adr/)** — `ADR-0001` through `ADR-0005`
+- **[Architecture Decision Records (`docs/adr/`)](docs/adr/)** — `ADR-0001` through `ADR-0006`
 - **[OpenAPI 3.1 Spec (`docs/openapi.json`)](docs/openapi.json)** — Generated REST API contract
 - **[Threat Model (`docs/threat-model.md`)](docs/threat-model.md)** — Security mitigations & local-first invariants
 - **[Contributing (`CONTRIBUTING.md`)](CONTRIBUTING.md) & [CLA (`CONTRIBUTOR_LICENSE_AGREEMENT.md`)](CONTRIBUTOR_LICENSE_AGREEMENT.md)** — DCO + one-way CLA (zero licensing rights granted to contributors)

@@ -47,6 +47,8 @@ Frontend API requests use same-origin `/v1/*` proxied at runtime ([`frontend/src
 ```bash
 # Quick manual local Docker build
 cp .env.example .env
-# Set SAMPATI_ENV=production and populate SAMPATI_ENCRYPTION_KEYS & SAMPATI_JWT_SECRET
+# Set SAMPATI_ENV=production and populate SAMPATI_ENCRYPTION_KEYS (keep the "v1:" prefix) & SAMPATI_JWT_SECRET
 docker compose up --build -d
 ```
+
+Docker Compose publishes the API on `127.0.0.1:${SAMPATI_API_PORT:-8000}` and the dashboard on `${SAMPATI_WEB_LISTEN:-3000}`. Override either in `.env` when the default port is taken, and keep `SAMPATI_CORS_ORIGINS` equal to the URL opened in the browser — otherwise unsafe requests fail with `CSRF origin validation failed`. Step-by-step verification and common first-install errors are in the [README troubleshooting table](../../README.md#troubleshooting-the-first-install).
