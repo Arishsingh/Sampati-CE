@@ -724,6 +724,30 @@
         ],
         "type": "object"
       },
+      "OverallPosturePoint": {
+        "properties": {
+          "control_count": {
+            "type": "integer"
+          },
+          "date": {
+            "format": "date",
+            "type": "string"
+          },
+          "pass_count": {
+            "type": "integer"
+          },
+          "posture_score": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "date",
+          "control_count",
+          "pass_count",
+          "posture_score"
+        ],
+        "type": "object"
+      },
       "Overview": {
         "properties": {
           "edition": {
@@ -869,6 +893,88 @@
           "enabled",
           "created_at",
           "updated_at"
+        ],
+        "type": "object"
+      },
+      "PostureHistory": {
+        "properties": {
+          "frameworks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "from": {
+            "format": "date",
+            "type": "string"
+          },
+          "overall": {
+            "items": {
+              "$ref": "#/components/schemas/OverallPosturePoint"
+            },
+            "type": "array"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/PostureHistoryPoint"
+            },
+            "type": "array"
+          },
+          "to": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "frameworks",
+          "points",
+          "overall"
+        ],
+        "type": "object"
+      },
+      "PostureHistoryPoint": {
+        "properties": {
+          "control_count": {
+            "type": "integer"
+          },
+          "date": {
+            "format": "date",
+            "type": "string"
+          },
+          "fail_count": {
+            "type": "integer"
+          },
+          "framework": {
+            "type": "string"
+          },
+          "framework_version": {
+            "type": "string"
+          },
+          "partial_count": {
+            "type": "integer"
+          },
+          "pass_count": {
+            "type": "integer"
+          },
+          "posture_score": {
+            "type": "number"
+          },
+          "unknown_count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "date",
+          "framework",
+          "framework_version",
+          "control_count",
+          "pass_count",
+          "fail_count",
+          "partial_count",
+          "unknown_count",
+          "posture_score"
         ],
         "type": "object"
       },
@@ -1842,6 +1948,56 @@
           }
         },
         "summary": "Discover plugins from directory and reconcile controls and law chunks (admin)"
+      }
+    },
+    "/v1/posture/history": {
+      "get": {
+        "parameters": [
+          {
+            "description": "First day, inclusive (YYYY-MM-DD). Defaults to 30 days ending at 'to'.",
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Last day, inclusive (YYYY-MM-DD, UTC). Defaults to today.",
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "framework",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostureHistory"
+                }
+              }
+            },
+            "description": "Posture history"
+          },
+          "400": {
+            "description": "Invalid date or range"
+          }
+        },
+        "summary": "Daily posture per framework for the active tenant scope"
       }
     },
     "/v1/users": {

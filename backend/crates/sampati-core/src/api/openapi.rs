@@ -110,6 +110,20 @@ fn paths_overview_and_plugins() -> Value {
                 "responses": { "200": { "description": "Frameworks", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/FrameworkSummary" } } } } } }
             }
         },
+        "/v1/posture/history": {
+            "get": {
+                "summary": "Daily posture per framework for the active tenant scope",
+                "parameters": [
+                    { "name": "from", "in": "query", "required": false, "description": "First day, inclusive (YYYY-MM-DD). Defaults to 30 days ending at 'to'.", "schema": { "type": "string", "format": "date" } },
+                    { "name": "to", "in": "query", "required": false, "description": "Last day, inclusive (YYYY-MM-DD, UTC). Defaults to today.", "schema": { "type": "string", "format": "date" } },
+                    { "name": "framework", "in": "query", "required": false, "schema": { "type": "string" } }
+                ],
+                "responses": {
+                    "200": { "description": "Posture history", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PostureHistory" } } } },
+                    "400": { "description": "Invalid date or range" }
+                }
+            }
+        },
         "/v1/controls": {
             "get": {
                 "summary": "List compliance controls",
@@ -420,6 +434,42 @@ fn schemas_identity_and_posture() -> Value {
                 "partial_count": { "type": "integer" },
                 "unknown_count": { "type": "integer" },
                 "posture_score": { "type": "number" }
+            }
+        },
+        "PostureHistoryPoint": {
+            "type": "object",
+            "required": ["date", "framework", "framework_version", "control_count", "pass_count", "fail_count", "partial_count", "unknown_count", "posture_score"],
+            "properties": {
+                "date": { "type": "string", "format": "date" },
+                "framework": { "type": "string" },
+                "framework_version": { "type": "string" },
+                "control_count": { "type": "integer" },
+                "pass_count": { "type": "integer" },
+                "fail_count": { "type": "integer" },
+                "partial_count": { "type": "integer" },
+                "unknown_count": { "type": "integer" },
+                "posture_score": { "type": "number" }
+            }
+        },
+        "OverallPosturePoint": {
+            "type": "object",
+            "required": ["date", "control_count", "pass_count", "posture_score"],
+            "properties": {
+                "date": { "type": "string", "format": "date" },
+                "control_count": { "type": "integer" },
+                "pass_count": { "type": "integer" },
+                "posture_score": { "type": "number" }
+            }
+        },
+        "PostureHistory": {
+            "type": "object",
+            "required": ["from", "to", "frameworks", "points", "overall"],
+            "properties": {
+                "from": { "type": "string", "format": "date" },
+                "to": { "type": "string", "format": "date" },
+                "frameworks": { "type": "array", "items": { "type": "string" } },
+                "points": { "type": "array", "items": { "$ref": "#/components/schemas/PostureHistoryPoint" } },
+                "overall": { "type": "array", "items": { "$ref": "#/components/schemas/OverallPosturePoint" } }
             }
         },
         "Overview": {

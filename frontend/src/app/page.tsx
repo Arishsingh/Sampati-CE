@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { PostureRing } from "@/components/PostureRing";
+import { PostureTrend } from "@/components/PostureTrend";
 import { t } from "@/i18n";
 import { api } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
@@ -27,6 +28,7 @@ export default function OverviewPage() {
   const { hasRole } = useAuth();
   const [data, setData] = useState<Overview | null>(null);
   const [running, setRunning] = useState(false);
+  const [trendRefresh, setTrendRefresh] = useState(0);
   const [error, setError] = useState<string | null>(null);
 
   const load = async () => {
@@ -48,6 +50,7 @@ export default function OverviewPage() {
     try {
       await api.evaluateAll();
       await load();
+      setTrendRefresh((n) => n + 1);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Evaluation failed");
     } finally {
@@ -250,6 +253,13 @@ export default function OverviewPage() {
               />
             </div>
           </div>
+
+          {data.total_controls > 0 && (
+            <PostureTrend
+              frameworks={Array.from(new Set(data.frameworks.map((fw) => fw.framework)))}
+              refreshKey={trendRefresh}
+            />
+          )}
 
           <div className="grid gap-6 lg:grid-cols-12">
             <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card lg:col-span-7">

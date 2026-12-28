@@ -138,6 +138,10 @@ pub fn build_router_with_extension_routes(state: AppState, extra_routes: Router)
         // Overview, Frameworks, Controls
         .route("/v1/overview", get(routes::overview::overview))
         .route("/v1/frameworks", get(routes::overview::list_frameworks))
+        .route(
+            "/v1/posture/history",
+            get(routes::overview::posture_history),
+        )
         .route("/v1/controls", get(routes::overview::list_controls))
         .route(
             "/v1/controls/{control_id}",

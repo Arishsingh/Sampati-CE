@@ -53,6 +53,33 @@ export interface FrameworkSummary {
   posture_score: number;
 }
 
+export interface PostureHistoryPoint {
+  date: string;
+  framework: string;
+  framework_version: string;
+  control_count: number;
+  pass_count: number;
+  fail_count: number;
+  partial_count: number;
+  unknown_count: number;
+  posture_score: number;
+}
+
+export interface OverallPosturePoint {
+  date: string;
+  control_count: number;
+  pass_count: number;
+  posture_score: number;
+}
+
+export interface PostureHistory {
+  from: string;
+  to: string;
+  frameworks: string[];
+  points: PostureHistoryPoint[];
+  overall: OverallPosturePoint[];
+}
+
 export interface Overview {
   organization_name: string;
   entity_name: string;
