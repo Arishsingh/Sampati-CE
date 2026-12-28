@@ -814,6 +814,126 @@
         ],
         "type": "object"
       },
+      "PackApplicability": {
+        "properties": {
+          "control_count": {
+            "type": "integer"
+          },
+          "framework": {
+            "type": "string"
+          },
+          "framework_version": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "plugin_id": {
+            "type": "string"
+          },
+          "review_status": {
+            "type": "string"
+          },
+          "scope": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PackScope"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "plugin_id",
+          "name",
+          "framework",
+          "framework_version",
+          "control_count",
+          "review_status",
+          "scope"
+        ],
+        "type": "object"
+      },
+      "PackApplicabilityList": {
+        "properties": {
+          "packs": {
+            "items": {
+              "$ref": "#/components/schemas/PackApplicability"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "packs"
+        ],
+        "type": "object"
+      },
+      "PackScope": {
+        "properties": {
+          "basis": {
+            "type": "string"
+          },
+          "data_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "entity_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "exclusions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "jurisdictions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "sectors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "size_threshold": {
+            "type": "string"
+          },
+          "triggers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "basis",
+          "jurisdictions",
+          "entity_types",
+          "sectors",
+          "roles",
+          "data_types",
+          "size_threshold",
+          "triggers",
+          "exclusions"
+        ],
+        "type": "object"
+      },
       "PluginInstance": {
         "properties": {
           "config": {
@@ -1159,6 +1279,23 @@
           }
         },
         "summary": "Suggest control mappings from redacted policy text"
+      }
+    },
+    "/v1/applicability/packs": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackApplicabilityList"
+                }
+              }
+            },
+            "description": "Pack applicability"
+          }
+        },
+        "summary": "Scope each installed compliance pack declares in its applicability sidecar"
       }
     },
     "/v1/audit-events": {

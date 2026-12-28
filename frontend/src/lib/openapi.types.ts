@@ -80,6 +80,28 @@ export interface PostureHistory {
   overall: OverallPosturePoint[];
 }
 
+export interface PackScope {
+  basis: string;
+  jurisdictions: string[];
+  entity_types: string[];
+  sectors: string[];
+  roles: string[];
+  data_types: string[];
+  size_threshold: string;
+  triggers: string[];
+  exclusions: string[];
+}
+
+export interface PackApplicability {
+  plugin_id: string;
+  name: string;
+  framework: string;
+  framework_version: string;
+  control_count: number;
+  review_status: string;
+  scope: PackScope | null;
+}
+
 export interface Overview {
   organization_name: string;
   entity_name: string;

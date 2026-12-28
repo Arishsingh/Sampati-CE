@@ -156,6 +156,12 @@ fn paths_overview_and_plugins() -> Value {
                 "responses": { "200": { "description": "Plugin catalog" } }
             }
         },
+        "/v1/applicability/packs": {
+            "get": {
+                "summary": "Scope each installed compliance pack declares in its applicability sidecar",
+                "responses": { "200": { "description": "Pack applicability", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PackApplicabilityList" } } } } }
+            }
+        },
         "/v1/plugins/catalog/{plugin_id}": {
             "patch": {
                 "summary": "Enable or disable an installed platform or compliance plugin persistently (admin)",
@@ -470,6 +476,41 @@ fn schemas_identity_and_posture() -> Value {
                 "frameworks": { "type": "array", "items": { "type": "string" } },
                 "points": { "type": "array", "items": { "$ref": "#/components/schemas/PostureHistoryPoint" } },
                 "overall": { "type": "array", "items": { "$ref": "#/components/schemas/OverallPosturePoint" } }
+            }
+        },
+        "PackScope": {
+            "type": "object",
+            "required": ["basis", "jurisdictions", "entity_types", "sectors", "roles", "data_types", "size_threshold", "triggers", "exclusions"],
+            "properties": {
+                "basis": { "type": "string" },
+                "jurisdictions": { "type": "array", "items": { "type": "string" } },
+                "entity_types": { "type": "array", "items": { "type": "string" } },
+                "sectors": { "type": "array", "items": { "type": "string" } },
+                "roles": { "type": "array", "items": { "type": "string" } },
+                "data_types": { "type": "array", "items": { "type": "string" } },
+                "size_threshold": { "type": "string" },
+                "triggers": { "type": "array", "items": { "type": "string" } },
+                "exclusions": { "type": "array", "items": { "type": "string" } }
+            }
+        },
+        "PackApplicability": {
+            "type": "object",
+            "required": ["plugin_id", "name", "framework", "framework_version", "control_count", "review_status", "scope"],
+            "properties": {
+                "plugin_id": { "type": "string" },
+                "name": { "type": "string" },
+                "framework": { "type": "string" },
+                "framework_version": { "type": "string" },
+                "control_count": { "type": "integer" },
+                "review_status": { "type": "string" },
+                "scope": { "oneOf": [{ "$ref": "#/components/schemas/PackScope" }, { "type": "null" }] }
+            }
+        },
+        "PackApplicabilityList": {
+            "type": "object",
+            "required": ["packs"],
+            "properties": {
+                "packs": { "type": "array", "items": { "$ref": "#/components/schemas/PackApplicability" } }
             }
         },
         "Overview": {
