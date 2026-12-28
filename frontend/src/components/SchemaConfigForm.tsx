@@ -125,11 +125,14 @@ export function SchemaConfigForm({
       {manifest.config_schema
         .filter((f) => !(mode === "edit" && f.secret))
         .map((field) => {
-          const descId = field.description ? `cfg-${field.name}-desc` : undefined;
+          const inputId = `cfg-${field.name}`;
+          const labelId = `${inputId}-label`;
+          const enableId = `${inputId}-enable`;
+          const descId = field.description ? `${inputId}-desc` : undefined;
           return (
         <div key={field.name}>
           {field.type === "boolean" ? (
-            <div className="flex items-center gap-1.5 text-xs font-bold text-navy-800">
+            <div id={labelId} className="flex items-center gap-1.5 text-xs font-bold text-navy-800">
               <span>{field.label}</span>
               {field.required && (
                 <span className="text-rose-600" aria-hidden="true">
@@ -139,7 +142,7 @@ export function SchemaConfigForm({
             </div>
           ) : (
             <label
-              htmlFor={`cfg-${field.name}`}
+              htmlFor={inputId}
               className="flex items-center gap-1.5 text-xs font-bold text-navy-800"
             >
               {field.secret && <Lock className="h-3.5 w-3.5 text-saffron-600" aria-hidden="true" />}
@@ -159,7 +162,7 @@ export function SchemaConfigForm({
 
           {field.type === "select" ? (
             <select
-              id={`cfg-${field.name}`}
+              id={inputId}
               required={field.required}
               aria-describedby={descId}
               value={String(values[field.name] ?? "")}
@@ -175,22 +178,23 @@ export function SchemaConfigForm({
             </select>
           ) : field.type === "boolean" ? (
             <label
-              htmlFor={`cfg-${field.name}`}
+              htmlFor={inputId}
               className="mt-1 inline-flex items-center gap-2 text-sm text-navy-800"
             >
               <input
-                id={`cfg-${field.name}`}
+                id={inputId}
                 type="checkbox"
+                aria-labelledby={`${labelId} ${enableId}`}
                 aria-describedby={descId}
                 checked={Boolean(values[field.name])}
                 onChange={(e) => handleFieldChange(field, e.target.checked)}
                 className="h-4 w-4 rounded border-slate-300 text-navy-600"
               />
-              Enable
+              <span id={enableId}>Enable</span>
             </label>
           ) : field.type === "textarea" ? (
             <textarea
-              id={`cfg-${field.name}`}
+              id={inputId}
               required={field.required}
               aria-describedby={descId}
               rows={3}
@@ -201,7 +205,7 @@ export function SchemaConfigForm({
             />
           ) : (
             <input
-              id={`cfg-${field.name}`}
+              id={inputId}
               type={
                 field.secret
                   ? "password"
